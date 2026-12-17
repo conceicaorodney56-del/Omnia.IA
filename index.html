@@ -269,6 +269,27 @@
   .queue-box b{display:block;font-size:14px;margin-bottom:4px}
   .queue-box p{margin:0;font-size:13px;line-height:1.55;color:var(--muted)}
   .src-tag{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--faint)}
+
+  /* entrada: criar conta com e-mail + como quer ser chamado */
+  .gate{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto;background:radial-gradient(ellipse 120% 70% at 50% 18%, var(--glow-a) 0%, var(--glow-b) 52%, var(--void) 100%)}
+  .gate.off{display:none}
+  .gate-panel{width:100%;max-width:420px;margin:auto}
+  .gate-mark{font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.14em;text-align:center}
+  .gate-mark em{font-style:normal;color:var(--stamp)}
+  .gate-panel h1{margin:26px 0 8px;font-size:30px;line-height:1.15;letter-spacing:-.02em;text-align:center}
+  .gate-sub{margin:0 auto 24px;max-width:340px;font-size:14.5px;line-height:1.55;color:var(--muted);text-align:center}
+  .gate-panel label{display:block;font-size:13.5px;font-weight:600;margin:16px 0 7px}
+  .gate-panel input[type="text"],.gate-panel input[type="email"]{width:100%;min-height:54px;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;color:var(--text);padding:14px 16px;font-family:inherit;font-size:16px;outline:none}
+  .gate-panel input:focus{border-color:rgba(232,197,71,.55)}
+  .gate-panel input::placeholder{color:var(--faint)}
+  .gate-cta{width:100%;margin-top:22px;min-height:54px;border-radius:14px;background:var(--stamp);color:var(--stamp-dark);font-weight:800;font-size:16px}
+  .gate-cta:active{transform:scale(.99)}
+  .gate-or{display:flex;align-items:center;gap:12px;margin:20px 0 12px;color:var(--faint);font-size:12px}
+  .gate-or::before,.gate-or::after{content:"";flex:1;border-top:1px solid var(--line-soft)}
+  .gate-import{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:14.5px;font-weight:600}
+  .gate-import:active{background:rgba(255,255,255,.09)}
+  .gate-note{margin:18px 0 0;font-size:12px;line-height:1.55;color:var(--faint);text-align:center}
+  .gate-version{margin-top:26px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint)}
   @media(max-width:520px){
     #attachBtn,#micBtn,#sendBtn{width:46px;height:46px;flex-basis:46px}
     #input{min-height:46px;padding:12px 14px}
@@ -288,6 +309,27 @@
   <div class="bg-noise" aria-hidden="true"></div>
   <div class="bg-vignette" aria-hidden="true"></div>
 
+  <section class="gate" id="gate" aria-label="Criar conta e entrar na Omnia">
+    <div class="gate-panel">
+      <div class="gate-mark">omnia<em>.ai</em></div>
+      <h1>Bem-vindo à Omnia</h1>
+      <p class="gate-sub">Crie sua conta com e-mail e diga como você quer ser chamado. É assim que a Omnia vai falar com você.</p>
+      <form id="gateForm" novalidate>
+        <label for="gateName">Como você quer ser chamado?</label>
+        <input id="gateName" type="text" autocomplete="name" placeholder="Seu nome ou apelido" maxlength="60" />
+        <label for="gateEmail">Seu e-mail</label>
+        <input id="gateEmail" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com" maxlength="120" />
+        <p class="prov-status" id="gateStatus" role="status"></p>
+        <button class="gate-cta" type="submit">Criar conta e entrar →</button>
+      </form>
+      <div class="gate-or">ou</div>
+      <button class="gate-import" id="gateImportBtn" type="button">Já tenho um perfil salvo — abrir</button>
+      <input type="file" id="gateImportFile" accept=".json,application/json" hidden />
+      <p class="gate-note">Nesta versão a conta fica só nesta sessão, sem senha e sem confirmação por e-mail. Em Minha conta você baixa seu perfil para entrar com suas conexões em outro aparelho.</p>
+      <div class="gate-version">OMNIA 2.8</div>
+    </div>
+  </section>
+
   <div id="app">
     <header class="topbar">
       <button class="icon-btn" id="menuBtn" aria-label="Abrir menu">
@@ -295,11 +337,11 @@
       </button>
       <div class="model-wrap">
         <button id="modelBtn" aria-haspopup="true" aria-expanded="false">
-          <span class="dot" id="modelDot" aria-hidden="true"></span><span id="modelName">Omnia 2.7</span>
+          <span class="dot" id="modelDot" aria-hidden="true"></span><span id="modelName">Omnia 2.8</span>
           <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div id="modelMenu" role="menu" hidden>
-          <button class="model-opt sel" data-model="Omnia 2.7" role="menuitem"><span><span class="nm">Omnia 2.7</span><span class="ds">Câmera, galeria e arquivos separados · conta</span></span><span class="ck">✓</span></button>
+          <button class="model-opt sel" data-model="Omnia 2.8" role="menuitem"><span><span class="nm">Omnia 2.8</span><span class="ds">Conta com e-mail na entrada · câmera, galeria e arquivos</span></span><span class="ck">✓</span></button>
           <button class="model-opt" data-model="Omnia Deep" role="menuitem"><span><span class="nm">Omnia Deep</span><span class="ds">Máxima profundidade · mais especialistas</span></span><span class="ck">✓</span></button>
           <button class="model-opt" data-model="Omnia Code" role="menuitem"><span><span class="nm">Omnia Code</span><span class="ds">Foco em programação</span></span><span class="ck">✓</span></button>
           <button class="model-opt" data-model="Omnia Flash" role="menuitem"><span><span class="nm">Omnia Flash</span><span class="ds">O mais rápido · respostas diretas</span></span><span class="ck">✓</span></button>
@@ -312,7 +354,7 @@
 
     <main class="chat" id="chatScroll">
       <div class="greeting" id="greeting">
-        <h1 id="greetTitle">Boa noite, Rodney</h1>
+        <h1 id="greetTitle">Boa noite</h1>
       </div>
       <div class="messages" id="messages" aria-live="polite"></div>
     </main>
@@ -382,8 +424,8 @@
     </div>
     <input type="file" id="importFile" accept=".json,application/json" hidden />
     <button class="drawer-foot" id="accountBtn" type="button" aria-label="Minha conta e conexões">
-      <span class="avatar" id="accountAvatar" aria-hidden="true">R</span>
-      <span><span class="fn" id="accountNameLabel">Rodney</span><span class="fs" id="accountSub">Criar conta · conexões</span></span>
+      <span class="avatar" id="accountAvatar" aria-hidden="true">O</span>
+      <span><span class="fn" id="accountNameLabel">Sua conta</span><span class="fs" id="accountSub">Entrar com e-mail</span></span>
       <span class="chev" aria-hidden="true">›</span>
     </button>
   </aside>
@@ -417,9 +459,9 @@
         </button>
       </div>
       <h2 id="accountTitle">Criar conta Omnia</h2>
-      <p class="sheet-sub">A conta guarda seu nome, seu e-mail e <strong>todas as suas conexões</strong> (Gemini, Groq, OpenRouter, Cloudflare, Cohere) num perfil só. Baixe o perfil e, em outro aparelho ou numa próxima vez, abra o arquivo aqui: a Omnia reconecta tudo de uma vez, sem colar chave por chave de novo.</p>
+      <p class="sheet-sub">A conta que você criou na entrada guarda como você quer ser chamado, seu e-mail e <strong>todas as suas conexões</strong> (Gemini, Groq, OpenRouter, Cloudflare, Cohere) num perfil só. Baixe o perfil e, em outro aparelho ou numa próxima vez, abra o arquivo aqui: a Omnia reconecta tudo de uma vez, sem colar chave por chave de novo.</p>
       <div class="prov-card">
-        <label for="accountName">Seu nome</label>
+        <label for="accountName">Como você quer ser chamado</label>
         <input id="accountName" type="text" autocomplete="name" placeholder="Ex.: Rodney" />
         <label for="accountEmail">Seu e-mail</label>
         <input id="accountEmail" type="email" autocomplete="email" placeholder="voce@email.com" />
@@ -435,7 +477,7 @@
         <button class="small-btn primary" id="accountConnectBtn" type="button">Conectar provedores grátis →</button>
       </div>
       <h2 style="font-size:16px;margin-top:18px">Levar a conta para outro aparelho</h2>
-      <p class="sheet-sub">O perfil baixado contém suas chaves de conexão: guarde como senha e nunca compartilhe. Nesta versão a conta fica neste aparelho e no perfil que você baixa — quando a Omnia for publicada com servidor, essa mesma conta vira login na nuvem e sincroniza sozinha.</p>
+      <p class="sheet-sub">O perfil baixado contém suas chaves de conexão: guarde como senha e nunca compartilhe. Nesta versão nome, e-mail e conexões duram só nesta sessão/aba; o perfil baixado é o que leva tudo para outro aparelho ou uma próxima vez — quando a Omnia tiver servidor, essa mesma conta vira login na nuvem e sincroniza sozinha.</p>
       <div class="prov-actions">
         <button class="small-btn" id="exportAccountBtn" type="button">Baixar perfil de conexões</button>
         <button class="small-btn" id="importAccountBtn" type="button">Abrir perfil salvo</button>
@@ -450,9 +492,9 @@
   var greetTitle=document.getElementById('greetTitle');
   var h=new Date().getHours();
   var saud=(h>=5&&h<12)?'Bom dia':(h>=12&&h<18)?'Boa tarde':'Boa noite';
-  var ACCOUNT={name:'Rodney',email:'',created:false};
-  function accountFirstName(){return (ACCOUNT.name||'Rodney').trim().split(/\s+/)[0]||'Rodney';}
-  greetTitle.textContent=saud+', '+accountFirstName();
+  var ACCOUNT={name:'',email:'',created:false};
+  function accountFirstName(){return (ACCOUNT.name||'').trim().split(/\s+/)[0]||'';}
+  greetTitle.textContent=saud;
 
   var drawer=document.getElementById('drawer'), backdrop=document.getElementById('backdrop');
   function openDrawer(){drawer.classList.add('open');backdrop.classList.add('on');drawer.setAttribute('aria-hidden','false');}
@@ -461,7 +503,7 @@
   document.getElementById('closeDrawer').addEventListener('click',closeDrawer);
   backdrop.addEventListener('click',closeDrawer);
 
-  var currentMode='Omnia 2.7';
+  var currentMode='Omnia 2.8';
   var modelBtn=document.getElementById('modelBtn'), modelMenu=document.getElementById('modelMenu'), modelName=document.getElementById('modelName');
   modelBtn.addEventListener('click',function(e){e.stopPropagation();var open=modelMenu.hidden;modelMenu.hidden=!open;modelBtn.setAttribute('aria-expanded',String(open));});
   document.addEventListener('click',function(e){if(!modelMenu.hidden&&!modelMenu.contains(e.target)){modelMenu.hidden=true;modelBtn.setAttribute('aria-expanded','false');}});
@@ -2545,14 +2587,14 @@
     el.textContent=txt||'';el.className='prov-status'+(txt?' show':'')+(cls?' '+cls:'');
   }
   function renderAccount(){
-    var name=ACCOUNT.name||'Rodney';
+    var name=ACCOUNT.name||'Sua conta';
     document.getElementById('accountNameLabel').textContent=name;
-    document.getElementById('accountAvatar').textContent=(name.trim()[0]||'R').toUpperCase();
-    document.getElementById('accountSub').textContent=ACCOUNT.created?(ACCOUNT.email||'Conta criada · conexões'):'Criar conta · conexões';
+    document.getElementById('accountAvatar').textContent=ACCOUNT.name?(name.trim()[0]||'O').toUpperCase():'O';
+    document.getElementById('accountSub').textContent=ACCOUNT.created?(ACCOUNT.email||'Conta criada · conexões'):'Entrar com e-mail';
     document.getElementById('accountTitle').textContent=ACCOUNT.created?'Conta de '+accountFirstName():'Criar conta Omnia';
     document.getElementById('createAccountBtn').textContent=ACCOUNT.created?'Salvar conta':'Criar conta';
     document.getElementById('signOutBtn').hidden=!ACCOUNT.created;
-    greetTitle.textContent=saud+', '+accountFirstName();
+    greetTitle.textContent=ACCOUNT.created?saud+', '+accountFirstName():saud;
     var list=document.getElementById('accountProviders');list.innerHTML='';
     PROVIDERS.forEach(function(p){
       var row=document.createElement('div');row.className='al-row';
@@ -2577,8 +2619,8 @@
   document.getElementById('createAccountBtn').addEventListener('click',function(){
     var name=document.getElementById('accountName').value.trim();
     var email=document.getElementById('accountEmail').value.trim();
-    if(name.length<2){accountStatus('Escreva seu nome para criar a conta.','err');return;}
-    if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){accountStatus('Confira o e-mail — parece incompleto.','err');return;}
+    if(name.length<2){accountStatus('Escreva como você quer ser chamado.','err');return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){accountStatus('Escreva um e-mail válido para a conta.','err');return;}
     ACCOUNT={name:name,email:email,created:true};
     renderAccount();
     var connected=PROVIDERS.filter(function(p){return p.needsKey&&p.key;}).length;
@@ -2595,6 +2637,19 @@
     downloadFile('conta.omnia.json',JSON.stringify({app:'omnia.ai',kind:'conta',version:1,exportedAt:new Date().toISOString(),account:{name:ACCOUNT.name,email:ACCOUNT.email},conexoes:conns},null,2),'application/json');
     accountStatus('Perfil baixado. Guarde como senha — ele contém suas chaves de conexão.','ok');
   });
+  function restoreAccountProfile(data){
+    if(!data||data.kind!=='conta'||!data.account||!data.account.name)throw new Error('bad');
+    ACCOUNT={name:String(data.account.name),email:String(data.account.email||''),created:true};
+    var restored=0;
+    PROVIDERS.forEach(function(p){
+      var c=data.conexoes&&data.conexoes[p.id];
+      if(!c)return;
+      if(p.needsKey&&c.key){p.key=sanitizeKey(c.key);if(p.accountId!==undefined)p.accountId=c.accountId||'';p.state='colada';p.cooldownUntil=0;p.lastError='';restored++;}
+      if(p.id==='ollama'){if(c.key)p.key=c.key;p.enabled=!!c.enabled;p.state=p.enabled?'pronto':'opcional';}
+    });
+    renderAccount();renderProviderStatus();
+    return restored;
+  }
   var importAccountFile=document.getElementById('importAccountFile');
   document.getElementById('importAccountBtn').addEventListener('click',function(){importAccountFile.click();});
   importAccountFile.addEventListener('change',function(){
@@ -2602,29 +2657,68 @@
     var reader=new FileReader();
     reader.onload=function(){
       try{
-        var data=JSON.parse(String(reader.result));
-        if(data.kind!=='conta'||!data.account||!data.account.name)throw new Error('bad');
-        ACCOUNT={name:String(data.account.name),email:String(data.account.email||''),created:true};
-        var restored=0;
-        PROVIDERS.forEach(function(p){
-          var c=data.conexoes&&data.conexoes[p.id];
-          if(!c)return;
-          if(p.needsKey&&c.key){p.key=sanitizeKey(c.key);if(p.accountId!==undefined)p.accountId=c.accountId||'';p.state='colada';p.cooldownUntil=0;p.lastError='';restored++;}
-          if(p.id==='ollama'){if(c.key)p.key=c.key;p.enabled=!!c.enabled;p.state=p.enabled?'pronto':'opcional';}
-        });
-        renderAccount();renderProviderStatus();
-        accountStatus('✓ Conta de '+accountFirstName()+' aberta neste aparelho, com '+restored+' conexão(ões) restaurada(s). Toque em “Conectar provedores grátis” e em “Testar todos” para confirmar cada uma.','ok');
+        var restored=restoreAccountProfile(JSON.parse(String(reader.result)));
+        document.getElementById('accountName').value=ACCOUNT.name;
+        document.getElementById('accountEmail').value=ACCOUNT.email;
+        accountStatus('✓ Conta de '+accountFirstName()+' aberta nesta sessão, com '+restored+' conexão(ões) restaurada(s). Toque em “Conectar provedores grátis” e em “Testar todos” para confirmar cada uma.','ok');
       }catch(e){accountStatus('Não consegui abrir esse arquivo. Use um conta.omnia.json baixado daqui.','err');}
       importAccountFile.value='';
     };
     reader.readAsText(f);
   });
+
+  /* ===== ENTRADA: criar conta com e-mail + como quer ser chamado =====
+     A tela de entrada cobre o app inteiro: sem nome e e-mail válidos,
+     ninguém chega ao chat. A conta vale para esta sessão (página sem
+     servidor); o perfil baixado em Minha conta leva nome, e-mail e
+     conexões para outro aparelho. */
+  var gate=document.getElementById('gate');
+  function gateStatus(txt,cls){
+    var el=document.getElementById('gateStatus');
+    el.textContent=txt||'';el.className='prov-status'+(txt?' show':'')+(cls?' '+cls:'');
+  }
+  function enterApp(){
+    gate.classList.add('off');
+    renderAccount();
+    if(window.matchMedia&&window.matchMedia('(pointer:fine)').matches)setTimeout(function(){input.focus();},80);
+  }
+  document.getElementById('gateForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('gateName').value.trim().replace(/\s+/g,' ');
+    var email=document.getElementById('gateEmail').value.trim().toLowerCase();
+    if(name.length<2){gateStatus('Escreva como você quer ser chamado.','err');document.getElementById('gateName').focus();return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){gateStatus('Confira o e-mail — parece incompleto.','err');document.getElementById('gateEmail').focus();return;}
+    ACCOUNT={name:name,email:email,created:true};
+    gateStatus('');
+    enterApp();
+  });
+  var gateImportFile=document.getElementById('gateImportFile');
+  document.getElementById('gateImportBtn').addEventListener('click',function(){gateImportFile.click();});
+  gateImportFile.addEventListener('change',function(){
+    var f=gateImportFile.files&&gateImportFile.files[0];if(!f)return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      try{
+        var restored=restoreAccountProfile(JSON.parse(String(reader.result)));
+        gateStatus('');
+        enterApp();
+        greetingEl.classList.add('off');
+        addMsg('Bem-vindo de volta, '+accountFirstName()+'. Sua conta foi aberta com '+restored+' conexão(ões) restaurada(s). Em Minha conta você confere tudo, e em Provedores grátis toca em “Testar todos” para confirmar cada conexão.','bot');
+      }catch(e){gateStatus('Não consegui abrir esse arquivo. Use um conta.omnia.json baixado da Omnia, ou crie a conta acima com nome e e-mail.','err');}
+      gateImportFile.value='';
+    };
+    reader.readAsText(f);
+  });
+  if(window.matchMedia&&window.matchMedia('(pointer:fine)').matches)setTimeout(function(){document.getElementById('gateName').focus();},120);
   document.getElementById('signOutBtn').addEventListener('click',function(){
-    ACCOUNT={name:'Rodney',email:'',created:false};
+    ACCOUNT={name:'',email:'',created:false};
     PROVIDERS.forEach(function(p){if(p.needsKey){p.key='';if(p.accountId!==undefined)p.accountId='';p.state='sem-chave';p.lastError='';p.cooldownUntil=0;}});
     document.getElementById('accountName').value='';document.getElementById('accountEmail').value='';
+    document.getElementById('gateName').value='';document.getElementById('gateEmail').value='';
     renderAccount();renderProviderStatus();
-    accountStatus('Você saiu: conta e chaves apagadas desta aba. Seu perfil baixado continua valendo para entrar de novo.','ok');
+    closeAccount();closeDrawer();
+    gate.classList.remove('off');
+    gateStatus('Você saiu: conta e chaves apagadas desta aba. Entre de novo com nome e e-mail, ou abra seu perfil salvo.','ok');
   });
   renderAccount();
 

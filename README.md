@@ -1,6 +1,6 @@
 # Omnia.IA
 
-Omnia 2.7 — chat de IA com provedores gratuitos, projetos, imagem, site e arquivos.
+Omnia 2.8 — chat de IA com provedores gratuitos, projetos, imagem, site e arquivos.
 
 Publicado automaticamente no Cloudflare Pages a partir deste repositório.
 
