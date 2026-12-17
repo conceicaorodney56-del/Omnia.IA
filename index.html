@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <title>omnia.ai</title>
+<script>try{if(window.localStorage&&localStorage.getItem('omnia.conta.v1'))document.documentElement.classList.add('has-saved-account');}catch(e){}</script>
 <style>
   :root{
     --void:#050508; --glow-a:#121521; --glow-b:#090a10;
@@ -273,6 +274,7 @@
   /* entrada: criar conta com e-mail + como quer ser chamado */
   .gate{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto;background:radial-gradient(ellipse 120% 70% at 50% 18%, var(--glow-a) 0%, var(--glow-b) 52%, var(--void) 100%)}
   .gate.off{display:none}
+  .has-saved-account .gate{display:none}
   .gate-panel{width:100%;max-width:420px;margin:auto}
   .gate-mark{font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.14em;text-align:center}
   .gate-mark em{font-style:normal;color:var(--stamp)}
@@ -313,7 +315,7 @@
     <div class="gate-panel">
       <div class="gate-mark">omnia<em>.ai</em></div>
       <h1>Bem-vindo à Omnia</h1>
-      <p class="gate-sub">Crie sua conta com e-mail e diga como você quer ser chamado. É assim que a Omnia vai falar com você.</p>
+      <p class="gate-sub">Crie sua conta com e-mail e diga como você quer ser chamado. Ela fica <strong>salva neste aparelho</strong>: da próxima vez você entra direto, sem refazer nem logar de novo.</p>
       <form id="gateForm" novalidate>
         <label for="gateName">Como você quer ser chamado?</label>
         <input id="gateName" type="text" autocomplete="name" placeholder="Seu nome ou apelido" maxlength="60" />
@@ -325,8 +327,8 @@
       <div class="gate-or">ou</div>
       <button class="gate-import" id="gateImportBtn" type="button">Já tenho um perfil salvo — abrir</button>
       <input type="file" id="gateImportFile" accept=".json,application/json" hidden />
-      <p class="gate-note">Nesta versão a conta fica só nesta sessão, sem senha e sem confirmação por e-mail. Em Minha conta você baixa seu perfil para entrar com suas conexões em outro aparelho.</p>
-      <div class="gate-version">OMNIA 2.8</div>
+      <p class="gate-note">A conta fica salva neste aparelho e neste navegador, sem senha e sem confirmação por e-mail. Em outro aparelho, abra seu perfil salvo ou crie a conta de novo. Para apagar tudo daqui, use “Sair e apagar” em Minha conta.</p>
+      <div class="gate-version">OMNIA 2.9</div>
     </div>
   </section>
 
@@ -337,11 +339,11 @@
       </button>
       <div class="model-wrap">
         <button id="modelBtn" aria-haspopup="true" aria-expanded="false">
-          <span class="dot" id="modelDot" aria-hidden="true"></span><span id="modelName">Omnia 2.8</span>
+          <span class="dot" id="modelDot" aria-hidden="true"></span><span id="modelName">Omnia 2.9</span>
           <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div id="modelMenu" role="menu" hidden>
-          <button class="model-opt sel" data-model="Omnia 2.8" role="menuitem"><span><span class="nm">Omnia 2.8</span><span class="ds">Conta com e-mail na entrada · câmera, galeria e arquivos</span></span><span class="ck">✓</span></button>
+          <button class="model-opt sel" data-model="Omnia 2.9" role="menuitem"><span><span class="nm">Omnia 2.9</span><span class="ds">Conta salva neste aparelho · entra direto, sem logar de novo</span></span><span class="ck">✓</span></button>
           <button class="model-opt" data-model="Omnia Deep" role="menuitem"><span><span class="nm">Omnia Deep</span><span class="ds">Máxima profundidade · mais especialistas</span></span><span class="ck">✓</span></button>
           <button class="model-opt" data-model="Omnia Code" role="menuitem"><span><span class="nm">Omnia Code</span><span class="ds">Foco em programação</span></span><span class="ck">✓</span></button>
           <button class="model-opt" data-model="Omnia Flash" role="menuitem"><span><span class="nm">Omnia Flash</span><span class="ds">O mais rápido · respostas diretas</span></span><span class="ck">✓</span></button>
@@ -439,11 +441,11 @@
         </button>
       </div>
       <h2>Provedores gratuitos</h2>
-      <p class="sheet-sub">Uma conta sua em cada provedor, e <strong>uma chave geral por provedor</strong> — não existe chave por modelo nem por projeto: a mesma chave serve para tudo, e a Omnia escolhe o modelo sozinha. Ela usa o provedor mais rápido para cada tarefa e, se um demorar ou a cota acabar, troca sozinha sem perder o ponto. Cada cartão tem o <strong>botão direto</strong> para criar a chave grátis: toque, crie, copie e cole de volta aqui — o teste roda sozinho ao colar. As chaves ficam <strong>só nesta aba</strong> — feche e elas somem. Nunca cole chave no chat.</p>
+      <p class="sheet-sub">Uma conta sua em cada provedor, e <strong>uma chave geral por provedor</strong> — não existe chave por modelo nem por projeto: a mesma chave serve para tudo, e a Omnia escolhe o modelo sozinha. Ela usa o provedor mais rápido para cada tarefa e, se um demorar ou a cota acabar, troca sozinha sem perder o ponto. Cada cartão tem o <strong>botão direto</strong> para criar a chave grátis: toque, crie, copie e cole de volta aqui — o teste roda sozinho ao colar. As chaves ficam <strong>salvas na sua conta neste aparelho</strong> — feche e abra de novo que continua tudo conectado, sem colar de novo. Nunca cole chave no chat e, em aparelho compartilhado, use “Sair e apagar” em Minha conta.</p>
       <div id="providerCards"></div>
       <div class="prov-actions">
         <button class="small-btn primary" id="testAllBtn" type="button">Testar todos</button>
-        <button class="small-btn" id="clearKeysBtn" type="button">Apagar chaves desta aba</button>
+        <button class="small-btn" id="clearKeysBtn" type="button">Apagar chaves salvas</button>
         <button class="small-btn" id="providersAccountBtn" type="button">Minha conta e conexões →</button>
       </div>
       <p class="create-note">Sem nenhuma chave, a Omnia roda só no Pollinations (grátis, sem cadastro), que é lento e limita o uso. Conecte a Groq ou o Gemini — uma chave geral de cada, colada uma vez — e ela passa a responder em segundos, com streaming. Com vários provedores conectados, ela quase nunca para: se um demora ou cansa, outro assume do mesmo ponto.</p>
@@ -459,7 +461,7 @@
         </button>
       </div>
       <h2 id="accountTitle">Criar conta Omnia</h2>
-      <p class="sheet-sub">A conta que você criou na entrada guarda como você quer ser chamado, seu e-mail e <strong>todas as suas conexões</strong> (Gemini, Groq, OpenRouter, Cloudflare, Cohere) num perfil só. Baixe o perfil e, em outro aparelho ou numa próxima vez, abra o arquivo aqui: a Omnia reconecta tudo de uma vez, sem colar chave por chave de novo.</p>
+      <p class="sheet-sub">Sua conta guarda como você quer ser chamado, seu e-mail e <strong>todas as suas conexões</strong> (Gemini, Groq, OpenRouter, Cloudflare, Cohere) num perfil só, <strong>salvo neste aparelho</strong>: ao reabrir o link você entra direto, sem logar de novo e com as conexões prontas. Baixe o perfil para levar tudo a outro aparelho de uma vez, sem colar chave por chave.</p>
       <div class="prov-card">
         <label for="accountName">Como você quer ser chamado</label>
         <input id="accountName" type="text" autocomplete="name" placeholder="Ex.: Rodney" />
@@ -468,7 +470,7 @@
         <p class="prov-status" id="accountStatus" role="status"></p>
         <div class="prov-actions">
           <button class="small-btn primary" id="createAccountBtn" type="button">Criar conta</button>
-          <button class="small-btn" id="signOutBtn" type="button" hidden>Sair e apagar chaves</button>
+          <button class="small-btn" id="signOutBtn" type="button" hidden>Sair e apagar conta salva</button>
         </div>
       </div>
       <h2 style="font-size:16px;margin-top:18px">Suas conexões</h2>
@@ -477,7 +479,7 @@
         <button class="small-btn primary" id="accountConnectBtn" type="button">Conectar provedores grátis →</button>
       </div>
       <h2 style="font-size:16px;margin-top:18px">Levar a conta para outro aparelho</h2>
-      <p class="sheet-sub">O perfil baixado contém suas chaves de conexão: guarde como senha e nunca compartilhe. Nesta versão nome, e-mail e conexões duram só nesta sessão/aba; o perfil baixado é o que leva tudo para outro aparelho ou uma próxima vez — quando a Omnia tiver servidor, essa mesma conta vira login na nuvem e sincroniza sozinha.</p>
+      <p class="sheet-sub">Neste aparelho a conta já fica salva sozinha — não precisa baixar nada para continuar aqui. O perfil baixado é para outro aparelho e contém suas chaves de conexão: guarde como senha e nunca compartilhe. Login na nuvem sincronizando entre aparelhos só quando a Omnia tiver servidor.</p>
       <div class="prov-actions">
         <button class="small-btn" id="exportAccountBtn" type="button">Baixar perfil de conexões</button>
         <button class="small-btn" id="importAccountBtn" type="button">Abrir perfil salvo</button>
@@ -503,7 +505,7 @@
   document.getElementById('closeDrawer').addEventListener('click',closeDrawer);
   backdrop.addEventListener('click',closeDrawer);
 
-  var currentMode='Omnia 2.8';
+  var currentMode='Omnia 2.9';
   var modelBtn=document.getElementById('modelBtn'), modelMenu=document.getElementById('modelMenu'), modelName=document.getElementById('modelName');
   modelBtn.addEventListener('click',function(e){e.stopPropagation();var open=modelMenu.hidden;modelMenu.hidden=!open;modelBtn.setAttribute('aria-expanded',String(open));});
   document.addEventListener('click',function(e){if(!modelMenu.hidden&&!modelMenu.contains(e.target)){modelMenu.hidden=true;modelBtn.setAttribute('aria-expanded','false');}});
@@ -2470,26 +2472,26 @@
       }
       var ik=null;
       if(p.needsKey){
-        var lk=document.createElement('label');lk.textContent=(p.helpUrl?'2 · ':'')+(p.id==='cloudflare'?'Cole o token aqui (só nesta aba)':'Cole a chave aqui (só nesta aba)');card.appendChild(lk);
+        var lk=document.createElement('label');lk.textContent=(p.helpUrl?'2 · ':'')+(p.id==='cloudflare'?'Cole o token aqui (fica salvo neste aparelho)':'Cole a chave aqui (fica salva neste aparelho)');card.appendChild(lk);
         ik=document.createElement('input');ik.type='password';ik.autocomplete='off';ik.placeholder=p.id==='cloudflare'?'Cole o token da Cloudflare aqui':'Cole sua chave grátis aqui';ik.value=p.key;
         ik.setAttribute('aria-label','Chave de API do '+p.name);
         ik.addEventListener('input',function(){
           p.key=sanitizeKey(ik.value);
           p.state=(p.key&&(p.id!=='cloudflare'||p.accountId))?'colada':'sem-chave';
-          p.cooldownUntil=0;p.lastError='';setStatus('');updateHint();renderProviderStatus();
+          p.cooldownUntil=0;p.lastError='';setStatus('');updateHint();renderProviderStatus();saveAccountLocal();
         });
         card.appendChild(ik);card.appendChild(hint);updateHint();
       }
       if(p.id==='cloudflare'){
         var la=document.createElement('label');la.textContent='Account ID da Cloudflare';card.appendChild(la);
         var ia=document.createElement('input');ia.type='text';ia.autocomplete='off';ia.placeholder='Cole o Account ID aqui';ia.value=p.accountId;
-        ia.addEventListener('input',function(){p.accountId=ia.value.trim();p.state=(p.key&&p.accountId)?'colada':'sem-chave';p.cooldownUntil=0;p.lastError='';setStatus('');renderProviderStatus();});
+        ia.addEventListener('input',function(){p.accountId=ia.value.trim();p.state=(p.key&&p.accountId)?'colada':'sem-chave';p.cooldownUntil=0;p.lastError='';setStatus('');renderProviderStatus();saveAccountLocal();});
         card.appendChild(ia);
       }
       if(p.id==='ollama'){
         var le=document.createElement('label');le.textContent='Endereço do Ollama no seu PC';card.appendChild(le);
         var ie=document.createElement('input');ie.type='text';ie.value=p.key;ie.autocomplete='off';
-        ie.addEventListener('input',function(){p.key=ie.value.trim();});
+        ie.addEventListener('input',function(){p.key=ie.value.trim();saveAccountLocal();});
         card.appendChild(ie);
       }
       var auto=document.createElement('p');auto.className='prov-auto';auto.setAttribute('data-prov-auto',p.id);
@@ -2497,7 +2499,7 @@
       var actions=document.createElement('div');actions.className='prov-actions';
       if(p.id==='ollama'){
         var tog=document.createElement('button');tog.type='button';tog.className='small-btn';tog.textContent=p.enabled?'✓ Meu PC ativado':'Ativar meu PC';
-        tog.addEventListener('click',function(){p.enabled=!p.enabled;p.state=p.enabled?'pronto':'opcional';tog.textContent=p.enabled?'✓ Meu PC ativado':'Ativar meu PC';renderProviderStatus();});
+        tog.addEventListener('click',function(){p.enabled=!p.enabled;p.state=p.enabled?'pronto':'opcional';tog.textContent=p.enabled?'✓ Meu PC ativado':'Ativar meu PC';renderProviderStatus();saveAccountLocal();});
         actions.appendChild(tog);
       }
       var test=document.createElement('button');test.type='button';test.className='small-btn primary';test.textContent='Conectar e testar';
@@ -2513,13 +2515,13 @@
           p.state='pronto';p.cooldownUntil=0;p.lastError='';p.ok++;
           p.lastFirstMs=Date.now()-testT0;
           test.textContent='✓ Conectado';
-          setStatus('✓ Conectado em '+((Date.now()-testT0)/1000).toFixed(1).replace('.',',')+'s! O '+p.name+' respondeu usando '+p.model+' com a sua chave geral. Já pode fechar e usar no chat — a chave fica só nesta aba.','ok');
-          renderProviderStatus();
+          setStatus('✓ Conectado em '+((Date.now()-testT0)/1000).toFixed(1).replace('.',',')+'s! O '+p.name+' respondeu usando '+p.model+' com a sua chave geral. Já pode fechar e usar no chat — a chave fica salva na sua conta neste aparelho.','ok');
+          renderProviderStatus();saveAccountLocal();
         }).catch(function(e){
           var why=markFailure(p,e);
           test.textContent='✗ Não conectou';
           setStatus('✗ Não conectou: '+why,'err');
-          renderProviderStatus();
+          renderProviderStatus();saveAccountLocal();
         }).then(function(){setTimeout(function(){test.disabled=false;test.textContent='Conectar e testar';},2600);});
       }
       test.addEventListener('click',runTest);
@@ -2530,7 +2532,7 @@
         /* colou a chave: limpa e já testa sozinho, sem precisar caçar botão */
         ik.addEventListener('paste',function(){
           setTimeout(function(){
-            p.key=sanitizeKey(ik.value);ik.value=p.key;updateHint();
+            p.key=sanitizeKey(ik.value);ik.value=p.key;updateHint();saveAccountLocal();
             if(p.key.length>=20&&(p.id!=='cloudflare'||p.accountId))runTest();
           },60);
         });
@@ -2543,7 +2545,7 @@
         if(iaEl){
           iaEl.addEventListener('paste',function(){
             setTimeout(function(){
-              p.accountId=iaEl.value.trim();renderProviderStatus();
+              p.accountId=iaEl.value.trim();renderProviderStatus();saveAccountLocal();
               if(p.key&&p.key.length>=20&&p.accountId)runTest();
             },60);
           });
@@ -2572,15 +2574,51 @@
         .then(function(){p.state='pronto';p.cooldownUntil=0;p.lastError='';p.ok++;p.lastFirstMs=Date.now()-t0;})
         .catch(function(e){markFailure(p,e);})
         .then(renderProviderStatus);
-    })).then(function(){btn.disabled=false;btn.textContent='Testar todos';buildProviderCards();});
+    })).then(function(){btn.disabled=false;btn.textContent='Testar todos';buildProviderCards();saveAccountLocal();});
   });
   document.getElementById('clearKeysBtn').addEventListener('click',function(){
     PROVIDERS.forEach(function(p){if(p.needsKey){p.key='';if(p.accountId!==undefined)p.accountId='';p.state='sem-chave';p.lastError='';p.cooldownUntil=0;}});
-    buildProviderCards();
+    buildProviderCards();saveAccountLocal();
   });
   renderProviderStatus();
 
-  /* ===== MINHA CONTA: nome, e-mail e todas as conexões num perfil só ===== */
+  /* ===== MINHA CONTA: nome, e-mail e todas as conexões num perfil só =====
+     A conta fica salva neste aparelho (localStorage deste navegador): criou
+     uma vez, reabrir o link entra direto, sem refazer nem logar de novo, e
+     as conexões voltam juntas. "Sair e apagar" apaga tudo daqui. Em outro
+     aparelho, o perfil baixado leva a conta; nuvem só com servidor. */
+  var ACCOUNT_STORAGE_KEY='omnia.conta.v1';
+  function collectConnections(){
+    var conns={};
+    PROVIDERS.forEach(function(p){
+      if(p.needsKey&&p.key)conns[p.id]={key:p.key,accountId:p.accountId||'',state:p.state==='pronto'?'pronto':'colada'};
+      if(p.id==='ollama')conns[p.id]={key:p.key,enabled:!!p.enabled};
+    });
+    return conns;
+  }
+  function saveAccountLocal(){
+    try{
+      if(!ACCOUNT.created){window.localStorage.removeItem(ACCOUNT_STORAGE_KEY);return true;}
+      window.localStorage.setItem(ACCOUNT_STORAGE_KEY,JSON.stringify({app:'omnia.ai',kind:'conta',version:2,savedAt:new Date().toISOString(),account:{name:ACCOUNT.name,email:ACCOUNT.email},conexoes:collectConnections()}));
+      return true;
+    }catch(e){return false;}
+  }
+  function clearSavedAccount(){
+    try{window.localStorage.removeItem(ACCOUNT_STORAGE_KEY);}catch(e){}
+    document.documentElement.classList.remove('has-saved-account');
+  }
+  function loadSavedAccount(){
+    try{
+      var raw=window.localStorage.getItem(ACCOUNT_STORAGE_KEY);
+      if(!raw)return false;
+      var data=JSON.parse(raw);
+      if(!data||!data.account||String(data.account.name||'').trim().length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.account.email||''))){
+        clearSavedAccount();return false;
+      }
+      restoreAccountProfile(data);
+      return ACCOUNT.created;
+    }catch(e){clearSavedAccount();return false;}
+  }
   var accountSheet=document.getElementById('accountSheet');
   function accountStatus(txt,cls){
     var el=document.getElementById('accountStatus');
@@ -2622,19 +2660,15 @@
     if(name.length<2){accountStatus('Escreva como você quer ser chamado.','err');return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){accountStatus('Escreva um e-mail válido para a conta.','err');return;}
     ACCOUNT={name:name,email:email,created:true};
+    var savedHere=saveAccountLocal();
     renderAccount();
     var connected=PROVIDERS.filter(function(p){return p.needsKey&&p.key;}).length;
-    accountStatus('✓ Conta criada, '+accountFirstName()+'! '+(connected?connected+' conexão(ões) já ligada(s) a ela.':'Agora conecte os provedores grátis abaixo — eles ficam ligados à sua conta.')+' Baixe o perfil de conexões para reconectar tudo em outro aparelho sem colar as chaves de novo.','ok');
+    accountStatus((savedHere?'✓ Conta salva neste aparelho, '+accountFirstName()+'! Da próxima vez você entra direto, sem logar de novo. ':'✓ Conta criada, '+accountFirstName()+'! Este navegador não deixou salvar aqui, então ao fechar pode pedir nome e e-mail de novo. ')+(connected?connected+' conexão(ões) já ligada(s) a ela.':'Agora conecte os provedores grátis abaixo — eles ficam ligados à sua conta.')+' Baixe o perfil de conexões só se quiser levar tudo para outro aparelho.','ok');
   });
   document.getElementById('accountConnectBtn').addEventListener('click',function(){closeAccount();openSheet();});
   document.getElementById('exportAccountBtn').addEventListener('click',function(){
     if(!ACCOUNT.created){accountStatus('Crie a conta primeiro (nome e e-mail acima), depois baixe o perfil.','err');return;}
-    var conns={};
-    PROVIDERS.forEach(function(p){
-      if(p.needsKey&&p.key)conns[p.id]={key:p.key,accountId:p.accountId||''};
-      if(p.id==='ollama')conns[p.id]={key:p.key,enabled:!!p.enabled};
-    });
-    downloadFile('conta.omnia.json',JSON.stringify({app:'omnia.ai',kind:'conta',version:1,exportedAt:new Date().toISOString(),account:{name:ACCOUNT.name,email:ACCOUNT.email},conexoes:conns},null,2),'application/json');
+    downloadFile('conta.omnia.json',JSON.stringify({app:'omnia.ai',kind:'conta',version:2,exportedAt:new Date().toISOString(),account:{name:ACCOUNT.name,email:ACCOUNT.email},conexoes:collectConnections()},null,2),'application/json');
     accountStatus('Perfil baixado. Guarde como senha — ele contém suas chaves de conexão.','ok');
   });
   function restoreAccountProfile(data){
@@ -2644,10 +2678,10 @@
     PROVIDERS.forEach(function(p){
       var c=data.conexoes&&data.conexoes[p.id];
       if(!c)return;
-      if(p.needsKey&&c.key){p.key=sanitizeKey(c.key);if(p.accountId!==undefined)p.accountId=c.accountId||'';p.state='colada';p.cooldownUntil=0;p.lastError='';restored++;}
+      if(p.needsKey&&c.key){p.key=sanitizeKey(c.key);if(p.accountId!==undefined)p.accountId=c.accountId||'';p.state=c.state==='pronto'?'pronto':'colada';p.cooldownUntil=0;p.lastError='';restored++;}
       if(p.id==='ollama'){if(c.key)p.key=c.key;p.enabled=!!c.enabled;p.state=p.enabled?'pronto':'opcional';}
     });
-    renderAccount();renderProviderStatus();
+    renderAccount();renderProviderStatus();saveAccountLocal();
     return restored;
   }
   var importAccountFile=document.getElementById('importAccountFile');
@@ -2660,7 +2694,7 @@
         var restored=restoreAccountProfile(JSON.parse(String(reader.result)));
         document.getElementById('accountName').value=ACCOUNT.name;
         document.getElementById('accountEmail').value=ACCOUNT.email;
-        accountStatus('✓ Conta de '+accountFirstName()+' aberta nesta sessão, com '+restored+' conexão(ões) restaurada(s). Toque em “Conectar provedores grátis” e em “Testar todos” para confirmar cada uma.','ok');
+        accountStatus('✓ Conta de '+accountFirstName()+' aberta e salva neste aparelho, com '+restored+' conexão(ões) restaurada(s) — da próxima vez entra direto. Toque em “Conectar provedores grátis” e em “Testar todos” para confirmar cada uma.','ok');
       }catch(e){accountStatus('Não consegui abrir esse arquivo. Use um conta.omnia.json baixado daqui.','err');}
       importAccountFile.value='';
     };
@@ -2668,10 +2702,9 @@
   });
 
   /* ===== ENTRADA: criar conta com e-mail + como quer ser chamado =====
-     A tela de entrada cobre o app inteiro: sem nome e e-mail válidos,
-     ninguém chega ao chat. A conta vale para esta sessão (página sem
-     servidor); o perfil baixado em Minha conta leva nome, e-mail e
-     conexões para outro aparelho. */
+     Primeira vez: a tela de entrada cobre o app e pede nome e e-mail.
+     Criou, fica salvo neste aparelho — reabrir o link entra direto no
+     chat, sem refazer a conta nem logar de novo. */
   var gate=document.getElementById('gate');
   function gateStatus(txt,cls){
     var el=document.getElementById('gateStatus');
@@ -2689,8 +2722,10 @@
     if(name.length<2){gateStatus('Escreva como você quer ser chamado.','err');document.getElementById('gateName').focus();return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){gateStatus('Confira o e-mail — parece incompleto.','err');document.getElementById('gateEmail').focus();return;}
     ACCOUNT={name:name,email:email,created:true};
+    var savedHere=saveAccountLocal();
     gateStatus('');
     enterApp();
+    if(!savedHere){greetingEl.classList.add('off');addMsg('Sua conta foi criada, '+accountFirstName()+', mas este navegador não deixou salvar aqui — ao fechar, pode pedir nome e e-mail de novo. Em Minha conta, baixe o perfil de conexões para não perder suas conexões.','bot');}
   });
   var gateImportFile=document.getElementById('gateImportFile');
   document.getElementById('gateImportBtn').addEventListener('click',function(){gateImportFile.click();});
@@ -2703,22 +2738,25 @@
         gateStatus('');
         enterApp();
         greetingEl.classList.add('off');
-        addMsg('Bem-vindo de volta, '+accountFirstName()+'. Sua conta foi aberta com '+restored+' conexão(ões) restaurada(s). Em Minha conta você confere tudo, e em Provedores grátis toca em “Testar todos” para confirmar cada conexão.','bot');
+        addMsg('Bem-vindo de volta, '+accountFirstName()+'. Sua conta foi aberta com '+restored+' conexão(ões) restaurada(s) e ficou salva neste aparelho: da próxima vez você entra direto. Em Minha conta você confere tudo, e em Provedores grátis toca em “Testar todos” para confirmar cada conexão.','bot');
       }catch(e){gateStatus('Não consegui abrir esse arquivo. Use um conta.omnia.json baixado da Omnia, ou crie a conta acima com nome e e-mail.','err');}
       gateImportFile.value='';
     };
     reader.readAsText(f);
   });
-  if(window.matchMedia&&window.matchMedia('(pointer:fine)').matches)setTimeout(function(){document.getElementById('gateName').focus();},120);
+  /* conta já salva neste aparelho: entra direto, sem tela de login */
+  if(loadSavedAccount()){enterApp();}
+  else if(window.matchMedia&&window.matchMedia('(pointer:fine)').matches)setTimeout(function(){document.getElementById('gateName').focus();},120);
   document.getElementById('signOutBtn').addEventListener('click',function(){
     ACCOUNT={name:'',email:'',created:false};
-    PROVIDERS.forEach(function(p){if(p.needsKey){p.key='';if(p.accountId!==undefined)p.accountId='';p.state='sem-chave';p.lastError='';p.cooldownUntil=0;}});
+    clearSavedAccount();
+    PROVIDERS.forEach(function(p){if(p.needsKey){p.key='';if(p.accountId!==undefined)p.accountId='';p.state='sem-chave';p.lastError='';p.cooldownUntil=0;}if(p.id==='ollama'){p.enabled=false;p.state='opcional';}});
     document.getElementById('accountName').value='';document.getElementById('accountEmail').value='';
     document.getElementById('gateName').value='';document.getElementById('gateEmail').value='';
     renderAccount();renderProviderStatus();
     closeAccount();closeDrawer();
     gate.classList.remove('off');
-    gateStatus('Você saiu: conta e chaves apagadas desta aba. Entre de novo com nome e e-mail, ou abra seu perfil salvo.','ok');
+    gateStatus('Você saiu: conta e chaves apagadas deste aparelho. Entre de novo com nome e e-mail, ou abra seu perfil salvo.','ok');
   });
   renderAccount();
 
