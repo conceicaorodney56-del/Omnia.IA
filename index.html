@@ -122,6 +122,21 @@
   .result-box.show{display:block}
   .result-box img,.result-box video{width:100%;border-radius:10px;display:block;background:#000}
   .result-box iframe{width:100%;height:340px;border:0;border-radius:10px;background:#fff;display:block}
+  .preview-wrap{position:relative}
+  .preview-expand{position:absolute;top:8px;right:8px;z-index:2;min-height:38px;padding:8px 13px;border-radius:999px;background:rgba(5,5,8,.85);border:1px solid rgba(232,197,71,.55);color:var(--gold-light);font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  .preview-expand:active{transform:scale(.97)}
+  .fullscreen-viewer{position:fixed;inset:0;z-index:120;height:100dvh;background:#050508;display:flex;flex-direction:column}
+  .fullscreen-viewer:fullscreen{height:100%}
+  .fs-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;background:#0c0e15;border-bottom:1px solid var(--line)}
+  .fs-title{flex:1 1 120px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:700}
+  .fs-modes{display:flex;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+  .fs-modes button{min-height:36px;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .fs-modes button.sel{background:var(--stamp);color:var(--stamp-dark)}
+  .fs-close{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.07);font-size:13px;font-weight:700;white-space:nowrap}
+  .fs-close:active,.fs-modes button:active{transform:scale(.97)}
+  .fs-stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:#000}
+  .fs-stage iframe{position:absolute;top:0;left:0;border:0;background:#fff;display:block;transform-origin:top left}
+  @media (max-width:560px){.fs-modes{order:3;flex:1 1 100%}.fs-modes button{flex:1}}
   .result-text{white-space:pre-wrap;font-size:13.5px;line-height:1.6;color:#e6e9f0;max-height:380px;overflow-y:auto}
   .result-text.code{font-family:var(--mono);font-size:12px;line-height:1.5}
   .action-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
@@ -581,9 +596,9 @@
     roteiro:{engine:'IA de texto mais rápida conectada',icon:'✍️',label:'Criação de Roteiro',cta:'Gerar roteiro agora →',formats:['30 segundos','1 minuto','3–5 minutos','Série / episódios'],styles:['Emocionante','Engraçado','Informativo','Inspirador'],steps:['Estrutura em atos / blocos','Falas e narração escritas','Indicações de cena e câmera','Roteiro pronto para virar vídeo'],note:'Depois do roteiro, escreva “transforma em vídeo” que eu já levo direto para a Criação de Vídeo.'},
     audio:{engine:'IA de texto + voz do aparelho',icon:'🎙️',label:'Criação de Áudio',cta:'Gerar áudio agora →',formats:['Narração','Podcast','Trilha / fundo','Spot / anúncio'],styles:['Voz calma','Voz energética','Voz institucional','Voz jovem'],steps:['Texto preparado para voz','Tom e ritmo definidos','Narração gerada','Mixagem e finalização prontas'],note:'Cole o texto na próxima mensagem ou peça “cria o texto também” que eu escrevo e narro.'},
     edicao:{engine:'IA de texto (plano de edição)',icon:'✂️',label:'Edição de Vídeo',cta:'Começar edição →',formats:['Reels / TikTok','YouTube','Quadrado'],styles:['Rápido / dinâmico','Cinematográfico','Limpo / minimalista'],steps:['Material organizado','Corte no ritmo certo','Legendas e trilha aplicadas','Vídeo finalizado e exportado'],note:'Descreva o material que você tem e para onde o vídeo vai — eu monto o plano de edição aqui.'},
-    site:{engine:'equipe de especialistas dos 100 mil, com o Gemini no máximo',icon:'🌐',label:'Criação de Site Premium',cta:'Gerar site + preparar deploy →',formats:['Landing page','Site institucional','Portfólio','Loja / vitrine'],styles:['Premium escuro','Minimalista claro','Luxo dourado','Moderno vibrante'],steps:['Maestro convoca a equipe certa dos 100 mil','Site completo construído pelo Gemini no máximo','QA revisa e corrige o próprio código','Prévia ao vivo + download + deploy GitHub/Cloudflare'],note:'Fluxo real e grátis: gerar → revisar e corrigir → baixar index.html → criar repositório no GitHub → conectar na Cloudflare Pages → site no ar. Os botões de cada passo aparecem no resultado.'},
+    site:{engine:'equipe de especialistas dos 100 mil, com o Gemini no máximo',icon:'🌐',label:'Criação de Site Premium',cta:'Gerar site + preparar deploy →',formats:['Landing page','Site institucional','Portfólio','Loja / vitrine'],styles:['Premium escuro','Minimalista claro','Luxo dourado','Moderno vibrante'],steps:['Maestro convoca a equipe certa dos 100 mil','Site completo construído pelo Gemini no máximo','QA revisa e corrige o próprio código','Prévia em tela toda (telefone ou PC) + download + deploy GitHub/Cloudflare'],note:'Fluxo real e grátis: gerar → revisar e corrigir → baixar index.html → criar repositório no GitHub → conectar na Cloudflare Pages → site no ar. Os botões de cada passo aparecem no resultado.'},
     codigo:{engine:'especialistas de código dos 100 mil, com o Gemini no máximo',icon:'💻',label:'Programação / Code',cta:'Gerar código agora →',formats:['Site / Web app','Automação','App / sistema','Correção de bug'],styles:['Limpo e comentado','Rápido / direto','Completo com explicação'],steps:['Maestro convoca os especialistas de código','Código construído completo','Revisão caça erros e corrige','Pronto para testar e publicar'],note:'Cole um trecho ou descreva o que o programa precisa fazer na próxima mensagem.'},
-    projeto:{engine:'Maestro + equipe dos 100 mil especialistas, células em paralelo, Gemini no máximo',icon:'🧠',label:'Projeto Completo',cta:'Construir projeto agora →',formats:['App / sistema web','Plataforma / SaaS','Loja / marketplace','Jogo','Automação / robô','IA / chatbot com API'],styles:['Premium','Minimalista','Vibrante','Institucional'],steps:['Maestro entende, divide e convoca a equipe dos 100 mil','Células em paralelo: arquitetura, design e estratégia','Construção completa com o Gemini no máximo','Revisão em paralelo: QA, segurança e performance','Correção aplicada e entrega com código e deploy'],note:'Não importa o tamanho: a Omnia quebra em partes, convoca os especialistas certos dos 100 mil, trabalha em células paralelas, revisa, corrige e entrega o projeto montado, com código para baixar e publicar.'}
+    projeto:{engine:'Maestro + equipe dos 100 mil especialistas, células em paralelo, Gemini no máximo',icon:'🧠',label:'Projeto Completo',cta:'Construir projeto agora →',formats:['App / sistema web','Plataforma / SaaS','Loja / marketplace','Jogo','Automação / robô','IA / chatbot com API'],styles:['Premium','Minimalista','Vibrante','Institucional'],steps:['Maestro entende, divide e convoca a equipe dos 100 mil','Células em paralelo: arquitetura, design e estratégia','Construção completa com o Gemini no máximo','Revisão em paralelo: QA, segurança e performance','Correção aplicada e entrega com prévia em tela toda, código e deploy'],note:'Não importa o tamanho: a Omnia quebra em partes, convoca os especialistas certos dos 100 mil, trabalha em células paralelas, revisa, corrige e entrega o projeto montado, com código para baixar e publicar.'}
   };
 
   function detectIntent(text){
@@ -706,6 +721,77 @@
     var blob=(content instanceof Blob)?content:new Blob([content],{type:type||'text/plain;charset=utf-8'});
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+  }
+  /* ===== PRÉVIA EM TELA TODA: todo site/sistema criado abre ocupando a tela
+     inteira do telefone ou do PC. Pede a tela cheia de verdade do aparelho e,
+     se o navegador não deixar (ex.: iPhone), o visualizador já ocupa 100% da
+     tela do mesmo jeito. Dentro dá para alternar: tela toda, celular e PC. ===== */
+  function openFullscreenPreview(html,title,opener){
+    var old=document.querySelector('.fullscreen-viewer');if(old)old.remove();
+    var viewer=document.createElement('div');viewer.className='fullscreen-viewer';
+    viewer.setAttribute('role','dialog');viewer.setAttribute('aria-modal','true');
+    viewer.setAttribute('aria-label',title||'Prévia em tela toda');
+    var bar=document.createElement('div');bar.className='fs-bar';
+    var ttl=document.createElement('div');ttl.className='fs-title';ttl.textContent=title||'Prévia em tela toda';bar.appendChild(ttl);
+    var modes=document.createElement('div');modes.className='fs-modes';bar.appendChild(modes);
+    var closeBtn=document.createElement('button');closeBtn.type='button';closeBtn.className='fs-close';closeBtn.textContent='✕ Fechar';bar.appendChild(closeBtn);
+    var stage=document.createElement('div');stage.className='fs-stage';
+    var fr=document.createElement('iframe');fr.setAttribute('title',title||'Prévia em tela toda');fr.setAttribute('sandbox','allow-scripts');fr.srcdoc=html;stage.appendChild(fr);
+    viewer.appendChild(bar);viewer.appendChild(stage);
+    document.body.appendChild(viewer);
+    var mode='full',modeBtns={};
+    function fit(){
+      var sw=stage.clientWidth,sh=stage.clientHeight;if(!sw||!sh)return;
+      var w,h,scale=1;
+      if(mode==='phone'){w=Math.min(390,sw);h=sh;}
+      else if(mode==='pc'){w=1280;scale=Math.min(1,sw/1280);h=sh/scale;}
+      else{w=sw;h=sh;}
+      fr.style.width=w+'px';fr.style.height=h+'px';
+      fr.style.left=Math.max(0,(sw-w*scale)/2)+'px';
+      fr.style.transform=scale<1?'scale('+scale+')':'';
+    }
+    function setMode(m){
+      mode=m;
+      Object.keys(modeBtns).forEach(function(k){modeBtns[k].classList.toggle('sel',k===m);modeBtns[k].setAttribute('aria-pressed',k===m?'true':'false');});
+      fit();
+    }
+    [['full','⛶ Tela toda'],['phone','📱 Celular'],['pc','🖥️ PC']].forEach(function(item){
+      var b=document.createElement('button');b.type='button';b.textContent=item[1];
+      b.addEventListener('click',function(){setMode(item[0]);});
+      modeBtns[item[0]]=b;modes.appendChild(b);
+    });
+    function onKey(e){if(e.key==='Escape'&&!document.fullscreenElement)close();}
+    function close(){
+      window.removeEventListener('resize',fit);
+      window.removeEventListener('orientationchange',fit);
+      document.removeEventListener('keydown',onKey);
+      document.removeEventListener('fullscreenchange',fit);
+      if(document.fullscreenElement===viewer&&document.exitFullscreen){try{document.exitFullscreen();}catch(e){}}
+      viewer.remove();
+      if(opener&&opener.focus)opener.focus();
+    }
+    closeBtn.addEventListener('click',close);
+    window.addEventListener('resize',fit);
+    window.addEventListener('orientationchange',fit);
+    document.addEventListener('keydown',onKey);
+    document.addEventListener('fullscreenchange',fit);
+    setMode('full');
+    if(window.requestAnimationFrame)requestAnimationFrame(fit);
+    try{
+      var req=viewer.requestFullscreen||viewer.webkitRequestFullscreen;
+      if(req){var pr=req.call(viewer);if(pr&&pr.catch)pr.catch(function(){fit();});}
+    }catch(e){}
+    setTimeout(fit,80);setTimeout(fit,400);
+    closeBtn.focus();
+  }
+  function previewWithExpand(html,title){
+    var wrap=document.createElement('div');wrap.className='preview-wrap';
+    var fr=document.createElement('iframe');fr.setAttribute('title',title);fr.setAttribute('sandbox','allow-scripts');fr.srcdoc=html;wrap.appendChild(fr);
+    var b=document.createElement('button');b.type='button';b.className='preview-expand';b.textContent='⛶ Ver em tela toda';
+    b.setAttribute('aria-label','Ver em tela toda, ocupando a tela inteira do telefone ou do PC');
+    b.addEventListener('click',function(){openFullscreenPreview(html,title,b);});
+    wrap.appendChild(b);
+    return wrap;
   }
   function copyText(text, btn){
     function done(){ if(btn){var o=btn.textContent;btn.textContent='✓ Copiado';setTimeout(function(){btn.textContent=o;},1400);} }
@@ -1328,17 +1414,18 @@
               .catch(function(){showSite(html);});
           }
           function showSite(html,how){
-          var fr=document.createElement('iframe');fr.setAttribute('title','Prévia do site gerado');fr.setAttribute('sandbox','allow-scripts');fr.srcdoc=html;result.appendChild(fr);
+          result.appendChild(previewWithExpand(html,'Prévia do site gerado'));
           var pre=document.createElement('div');pre.className='result-text code';pre.style.marginTop='10px';pre.textContent=html;result.appendChild(pre);
           result.appendChild(actionRow([
-            {label:'⬇ Baixar index.html',primary:true,onClick:function(){downloadFile('index.html',html,'text/html;charset=utf-8');}},
+            {label:'⛶ Ver em tela toda',primary:true,onClick:function(b){openFullscreenPreview(html,'Site criado — tela toda',b);}},
+            {label:'⬇ Baixar index.html',onClick:function(){downloadFile('index.html',html,'text/html;charset=utf-8');}},
             {label:'⧉ Copiar código',onClick:function(b){copyText(html,b);}},
             {label:'GitHub: criar repositório ↗',href:'https://github.com/new'},
             {label:'Cloudflare Pages ↗',href:'https://dash.cloudflare.com/?to=/:account/pages/new'}
           ]));
           var hint=document.createElement('p');hint.className='create-note';hint.textContent='Publicar grátis: 1) baixe o index.html · 2) no GitHub, crie o repositório e envie o arquivo · 3) na Cloudflare Pages, conecte o repositório — o site fica no ar.';
           result.appendChild(hint);
-          result.classList.add('show');status.textContent='✓ Site pronto'+(how?' e '+how:'')+' — prévia acima, código para baixar e publicar.';finish();scrollDown();
+          result.classList.add('show');status.textContent='✓ Site pronto'+(how?' e '+how:'')+' — toque em ⛶ Ver em tela toda para abrir ocupando a tela inteira do telefone ou do PC.';finish();scrollDown();
           }
         });
       }else if(id==='audio'){
@@ -2653,12 +2740,14 @@
       var html=null,code=null;
       mission.results.forEach(function(r){if(!r)return;var h=extractHTML(r.text);if(h)html=h;var c=extractCode(r.text);if(c&&!html)code=c;});
       if(html){
-        var fr=document.createElement('iframe');fr.setAttribute('title','Prévia do projeto construído');fr.setAttribute('sandbox','allow-scripts');fr.srcdoc=html;result.appendChild(fr);
+        result.appendChild(previewWithExpand(html,'Prévia do projeto construído'));
       }
-      var actions=[
-        {label:'⬇ Baixar projeto completo (.md)',primary:true,onClick:function(){downloadFile('projeto-omnia.md',dossier(),'text/markdown;charset=utf-8');}},
+      var actions=[];
+      if(html)actions.push({label:'⛶ Ver em tela toda',primary:true,onClick:function(b){openFullscreenPreview(html,'Sistema criado — tela toda',b);}});
+      actions.push(
+        {label:'⬇ Baixar projeto completo (.md)',primary:!html,onClick:function(){downloadFile('projeto-omnia.md',dossier(),'text/markdown;charset=utf-8');}},
         {label:'💾 Salvar para continuar (.omnia.json)',onClick:function(){downloadFile('projeto.omnia.json',JSON.stringify({app:'omnia.ai',version:2,missions:MISSIONS},null,2),'application/json');}}
-      ];
+      );
       if(html)actions.push({label:'⬇ Baixar index.html',onClick:function(){downloadFile('index.html',html,'text/html;charset=utf-8');}});
       else if(code)actions.push({label:'⬇ Baixar código',onClick:function(){downloadFile('omnia-codigo.txt',code);}});
       actions.push({label:'⧉ Copiar tudo',onClick:function(b){copyText(dossier(),b);}});
