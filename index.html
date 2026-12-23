@@ -331,6 +331,82 @@
   .gate-import:active{background:rgba(255,255,255,.09)}
   .gate-note{margin:18px 0 0;font-size:12px;line-height:1.55;color:var(--faint);text-align:center}
   .gate-version{margin-top:26px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint)}
+
+  /* ===== pacote IA de verdade: memória, voz, pensamento ao vivo, painel, fontes, editar ===== */
+  .msg.user .msg-text{white-space:pre-wrap}
+  .user-actions{display:flex;justify-content:flex-end;margin-top:4px}
+  .user-actions button{min-height:28px;padding:3px 8px;border-radius:8px;font-size:11.5px;color:var(--muted)}
+  .user-actions button:active{background:rgba(255,255,255,.08);color:var(--text)}
+  .edit-box{display:flex;flex-direction:column;gap:8px;min-width:min(320px,72vw)}
+  .edit-box textarea{width:100%;min-height:74px;resize:vertical;background:#12151f;border:1px solid rgba(232,197,71,.45);border-radius:12px;color:var(--text);padding:10px 12px;font-family:inherit;font-size:15px;line-height:1.45;outline:none}
+  .edit-row{display:flex;gap:7px;justify-content:flex-end}
+  .think{margin:0 0 12px;border:1px solid var(--line-soft);background:rgba(255,255,255,.025);border-radius:14px;padding:9px 12px}
+  .think summary{cursor:pointer;list-style:none;font-size:12.5px;font-weight:600;color:var(--muted);min-height:30px;display:flex;align-items:center;gap:8px}
+  .think summary::-webkit-details-marker{display:none}
+  .think summary .th-dot{width:7px;height:7px;border-radius:50%;background:var(--gold-mid);flex:0 0 7px;animation:tp 1.1s infinite ease-in-out}
+  .think.done summary .th-dot{background:var(--stamp);animation:none}
+  .think ul{list-style:none;margin:4px 0 2px;padding:0}
+  .think li{display:flex;gap:9px;align-items:flex-start;padding:5px 0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+  .think li .th-ico{width:18px;height:18px;flex:0 0 18px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:10px;font-family:var(--mono);margin-top:1px}
+  .think li.active{color:var(--text)}
+  .think li.active .th-ico{border-color:var(--gold-mid);color:var(--gold-mid);animation:tp 1.1s infinite ease-in-out}
+  .think li.done{color:#c6ccd9}
+  .think li.done .th-ico{background:var(--stamp);border-color:var(--stamp);color:var(--stamp-dark);font-weight:800}
+  .sources{margin-top:12px}
+  .sources .src-label{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:7px}
+  .src-row{display:flex;flex-wrap:wrap;gap:7px}
+  .src-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:34px;padding:7px 11px;border-radius:999px;border:1px solid rgba(232,197,71,.35);background:rgba(232,197,71,.06);color:var(--gold-light);font-size:12.5px;text-decoration:none}
+  .src-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:230px}
+  .src-chip:active{background:rgba(232,197,71,.16)}
+  .preview-panel-btn{position:absolute;top:8px;left:8px;z-index:2;min-height:38px;padding:8px 13px;border-radius:999px;background:rgba(5,5,8,.85);border:1px solid var(--line);color:var(--text);font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  .preview-panel-btn:active{transform:scale(.97)}
+  /* painel de trabalho: abre do lado no PC, tela cheia no telefone */
+  .work-panel{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(560px,100vw);background:#0a0c12;border-left:1px solid var(--line);box-shadow:-24px 0 60px rgba(0,0,0,.55);transform:translateX(103%);transition:transform .3s cubic-bezier(.32,.72,.24,1);display:flex;flex-direction:column}
+  .work-panel.open{transform:translateX(0)}
+  .work-head{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;border-bottom:1px solid var(--line-soft)}
+  .work-head .work-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px;font-weight:700}
+  .work-head .small-btn{min-height:38px;padding:7px 11px;font-size:12.5px;white-space:nowrap}
+  .work-body{flex:1 1 auto;min-height:0;overflow:auto;background:#000;position:relative}
+  .work-body iframe{width:100%;height:100%;border:0;background:#fff;display:block}
+  .work-body img,.work-body video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+  .work-body .work-text{height:100%;overflow:auto;background:#0a0c12;padding:16px;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+  .work-body .work-text.code{font-family:var(--mono);font-size:12px;line-height:1.55}
+  .work-foot{border-top:1px solid var(--line-soft);padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#0c0e15}
+  .work-foot .work-status{display:none;font-size:12.5px;color:var(--gold-mid);font-family:var(--mono);margin:0 0 8px}
+  .work-foot .work-status.show{display:block}
+  .work-adjust{display:flex;gap:8px;align-items:flex-end}
+  .work-adjust textarea{flex:1;min-width:0;resize:none;max-height:90px;min-height:46px;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;color:var(--text);padding:12px 14px;font-family:inherit;font-size:15px;line-height:1.35;outline:none}
+  .work-adjust textarea:focus{border-color:rgba(232,197,71,.5)}
+  .work-adjust button{min-height:46px;padding:10px 16px;border-radius:14px;background:var(--stamp);color:var(--stamp-dark);font-weight:800;font-size:14px;white-space:nowrap}
+  .work-adjust button:disabled{opacity:.55}
+  @media(min-width:1240px){body.work-open #app{margin-right:572px} #app{transition:margin .3s cubic-bezier(.32,.72,.24,1)}}
+  /* conversa por voz */
+  .voice-overlay{position:fixed;inset:0;z-index:110;background:radial-gradient(ellipse 120% 70% at 50% 30%,#151a2b 0%,#090a10 55%,#050508 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 20px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center}
+  .voice-overlay[hidden]{display:none}
+  .voice-orb{width:132px;height:132px;border-radius:50%;border:1px solid rgba(232,197,71,.5);background:radial-gradient(circle at 35% 30%,#f7e08a 0%,#c9a227 38%,#4a3506 78%,#141002 100%);box-shadow:0 0 60px rgba(201,162,39,.35);display:flex;align-items:center;justify-content:center;font-size:44px;transition:transform .25s}
+  .voice-orb.listening{animation:orbPulse 1.4s ease-in-out infinite}
+  .voice-orb.speaking{animation:orbPulse .8s ease-in-out infinite}
+  @keyframes orbPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  .voice-status{font-size:19px;font-weight:700;letter-spacing:-.01em;margin:0}
+  .voice-heard{max-width:520px;min-height:44px;margin:0;font-size:15px;line-height:1.55;color:var(--muted);overflow-wrap:break-word}
+  .voice-actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+  .voice-actions button{min-height:48px;padding:11px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:14.5px;font-weight:700}
+  .voice-actions button.primary{background:var(--stamp);border-color:var(--stamp);color:var(--stamp-dark)}
+  .voice-actions button:active{transform:scale(.97)}
+  .voice-note{max-width:440px;margin:0;font-size:12px;line-height:1.55;color:var(--faint)}
+  /* memória viva */
+  .mem-toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-soft);background:rgba(255,255,255,.03);font-size:14px;font-weight:600;text-align:left}
+  .mem-toggle .mem-state{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#b7e39a}
+  .mem-toggle.off .mem-state{color:var(--gold-mid)}
+  .mem-add{display:flex;gap:8px;margin:12px 0}
+  .mem-add input{flex:1;min-width:0;min-height:46px;background:#0d1017;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:11px 13px;font-family:inherit;font-size:15px;outline:none}
+  .mem-add input:focus{border-color:rgba(232,197,71,.55)}
+  .mem-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .mem-item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line-soft);background:rgba(255,255,255,.03);border-radius:13px;padding:11px 12px}
+  .mem-item .mem-kind{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-mid);display:block;margin-bottom:3px}
+  .mem-item .mem-text{font-size:13.5px;line-height:1.5;color:#e6e9f0;overflow-wrap:break-word}
+  .mem-item .mem-del{flex:0 0 auto;min-height:34px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);font-size:12px;color:var(--muted)}
+  .mem-empty{font-size:13.5px;line-height:1.6;color:var(--muted);border:1px dashed var(--line);border-radius:13px;padding:14px}
   @media(max-width:520px){
     #attachBtn,#micBtn,#sendBtn{width:46px;height:46px;flex-basis:46px}
     #input{min-height:46px;padding:12px 14px}
@@ -420,7 +496,7 @@
         <button id="attachBtn" type="button" aria-label="Anexar: tirar foto com a câmera, escolher da galeria ou buscar arquivo" aria-haspopup="true" aria-expanded="false">
           <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
         </button>
-        <button id="micBtn" type="button" aria-label="Falar por voz — toque e dite a mensagem">
+        <button id="micBtn" type="button" aria-label="Conversar por voz com a Omnia">
           <svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
         </button>
         <textarea id="input" rows="1" placeholder="Mensagem…" aria-label="Mensagem para a Omnia"></textarea>
@@ -454,6 +530,7 @@
       <button class="nav-item" data-nav="Projetos"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Projetos</button>
       <button class="nav-item" data-nav="Code"><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Code</button>
       <button class="nav-item" id="navSpecialists"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.6.7 2.5 2.2 2.9 4.7"/></svg>100 mil especialistas</button>
+      <button class="nav-item" id="navMemory"><svg viewBox="0 0 24 24"><path d="M12 3a5 5 0 0 1 5 5c0 2-1 3-1 5H8c0-2-1-3-1-5a5 5 0 0 1 5-5z"/><path d="M9 21h6M10 17h4"/></svg>Memória viva</button>
       <button class="nav-item" id="navProviders"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L9.5 22 19 9.5h-6.5z"/></svg>Provedores grátis</button>
     </nav>
     <div id="recentsWrap" hidden>
@@ -516,6 +593,34 @@
     </div>
   </div>
 
+
+  <div class="sheet" id="memorySheet" aria-hidden="true" aria-label="Memória viva">
+    <div class="sheet-panel">
+      <div class="drawer-head">
+        <span class="wordmark">MEMÓRIA<em> VIVA</em></span>
+        <button class="icon-btn" id="closeMemory" aria-label="Fechar memória">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <h2>O que a Omnia lembra de você</h2>
+      <p class="sheet-sub">A memória fica <strong>salva neste aparelho</strong>: feche e abra de novo que ela continua lembrando de você, dos seus projetos e do que já foi pedido — sem você repetir tudo. Nas respostas ela usa só o que é relevante para cada pedido, para não desperdiçar cota. Aqui você vê, adiciona e apaga o que quiser. No chat, diga <strong>“lembre que…”</strong> para guardar algo, ou <strong>“o que você lembra de mim?”</strong> para ela listar.</p>
+      <button class="mem-toggle" id="memToggle" type="button"><span>Usar a memória nas respostas</span><span class="mem-state" id="memToggleState">LIGADA</span></button>
+      <form class="mem-add" id="memAddForm">
+        <input id="memAddInput" type="text" maxlength="240" placeholder="Adicionar à memória… ex.: minha loja é de pizza" aria-label="Adicionar à memória" />
+        <button class="small-btn primary" type="submit">Guardar</button>
+      </form>
+      <p class="spec-count" id="memCount" role="status"></p>
+      <ul class="mem-list" id="memList"></ul>
+      <h2 style="font-size:16px;margin-top:20px">Conversas e projetos salvos</h2>
+      <p class="sheet-sub" id="memSavedInfo"></p>
+      <div class="prov-actions">
+        <button class="small-btn" id="memClearConvs" type="button">Apagar conversas salvas</button>
+        <button class="small-btn" id="memClearAll" type="button">Apagar toda a memória</button>
+      </div>
+      <p class="create-note">Apagar aqui remove deste aparelho e deste navegador. Conta e chaves de API não são tocadas — para apagar tudo, use “Sair e apagar” em Minha conta.</p>
+    </div>
+  </div>
+
   <div class="sheet" id="accountSheet" aria-hidden="true" aria-label="Minha conta">
     <div class="sheet-panel">
       <div class="drawer-head">
@@ -552,6 +657,36 @@
     </div>
   </div>
 
+
+  <aside class="work-panel" id="workPanel" aria-hidden="true" aria-label="Painel de trabalho">
+    <div class="work-head">
+      <span class="work-title" id="workTitle">Painel de trabalho</span>
+      <button class="small-btn" id="workFullscreen" type="button">⛶ Tela toda</button>
+      <button class="small-btn" id="workDownload" type="button">⬇ Baixar</button>
+      <button class="small-btn" id="workClose" type="button" aria-label="Fechar painel de trabalho">✕</button>
+    </div>
+    <div class="work-body" id="workBody"></div>
+    <div class="work-foot">
+      <p class="work-status" id="workStatus" role="status"></p>
+      <form class="work-adjust" id="workAdjustForm">
+        <textarea id="workAdjustInput" rows="1" placeholder="Pedir ajuste conversando… ex.: deixa o botão verde" aria-label="Pedir ajuste no painel de trabalho"></textarea>
+        <button id="workAdjustBtn" type="submit">Ajustar</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="voice-overlay" id="voiceOverlay" hidden role="dialog" aria-modal="true" aria-label="Conversa por voz com a Omnia">
+    <button class="voice-orb" id="voiceOrb" type="button" aria-label="Interromper a Omnia e falar">🎙️</button>
+    <p class="voice-status" id="voiceStatus">Ouvindo… fale agora</p>
+    <p class="voice-heard" id="voiceHeard"></p>
+    <div class="voice-actions">
+      <button id="voiceInterrupt" type="button" class="primary">⏹ Interromper e falar</button>
+      <button id="voiceDictate" type="button">Só ditar a mensagem</button>
+      <button id="voiceEnd" type="button">✕ Encerrar conversa</button>
+    </div>
+    <p class="voice-note">Você fala, a Omnia responde falando e já volta a ouvir. Para interromper no meio da fala dela, toque no círculo ou em “Interromper e falar”. A voz é a do seu aparelho, sem gastar cota.</p>
+  </div>
+
 <script>
 (function(){
   "use strict";
@@ -577,6 +712,439 @@
 
   var scrollEl=document.getElementById('chatScroll'), messagesEl=document.getElementById('messages'), greetingEl=document.getElementById('greeting'), input=document.getElementById('input'), sendBtn=document.getElementById('sendBtn');
   var busy=false;
+
+  /* ===== PACOTE IA DE VERDADE =====
+     1) Memória viva salva no aparelho (visível/editável/apagável no menu)
+     2) Conversa por voz (fala, responde falando, interrompe no meio)
+     3) Pensamento ao vivo (quem foi convocado, o que cada célula faz)
+     4) Painel de trabalho (abre do lado / tela toda, ajuste conversando)
+     5) Busca com fontes (dado atual buscado na hora, com link da fonte)
+     6) Editar mensagem, refazer de outro jeito, parar e continuar
+     A tela principal continua limpa: saudação, chat, versão e menu. */
+  var MEMORY_KEY='omnia.memoria.v1', CONVS_KEY='omnia.conversas.v1', PROJECTS_KEY='omnia.projetos.v1';
+  var MEMORY={enabled:true,items:[]};
+  var voiceMode=false, voiceDictateOnly=false;
+  var currentWork=null;
+  function lsGet(k){try{var r=window.localStorage.getItem(k);return r?JSON.parse(r):null;}catch(e){return null;}}
+  function lsSet(k,v){try{window.localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
+  function lsDel(k){try{window.localStorage.removeItem(k);}catch(e){}}
+  (function loadMemory(){
+    var d=lsGet(MEMORY_KEY);
+    if(d&&Array.isArray(d.items)){MEMORY.enabled=d.enabled!==false;MEMORY.items=d.items.filter(function(i){return i&&i.text;}).slice(0,80);}
+  })();
+  function saveMemory(){lsSet(MEMORY_KEY,{app:'omnia.ai',kind:'memoria',version:1,savedAt:new Date().toISOString(),enabled:MEMORY.enabled,items:MEMORY.items.slice(0,80)});}
+  function memNorm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();}
+  function remember(kind,text){
+    text=String(text||'').replace(/\s+/g,' ').trim().slice(0,240);
+    if(text.length<4)return false;
+    var n=memNorm(text);
+    for(var i=0;i<MEMORY.items.length;i++){if(memNorm(MEMORY.items[i].text)===n)return false;}
+    MEMORY.items.unshift({id:'m'+Date.now()+Math.floor(Math.random()*999),kind:kind||'fato',text:text,at:new Date().toISOString()});
+    MEMORY.items=MEMORY.items.slice(0,80);
+    saveMemory();renderMemory();
+    return true;
+  }
+  function forgetMatching(term){
+    var n=memNorm(term);if(!n)return 0;
+    var before=MEMORY.items.length;
+    MEMORY.items=MEMORY.items.filter(function(i){return memNorm(i.text).indexOf(n)<0;});
+    saveMemory();renderMemory();
+    return before-MEMORY.items.length;
+  }
+  function wipeMemory(){
+    MEMORY={enabled:true,items:[]};saveMemory();
+    lsDel(CONVS_KEY);lsDel(PROJECTS_KEY);
+    if(typeof CONVS!=='undefined'&&Array.isArray(CONVS)){CONVS.length=0;activeConv=null;renderRecents();}
+    if(typeof MISSIONS!=='undefined'&&Array.isArray(MISSIONS))MISSIONS.length=0;
+    renderMemory();
+  }
+  /* só o relevante entra no contexto: memória viva sem desperdiçar cota */
+  function memoryContext(query){
+    if(!MEMORY.enabled||!MEMORY.items.length)return '';
+    var q=memNorm(query||'');
+    var words=q.split(/\s+/).filter(function(w){return w.length>3;});
+    var scored=MEMORY.items.map(function(item,idx){
+      var hay=memNorm(item.text),score=0;
+      words.forEach(function(w){if(hay.indexOf(w)>=0)score+=2;});
+      if(item.kind==='perfil'||item.kind==='preferencia')score+=3;
+      if(item.kind==='projeto')score+=2;
+      score+=Math.max(0,2-idx*0.05);
+      return {item:item,score:score};
+    }).sort(function(a,b){return b.score-a.score;});
+    var picked=scored.slice(0,8).map(function(x){return '- ['+x.item.kind+'] '+x.item.text;});
+    var out='MEMÓRIA VIVA (o que você já sabe sobre '+accountFirstName()+' de conversas anteriores, salvo no aparelho dele; use naturalmente, sem recitar a lista e sem inventar além disto):\n'+picked.join('\n');
+    return out.slice(0,1400);
+  }
+  function extractMemories(text){
+    var t=String(text||'').trim(),low=t.toLowerCase();
+    /* pergunta não vira memória: "o que você lembra de mim?" não guarda nada */
+    if(/\?\s*$/.test(t)&&!/^(lembre|guarde|anote)\b/i.test(t))return;
+    var m;
+    if(m=t.match(/(?:lembre|lembra|guarde|guarda|anote|anota|aprenda|salve na mem[oó]ria)(?:\s+que|\s+disso)?\s*[:,-]?\s+(.{4,200})/i)){if(!/^(lembre|lembra|guarde|guarda|anote|anota)\b/i.test(t))remember('fato',m[1].replace(/[.!]+$/,''));return;}
+    if(m=t.match(/meu nome [eé]\s+([A-Za-zÀ-ú ]{2,40})/i))remember('perfil','O nome dele é '+m[1].trim());
+    if(m=t.match(/(?:me chama de|pode me chamar de|quero ser chamado de)\s+([A-Za-zÀ-ú ]{2,40})/i))remember('perfil','Quer ser chamado de '+m[1].trim());
+    if(m=t.match(/(?:eu\s+)?(?:prefiro|gosto de|adoro|amo)\s+(.{3,90})/i))remember('preferencia','Prefere/gosta de '+m[1].replace(/[.!?]+$/,'').trim());
+    if(m=t.match(/(?:eu\s+)?n[aã]o gosto de\s+(.{3,90})/i))remember('preferencia','Não gosta de '+m[1].replace(/[.!?]+$/,'').trim());
+    if(m=t.match(/(?:minha|meu)\s+(empresa|loja|pizzaria|hamburgueria|restaurante|neg[oó]cio|projeto|site|app|sistema)\s+(?:[eé]|se chama|chama-se)\s+(.{2,80})/i))remember('projeto','O '+m[1]+' dele é/se chama '+m[2].replace(/[.!?]+$/,'').trim());
+    if(m=t.match(/(?:estou|t[oô])\s+(criando|construindo|montando|desenvolvendo)\s+(.{4,110})/i))remember('projeto','Está '+m[1]+' '+m[2].replace(/[.!?]+$/,'').trim());
+    if(m=t.match(/(?:eu\s+)?moro em\s+([A-Za-zÀ-ú ,-]{2,60})/i))remember('perfil','Mora em '+m[1].replace(/[.!?]+$/,'').trim());
+    if(m=t.match(/(?:eu\s+)?trabalho (?:com|de|como)\s+(.{3,80})/i))remember('perfil','Trabalha com/como '+m[1].replace(/[.!?]+$/,'').trim());
+    if(/\b(gemini pro|paguei.*gemini|assinei.*gemini)\b/.test(low))remember('fato','Assina o Gemini Pro (vale no app do Gemini; a cota da chave de API é separada)');
+  }
+  function memoryCommand(text){
+    var t=String(text||'').trim(),low=memNorm(t);
+    if(/^(o que voce lembra|o que vc lembra|do que voce lembra|qual (e )?sua memoria|mostra (sua )?memoria|liste sua memoria)/.test(low)){
+      if(!MEMORY.items.length)return 'Ainda não guardei nada na memória viva, '+accountFirstName()+'. Conforme a gente conversa, eu vou lembrando de você e dos seus projetos — ou diga **“lembre que…”** com o que você quer que eu guarde. Tudo fica salvo neste aparelho e você pode ver e apagar no menu ☰ → **Memória viva**.';
+      return 'Isto é o que eu lembro de você, '+accountFirstName()+' (salvo neste aparelho, mesmo fechando e abrindo):\n\n'+MEMORY.items.slice(0,20).map(function(i){return '- '+i.text;}).join('\n')+'\n\nPara apagar qualquer item, abra o menu ☰ → **Memória viva**. Para guardar algo novo, diga **“lembre que…”**.';
+    }
+    if(/^(apague|apaga|limpe|limpa|esqueca|esquece).*(toda (a )?memoria|tudo que voce lembra|memoria inteira)/.test(low)){
+      var n=MEMORY.items.length;MEMORY.items=[];saveMemory();renderMemory();
+      return 'Pronto — apaguei '+n+' item(ns) da memória viva deste aparelho. Conversas e projetos salvos continuam; para apagar eles também, use o menu ☰ → **Memória viva**.';
+    }
+    var fm=t.match(/^(?:esque[cç]a|esquece|apague da mem[oó]ria|remova da mem[oó]ria)\s+(?:que\s+)?(.{3,90})$/i);
+    if(fm){
+      var removed=forgetMatching(fm[1].replace(/[.!?]+$/,''));
+      return removed?'Esqueci '+removed+' item(ns) sobre “'+fm[1].trim()+'”.':'Não achei nada na memória sobre “'+fm[1].trim()+'” para esquecer.';
+    }
+    var lm=t.match(/^(?:lembre|lembra|guarde|guarda|anote|anota)(?:\s+que)?\s*[:,-]?\s+(.{4,200})$/i);
+    if(lm){
+      var saved=remember('fato',lm[1].replace(/[.!]+$/,''));
+      return 'Guardado na memória viva: **'+lm[1].trim()+'**'+(saved?'. Vou lembrar disso mesmo fechando e abrindo':' (já estava guardado, confirmei agora')+' — você pode ver ou apagar no menu ☰ → **Memória viva**.';
+    }
+    return null;
+  }
+  /* conversas salvas: recentes sobrevivem ao fechar e abrir */
+  function saveConversations(){
+    if(typeof CONVS==='undefined'||!Array.isArray(CONVS))return;
+    if(activeConv&&typeof HISTORY!=='undefined'){activeConv.history=HISTORY.slice();activeConv.last=lastUserText;}
+    var data=CONVS.slice(0,20).map(function(c){
+      return {title:c.title,last:c.last||'',history:(c.history||[]).filter(function(m){return m&&m.content;}).slice(-60).map(function(m){return {role:m.role,content:String(m.content).slice(0,6000)};})};
+    }).filter(function(c){return c.history.length;});
+    if(!lsSet(CONVS_KEY,{app:'omnia.ai',kind:'conversas',version:1,savedAt:new Date().toISOString(),convs:data})){
+      lsSet(CONVS_KEY,{app:'omnia.ai',kind:'conversas',version:1,savedAt:new Date().toISOString(),convs:data.slice(0,6)});
+    }
+    renderMemory();
+  }
+  function restoreSavedConversations(){
+    var d=lsGet(CONVS_KEY);
+    if(!d||!Array.isArray(d.convs)||!d.convs.length)return;
+    CONVS=d.convs.slice(0,20).map(function(c){
+      var conv={title:c.title||'Conversa',history:(c.history||[]).slice(),nodes:[],last:c.last||''};
+      conv.history.forEach(function(m,idx){
+        var el;
+        if(m.role==='user'){el=addMsg(m.content,'user');attachUserEdit(el,m.content,idx,conv);}
+        else{el=addMsg(m.content,'bot');}
+        conv.nodes.push(el);
+      });
+      var lastBot=null;
+      conv.nodes.forEach(function(n){if(n.classList&&n.classList.contains('bot'))lastBot=n;});
+      if(lastBot){
+        var lastAssistant='';
+        conv.history.forEach(function(m){if(m.role==='assistant')lastAssistant=m.content;});
+        addMsgActions(lastBot,function(){return lastAssistant;},true);
+      }
+      return conv;
+    });
+    /* nós restaurados saem da tela: a saudação continua limpa, as conversas ficam em Recentes */
+    CONVS.forEach(function(c){c.nodes.forEach(function(n){if(n.parentNode)n.parentNode.removeChild(n);});});
+    messagesEl.innerHTML='';greetingEl.classList.remove('off');
+    renderRecents();renderMemory();
+  }
+  /* projetos salvos: missão continua de onde parou ao reabrir */
+  function saveProjectsLocal(){
+    if(typeof MISSIONS==='undefined'||!Array.isArray(MISSIONS))return;
+    function pack(limit){
+      return MISSIONS.slice(-6).map(function(m){
+        return {id:m.id,pedido:m.pedido,formato:m.formato||'',estilo:m.estilo||'',mode:m.mode,created:m.created,done:!!m.done,team:m.team||[],
+          results:(m.results||[]).map(function(r){return r?{title:r.title,provider:r.provider||'',text:String(r.text||'').slice(0,limit)}:null;})};
+      });
+    }
+    if(!lsSet(PROJECTS_KEY,{app:'omnia.ai',kind:'projetos',version:1,savedAt:new Date().toISOString(),missions:pack(30000)})){
+      lsSet(PROJECTS_KEY,{app:'omnia.ai',kind:'projetos',version:1,savedAt:new Date().toISOString(),missions:pack(5000)});
+    }
+    renderMemory();
+  }
+  function loadProjectsLocal(){
+    var d=lsGet(PROJECTS_KEY);
+    if(d&&Array.isArray(d.missions))MISSIONS=d.missions.filter(function(m){return m&&m.pedido;});
+  }
+  function persistAll(){saveMemory();saveConversations();saveProjectsLocal();}
+  window.addEventListener('pagehide',persistAll);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')persistAll();});
+  /* tela da memória viva */
+  var KIND_LABEL={perfil:'Sobre você',preferencia:'Preferência',projeto:'Projeto',fato:'Guardado por você'};
+  function renderMemory(){
+    var list=document.getElementById('memList');if(!list)return;
+    var count=document.getElementById('memCount'),info=document.getElementById('memSavedInfo'),
+        toggle=document.getElementById('memToggle'),state=document.getElementById('memToggleState');
+    if(toggle){toggle.classList.toggle('off',!MEMORY.enabled);}
+    if(state)state.textContent=MEMORY.enabled?'LIGADA':'DESLIGADA';
+    if(count)count.textContent=MEMORY.items.length?MEMORY.items.length+' item(ns) na memória · salvo neste aparelho':'Memória vazia por enquanto';
+    list.innerHTML='';
+    if(!MEMORY.items.length){
+      var empty=document.createElement('li');empty.className='mem-empty';
+      empty.textContent='Nada guardado ainda. Converse normalmente que eu vou lembrando do importante — ou adicione acima, ou diga no chat “lembre que…”.';
+      list.appendChild(empty);
+    }
+    MEMORY.items.forEach(function(item){
+      var li=document.createElement('li');li.className='mem-item';
+      var main=document.createElement('span');main.style.flex='1';main.style.minWidth='0';
+      var kind=document.createElement('span');kind.className='mem-kind';kind.textContent=KIND_LABEL[item.kind]||item.kind||'Memória';
+      var txt=document.createElement('span');txt.className='mem-text';txt.textContent=item.text;
+      main.appendChild(kind);main.appendChild(txt);
+      var del=document.createElement('button');del.type='button';del.className='mem-del';del.textContent='Apagar';
+      del.setAttribute('aria-label','Apagar da memória: '+item.text);
+      del.addEventListener('click',function(){
+        MEMORY.items=MEMORY.items.filter(function(x){return x.id!==item.id;});
+        saveMemory();renderMemory();
+      });
+      li.appendChild(main);li.appendChild(del);list.appendChild(li);
+    });
+    if(info){
+      var nConvs=(typeof CONVS!=='undefined'&&Array.isArray(CONVS))?CONVS.length:0;
+      var nProj=(typeof MISSIONS!=='undefined'&&Array.isArray(MISSIONS))?MISSIONS.length:0;
+      info.textContent=nConvs+' conversa(s) em Recentes e '+nProj+' projeto(s) salvos neste aparelho. Ao reabrir, as conversas voltam no menu e o projeto pode ser retomado em “Baixar projeto” / pedindo uma melhoria — sem repetir tudo.';
+    }
+  }
+  (function wireMemorySheet(){
+    var sheet=document.getElementById('memorySheet');if(!sheet)return;
+    function open(){renderMemory();sheet.classList.add('on');sheet.setAttribute('aria-hidden','false');closeDrawer();}
+    function close(){sheet.classList.remove('on');sheet.setAttribute('aria-hidden','true');}
+    document.getElementById('navMemory').addEventListener('click',open);
+    document.getElementById('closeMemory').addEventListener('click',close);
+    sheet.addEventListener('click',function(e){if(e.target===sheet)close();});
+    document.getElementById('memToggle').addEventListener('click',function(){
+      MEMORY.enabled=!MEMORY.enabled;saveMemory();renderMemory();
+    });
+    document.getElementById('memAddForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      var inputEl=document.getElementById('memAddInput');
+      if(remember('fato',inputEl.value))inputEl.value='';
+      renderMemory();
+    });
+    document.getElementById('memClearConvs').addEventListener('click',function(){
+      lsDel(CONVS_KEY);
+      if(typeof CONVS!=='undefined'&&Array.isArray(CONVS)){CONVS.length=0;activeConv=null;renderRecents();}
+      renderMemory();
+    });
+    document.getElementById('memClearAll').addEventListener('click',function(){wipeMemory();});
+  })();
+  /* pensamento ao vivo: passos reais, sem encher a tela */
+  function makeThinker(parent,title){
+    var box=document.createElement('details');box.className='think';box.open=true;
+    var sum=document.createElement('summary');
+    sum.innerHTML='<span class="th-dot"></span><span class="th-title"></span>';
+    sum.querySelector('.th-title').textContent=title||'Pensando ao vivo…';
+    var ul=document.createElement('ul');
+    box.appendChild(sum);box.appendChild(ul);
+    parent.appendChild(box);
+    var started=Date.now(),items={};
+    function step(key,text,state){
+      var li=items[key];
+      if(!li){
+        li=document.createElement('li');
+        li.innerHTML='<span class="th-ico"></span><span class="th-text"></span>';
+        ul.appendChild(li);items[key]=li;
+      }
+      li.querySelector('.th-text').textContent=text;
+      li.className=state||'active';
+      li.querySelector('.th-ico').textContent=state==='done'?'✓':'…';
+      scrollDown();
+      return li;
+    }
+    function done(text){
+      Object.keys(items).forEach(function(k){
+        if(items[k].className!=='done'){items[k].className='done';items[k].querySelector('.th-ico').textContent='✓';}
+      });
+      box.classList.add('done');
+      sum.querySelector('.th-title').textContent=(text||'Como trabalhei')+' · '+Math.max(1,Math.round((Date.now()-started)/1000))+'s';
+      box.open=false;
+    }
+    return {el:box,step:step,done:done};
+  }
+  /* fontes buscadas na hora, com link para conferir */
+  function addSources(msgEl,sources){
+    var seen={},list=[];
+    (sources||[]).forEach(function(s){
+      if(!s||!/^https?:\/\//.test(s.url||'')||seen[s.url])return;
+      seen[s.url]=true;list.push(s);
+    });
+    if(!list.length)return;
+    var wrap=document.createElement('div');wrap.className='sources';
+    var label=document.createElement('span');label.className='src-label';label.textContent='Fontes buscadas agora';
+    var row=document.createElement('div');row.className='src-row';
+    list.slice(0,6).forEach(function(s){
+      var a=document.createElement('a');a.className='src-chip';a.href=s.url;a.target='_blank';a.rel='noopener';
+      var domain=s.domain||'';
+      if(!domain){try{domain=new URL(s.url).hostname.replace(/^www\./,'');}catch(e){domain='fonte';}}
+      a.innerHTML='↗ <span></span>';
+      a.querySelector('span').textContent=(s.title?s.title+' · ':'')+domain;
+      a.title=s.title||domain;
+      row.appendChild(a);
+    });
+    wrap.appendChild(label);wrap.appendChild(row);
+    var actions=msgEl.querySelector('.msg-actions');
+    if(actions)msgEl.insertBefore(wrap,actions);else msgEl.appendChild(wrap);
+  }
+  function sourcesFromMarkdown(text){
+    var out=[],re=/\[([^\]]{2,90})\]\((https?:[^)\s]+)\)/g,m;
+    while((m=re.exec(String(text||'')))!==null)out.push({title:m[1],url:m[2]});
+    return out;
+  }
+  /* editar mensagem enviada: corrige e a conversa segue do ponto certo */
+  function attachUserEdit(el,text,histIdx,conv){
+    if(!el||el.querySelector('.user-actions'))return;
+    var row=document.createElement('div');row.className='user-actions';
+    var btn=document.createElement('button');btn.type='button';btn.textContent='✎ Editar';
+    btn.setAttribute('aria-label','Editar esta mensagem e reenviar');
+    btn.addEventListener('click',function(){
+      if(busy)return;
+      var original=el.innerHTML;
+      el.innerHTML='';
+      var box=document.createElement('div');box.className='edit-box';
+      var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('aria-label','Mensagem editada');
+      var rowBtns=document.createElement('div');rowBtns.className='edit-row';
+      var cancel=document.createElement('button');cancel.type='button';cancel.className='small-btn';cancel.textContent='Cancelar';
+      var save=document.createElement('button');save.type='button';save.className='small-btn primary';save.textContent='Enviar editado';
+      cancel.addEventListener('click',function(){el.innerHTML=original;attachUserEdit(el,text,histIdx,conv);});
+      save.addEventListener('click',function(){
+        var edited=ta.value.trim();
+        if(!edited||busy)return;
+        if(conv&&conv!==activeConv){openConv(conv);}
+        /* corta a conversa a partir da mensagem editada: o que veio depois sai */
+        HISTORY=HISTORY.slice(0,histIdx);
+        var node=el;
+        while(node){var next=node.nextSibling;node.remove();node=next;}
+        greetingEl.classList.add('off');
+        lastUserText=edited;lastHadAttachments=false;
+        var newEl=addMsg(edited,'user');
+        attachUserEdit(newEl,edited,HISTORY.length,activeConv);
+        HISTORY.push({role:'user',content:edited});
+        extractMemories(edited);
+        botFlow(edited,[]);
+        snapshotConv();saveConversations();
+      });
+      rowBtns.appendChild(cancel);rowBtns.appendChild(save);
+      box.appendChild(ta);box.appendChild(rowBtns);el.appendChild(box);
+      ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);
+    });
+    row.appendChild(btn);el.appendChild(row);
+  }
+  /* painel de trabalho */
+  function workStatus(text){
+    var el=document.getElementById('workStatus');if(!el)return;
+    el.textContent=text||'';el.classList.toggle('show',!!text);
+  }
+  function renderWork(){
+    var body=document.getElementById('workBody'),title=document.getElementById('workTitle');
+    if(!body||!currentWork)return;
+    title.textContent=currentWork.title||'Painel de trabalho';
+    body.innerHTML='';
+    if(currentWork.type==='html'){
+      var fr=document.createElement('iframe');fr.setAttribute('title',currentWork.title||'Trabalho criado');
+      fr.setAttribute('sandbox','allow-scripts');fr.srcdoc=currentWork.html;body.appendChild(fr);
+    }else if(currentWork.type==='image'){
+      var img=document.createElement('img');img.alt=currentWork.title||'Imagem criada';img.src=currentWork.src;body.appendChild(img);
+    }else if(currentWork.type==='video'){
+      var vid=document.createElement('video');vid.controls=true;vid.src=currentWork.src;body.appendChild(vid);
+    }else{
+      var d=document.createElement('div');d.className='work-text'+(currentWork.code?' code':'');d.textContent=currentWork.text||'';body.appendChild(d);
+    }
+  }
+  function openWorkPanel(work){
+    currentWork=work;renderWork();workStatus('');
+    var panel=document.getElementById('workPanel');
+    panel.classList.add('open');panel.setAttribute('aria-hidden','false');
+    document.body.classList.add('work-open');
+    var inp=document.getElementById('workAdjustInput');if(inp&&window.innerWidth>760)inp.focus();
+  }
+  function closeWorkPanel(){
+    var panel=document.getElementById('workPanel');
+    panel.classList.remove('open');panel.setAttribute('aria-hidden','true');
+    document.body.classList.remove('work-open');
+  }
+  var workAbort=null;
+  (function wireWorkPanel(){
+    var panel=document.getElementById('workPanel');if(!panel)return;
+    document.getElementById('workClose').addEventListener('click',closeWorkPanel);
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&panel.classList.contains('open')&&!document.querySelector('.fullscreen-viewer'))closeWorkPanel();
+    });
+    document.getElementById('workFullscreen').addEventListener('click',function(){
+      if(!currentWork)return;
+      if(currentWork.type==='html'){openFullscreenPreview(currentWork.html,currentWork.title||'Tela toda',this);return;}
+      var target=panel.querySelector('img,video')||panel;
+      try{var req=target.requestFullscreen||target.webkitRequestFullscreen;if(req)req.call(target);}catch(e){}
+    });
+    document.getElementById('workDownload').addEventListener('click',function(){
+      if(!currentWork)return;
+      if(currentWork.type==='html')downloadFile('index.html',currentWork.html,'text/html;charset=utf-8');
+      else if(currentWork.type==='image'){
+        if(/^data:/.test(currentWork.src))downloadFile('omnia-imagem.png',base64ToBlob(currentWork.src,currentWork.mime||'image/png'));
+        else fetch(currentWork.src).then(function(r){return r.blob();}).then(function(b){downloadFile('omnia-imagem.jpg',b);}).catch(function(){window.open(currentWork.src,'_blank');});
+      }
+      else if(currentWork.type==='video'){var a=document.createElement('a');a.href=currentWork.src;a.download='omnia-video.webm';document.body.appendChild(a);a.click();a.remove();}
+      else downloadFile(currentWork.fileName||'omnia-trabalho.txt',currentWork.text||'');
+    });
+    document.getElementById('workAdjustForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      var inp=document.getElementById('workAdjustInput'),btn=document.getElementById('workAdjustBtn');
+      var ask=inp.value.trim();
+      if(workAbort){workAbort.abort();return;}
+      if(!ask||!currentWork)return;
+      var work=currentWork;
+      btn.disabled=false;btn.textContent='⏹ Parar';
+      workAbort=('AbortController' in window)?new AbortController():null;
+      var signal=workAbort?workAbort.signal:null;
+      workStatus('Especialistas ajustando sem perder o que já foi feito…');
+      function finish(msg){
+        workAbort=null;btn.disabled=false;btn.textContent='Ajustar';inp.value='';
+        workStatus(msg||'');
+        if(msg&&msg.indexOf('✓')===0){
+          remember('projeto','Ajuste pedido no painel: '+ask);
+          greetingEl.classList.add('off');
+          var note='Ajuste aplicado no painel de trabalho: **'+ask+'**. O resto foi mantido como estava.';
+          addMsg(note,'bot');
+          if(typeof HISTORY!=='undefined')HISTORY.push({role:'assistant',content:note});
+          snapshotConv();saveConversations();
+        }
+      }
+      if(work.type==='html'){
+        var prompt='Você é a célula de melhoria da omnia.ai. Aplique SOMENTE o ajuste pedido no site/sistema abaixo, mantendo todo o resto funcionando e sem desperdiçar crédito. Responda SOMENTE com o código HTML completo atualizado, de <!doctype html> até </html>, sem explicações.\n\nAJUSTE PEDIDO: '+ask+'\n\nCÓDIGO ATUAL:\n'+String(work.html||'').slice(0,16000);
+        fetchAI(prompt,{task:'code',signal:signal}).then(function(txt){
+          var html=extractHTML(txt);
+          if(html&&html.length>800){work.html=html;currentWork=work;renderWork();finish('✓ Ajuste aplicado — confira no painel ou em tela toda.');}
+          else finish('Não consegui aplicar esse ajuste agora — tente de novo ou peça no chat.');
+        }).catch(function(err){finish(err&&err.aborted?'Ajuste interrompido — nada foi perdido.':'Não consegui ajustar agora — tente de novo em instantes.');});
+      }else if(work.type==='image'){
+        generateImage((work.prompt||work.title||'')+', '+ask,work.estilo||'fotografia realista',work.aspect||'1:1',work.wh||[1024,1024],false).then(function(res){
+          work.src=res.src;work.mime=res.mime;work.prompt=(work.prompt||'')+', '+ask;currentWork=work;renderWork();
+          finish('✓ Nova versão da imagem pronta no painel.');
+        }).catch(function(){finish('A IA de imagem demorou — tente de novo.');});
+      }else if(work.type==='video'){
+        finish('');
+        closeWorkPanel();
+        send('Crie um vídeo: '+(work.prompt||work.title||'')+' — com este ajuste: '+ask);
+      }else{
+        var prompt2='Você é a célula de melhoria da omnia.ai. Aplique SOMENTE o ajuste pedido no texto/código abaixo, mantendo o resto e entregando a versão completa atualizada, sem explicações sobre o processo.\n\nAJUSTE PEDIDO: '+ask+'\n\nCONTEÚDO ATUAL:\n'+String(work.text||'').slice(0,12000);
+        fetchAI(prompt2,{task:work.code?'code':'plan',signal:signal}).then(function(txt){
+          if(txt&&txt.trim().length>40){work.text=txt;currentWork=work;renderWork();finish('✓ Ajuste aplicado — confira no painel.');}
+          else finish('Não consegui aplicar esse ajuste agora — tente de novo.');
+        }).catch(function(err){finish(err&&err.aborted?'Ajuste interrompido — nada foi perdido.':'Não consegui ajustar agora — tente de novo em instantes.');});
+      }
+    });
+  })();
+  function maybeAutoOpenWork(work){
+    /* no PC o trabalho abre do lado; no telefone fica no card, sem cobrir a conversa */
+    if(window.innerWidth>=1024)openWorkPanel(work);else currentWork=work;
+  }
+  /* voz: resposta falada e volta a ouvir (o reconhecimento fica no bloco do microfone) */
+  function voiceReply(text){
+    if(!voiceMode||!text)return;
+    speak(text,null,function(){
+      if(voiceMode&&window.__omniaVoiceListen)window.__omniaVoiceListen();
+    });
+  }
 
   /* ---------- intent detection: chat vai direto para a opção ---------- */
   function detectTheme(t){
@@ -702,7 +1270,7 @@
     if(who==='bot'){
       var w=document.createElement('span');w.className='who';w.textContent='Omnia';d.appendChild(w);
       var b=document.createElement('div');b.className='md';b.innerHTML=renderMarkdown(text);d.appendChild(b);
-    }else{d.textContent=text;}
+    }else{var sp=document.createElement('span');sp.className='msg-text';sp.textContent=text;d.appendChild(sp);}
     messagesEl.appendChild(d);scrollDown();return d;
   }
 
@@ -790,6 +1358,10 @@
     var b=document.createElement('button');b.type='button';b.className='preview-expand';b.textContent='⛶ Ver em tela toda';
     b.setAttribute('aria-label','Ver em tela toda, ocupando a tela inteira do telefone ou do PC');
     b.addEventListener('click',function(){openFullscreenPreview(html,title,b);});
+    var pb=document.createElement('button');pb.type='button';pb.className='preview-panel-btn';pb.textContent='▦ Painel';
+    pb.setAttribute('aria-label','Abrir no painel de trabalho, ao lado da conversa');
+    pb.addEventListener('click',function(){openWorkPanel({type:'html',title:title,html:html});});
+    wrap.appendChild(pb);
     wrap.appendChild(b);
     return wrap;
   }
@@ -799,13 +1371,45 @@
     function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
   }
   var speaking=false;
-  function speak(text, btn){
-    if(!('speechSynthesis' in window)){ if(btn)btn.textContent='Voz não suportada aqui'; return; }
-    if(speaking){window.speechSynthesis.cancel();speaking=false;if(btn)btn.textContent='🔊 Ouvir';return;}
-    var u=new SpeechSynthesisUtterance(String(text).slice(0,900)); u.lang='pt-BR'; u.rate=1;
-    var voices=window.speechSynthesis.getVoices(); for(var i=0;i<voices.length;i++){if(/^pt/i.test(voices[i].lang)){u.voice=voices[i];break;}}
-    u.onend=function(){speaking=false;if(btn)btn.textContent='🔊 Ouvir';};
-    speaking=true; if(btn)btn.textContent='⏹ Parar'; window.speechSynthesis.speak(u);
+  function cleanForSpeech(text){
+    return String(text||'')
+      .replace(/```[\s\S]*?```/g,' (código no chat) ')
+      .replace(/\[([^\]]+)\]\(https?:[^)\s]+\)/g,'$1')
+      .replace(/[#>*_`|]/g,' ')
+      .replace(/\s+/g,' ').trim().slice(0,2400);
+  }
+  function speak(text, btn, onDone){
+    if(!('speechSynthesis' in window)){
+      if(btn)btn.textContent='Voz não suportada aqui';
+      if(onDone)onDone();
+      return;
+    }
+    if(speaking&&!onDone){window.speechSynthesis.cancel();speaking=false;if(btn)btn.textContent='🔊 Ouvir';return;}
+    window.speechSynthesis.cancel();
+    var clean=cleanForSpeech(text);
+    if(!clean){if(onDone)onDone();return;}
+    var chunks=clean.match(/[^.!?…]+[.!?…]+|[^.!?…]+$/g)||[clean];
+    var voice=null,voices=window.speechSynthesis.getVoices();
+    for(var i=0;i<voices.length;i++){if(/^pt/i.test(voices[i].lang)){voice=voices[i];break;}}
+    speaking=true; if(btn)btn.textContent='⏹ Parar';
+    var idx=0;
+    function next(){
+      if(idx>=chunks.length){
+        speaking=false;if(btn)btn.textContent='🔊 Ouvir';
+        if(onDone)onDone();
+        return;
+      }
+      var u=new SpeechSynthesisUtterance(chunks[idx++].trim());
+      u.lang='pt-BR';u.rate=1.02;if(voice)u.voice=voice;
+      u.onend=next;
+      u.onerror=function(){speaking=false;if(btn)btn.textContent='🔊 Ouvir';};
+      window.speechSynthesis.speak(u);
+    }
+    next();
+  }
+  function stopSpeaking(){
+    if('speechSynthesis' in window)window.speechSynthesis.cancel();
+    speaking=false;
   }
   /* ===== MOTOR MULTI-PROVEDOR: escolhe, troca quando cansa, nunca perde o ponto ===== */
   var PROVIDERS=[
@@ -1430,6 +2034,8 @@
     rec.onstop=function(){
       var blob=new Blob(chunks,{type:'video/webm'});
       var vid=document.createElement('video');vid.controls=true;vid.src=URL.createObjectURL(blob);result.appendChild(vid);
+      var vidWork={type:'video',title:'Vídeo criado',src:vid.src,prompt:prompt};currentWork=vidWork;
+      result.appendChild(actionRow([{label:'▦ Painel de trabalho',primary:true,onClick:function(){openWorkPanel(vidWork);}}]));
       result.appendChild(actionRow([{label:'⬇ Baixar vídeo (.webm)',primary:true,onClick:function(){downloadFile('omnia-video.webm',blob);}}]));
       status.textContent='✓ Vídeo real gerado no seu aparelho — é só baixar.';done();scrollDown();
     };
@@ -1477,20 +2083,23 @@
 
     var cta=document.createElement('button');cta.type='button';cta.className='create-cta';cta.textContent=cfg.cta;
     function runSteps(doneFn){
-      steps.classList.add('show');var lis=steps.querySelectorAll('li');var idx=0;
-      lis.forEach(function(li){li.classList.remove('done','active');li.querySelector('.s-ico').textContent=String(Array.prototype.indexOf.call(lis,li)+1);});
-      function next(){
-        if(idx>0){lis[idx-1].classList.remove('active');lis[idx-1].classList.add('done');lis[idx-1].querySelector('.s-ico').textContent='✓';}
-        if(idx>=lis.length){doneFn();return;}
-        lis[idx].classList.add('active');idx++;setTimeout(next,110);
-      }
-      next();scrollDown();
+      steps.classList.add('show');var lis=steps.querySelectorAll('li');
+      lis.forEach(function(li,i){li.classList.remove('done','active');li.querySelector('.s-ico').textContent=String(i+1);});
+      if(lis[0])lis[0].classList.add('active');
+      scrollDown();doneFn();
     }
-    function finish(label){cta.disabled=false;cta.textContent=label||'↻ Gerar de novo';cta.classList.add('secondary');scrollDown();}
+    function finish(label){
+      steps.querySelectorAll('li').forEach(function(li){li.classList.remove('active');li.classList.add('done');li.querySelector('.s-ico').textContent='✓';});
+      cta.disabled=false;cta.textContent=label||'↻ Gerar de novo';cta.classList.add('secondary');scrollDown();
+      saveConversations();
+    }
     function showText(text,isCode,fileName){
       result.innerHTML='';var d=document.createElement('div');d.className='result-text'+(isCode?' code':'');d.textContent=text;result.appendChild(d);
+      var work={type:'text',title:title,text:text,code:isCode,fileName:fileName,prompt:originalText};
+      currentWork=work;
       result.appendChild(actionRow([
-        {label:'⬇ Baixar',primary:true,onClick:function(){downloadFile(fileName,text);}},
+        {label:'▦ Painel de trabalho',primary:true,onClick:function(){openWorkPanel(work);}},
+        {label:'⬇ Baixar',onClick:function(){downloadFile(fileName,text);}},
         {label:'⧉ Copiar',onClick:function(b){copyText(text,b);}},
         {label:'🔊 Ouvir',onClick:function(b){speak(text,b);}}
       ]));
@@ -1527,8 +2136,11 @@
             img.onerror=function(){status.textContent='A IA de imagem demorou — toque em “Gerar de novo”.';};
             result.appendChild(img);
             var ext=res.mime==='image/jpeg'?'jpg':(res.mime==='image/webp'?'webp':'png');
+            var imgWork={type:'image',title:title,src:res.src,mime:res.mime,prompt:cleanImagePrompt(originalText),estilo:estilo,aspect:aspect,wh:wh};
+            currentWork=imgWork;
             var actions=[
-              {label:'⬇ Baixar imagem',primary:true,onClick:function(){
+              {label:'▦ Painel de trabalho',primary:true,onClick:function(){openWorkPanel(imgWork);}},
+              {label:'⬇ Baixar imagem',onClick:function(){
                 if(res.engine==='nano'){downloadFile('omnia-imagem.'+ext,base64ToBlob(res.src,res.mime));}
                 else{fetch(res.src).then(function(r){return r.blob();}).then(function(b){downloadFile('omnia-imagem.jpg',b);}).catch(function(){window.open(res.src,'_blank');});}
               }},
@@ -1579,8 +2191,10 @@
           function showSite(html,how){
           result.appendChild(previewWithExpand(html,'Prévia do site gerado'));
           var pre=document.createElement('div');pre.className='result-text code';pre.style.marginTop='10px';pre.textContent=html;result.appendChild(pre);
+          var siteWork={type:'html',title:'Site criado',html:html,prompt:originalText};
           result.appendChild(actionRow([
             {label:'⛶ Ver em tela toda',primary:true,onClick:function(b){openFullscreenPreview(html,'Site criado — tela toda',b);}},
+            {label:'▦ Painel de trabalho',onClick:function(){openWorkPanel(siteWork);}},
             {label:'⬇ Baixar index.html',onClick:function(){downloadFile('index.html',html,'text/html;charset=utf-8');}},
             {label:'⧉ Copiar código',onClick:function(b){copyText(html,b);}},
             {label:'GitHub: criar repositório ↗',href:'https://github.com/new'},
@@ -1588,7 +2202,7 @@
           ]));
           var hint=document.createElement('p');hint.className='create-note';hint.textContent='Publicar grátis: 1) baixe o index.html · 2) no GitHub, crie o repositório e envie o arquivo · 3) na Cloudflare Pages, conecte o repositório — o site fica no ar.';
           result.appendChild(hint);
-          result.classList.add('show');status.textContent='✓ Site pronto'+(how?' e '+how:'')+' — toque em ⛶ Ver em tela toda para abrir ocupando a tela inteira do telefone ou do PC.';finish();scrollDown();
+          result.classList.add('show');maybeAutoOpenWork(siteWork);status.textContent='✓ Site pronto'+(how?' e '+how:'')+' — toque em ⛶ Ver em tela toda para abrir ocupando a tela inteira do telefone ou do PC.';finish();scrollDown();
           }
         });
       }else if(id==='audio'){
@@ -1734,8 +2348,9 @@
       if(/^(hoje|agora|do dia|de hoje)$/i.test(topic))topic='';
       return {kind:'news',topic:topic};
     }
+    if(/(busque|busca|pesquise|pesquisa|procure|procura).*(internet|web|fonte|google)|com fontes|cite (a )?fonte|de onde (voce|vc) tirou/.test(t))return {kind:'ground',query:text};
     /* pergunta factual ou atual: buscar fonte antes de responder */
-    if(/(hoje|agora|atualmente|[uú]ltim[oa]|pre[cç]o|quanto custa|quanto est[aá]|quem [eé]|quem ganhou|quem venceu|resultado|placar|popula[cç][aã]o|capital d[oea]|presidente|governador|prefeito|ministr[oa]|campe[aã]o|elei[cç][aã]o|quando (foi|ser[aá]|vai ser)|onde fica)/.test(t))return {kind:'ground',query:text};
+    if(/(hoje|agora|atualmente|[uú]ltim[oa]|pre[cç]o|quanto custa|quanto est[aá]|quanto vale|cota[cç][aã]o|quem [eé]|quem ganhou|quem venceu|resultado|placar|popula[cç][aã]o|capital d[oea]|presidente|governador|prefeito|ministr[oa]|campe[aã]o|elei[cç][aã]o|quando (foi|ser[aá]|vai ser)|onde fica|o que [eé] (o|a) [a-zà-ú]+ (atual|hoje))/.test(t))return {kind:'ground',query:text};
     return null;
   }
   function liveCurrency(live,signal){
@@ -1824,24 +2439,30 @@
   }
   /* fontes para pergunta factual/atual: Wikipédia + notícias recentes */
   function fetchGrounding(query,signal){
-    var stop=' o a os as um uma uns umas de do da dos das em no na nos nas por pelo pela para pra com sem que quem qual quais quando onde como quanto quanta está esta é foi são ser hoje agora atualmente último última me diz fala sobre'.split(' ');
+    var stop=' o a os as um uma uns umas de do da dos das em no na nos nas por pelo pela para pra com sem que quem qual quais quando onde como quanto quanta está esta é foi são ser hoje agora atualmente último última me diz fala sobre busque busca pesquise pesquisa internet fontes fonte'.split(' ');
     var keywords=query.toLowerCase().replace(/[^\wà-ú\s-]/gi,' ').split(/\s+/).filter(function(w){return w&&stop.indexOf(w)<0;}).slice(0,6).join(' ');
+    var sources=[];
     var wikiUrl='https://pt.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=3&prop=extracts|info&exintro=1&explaintext=1&exsentences=4&inprop=url&format=json&origin=*&gsrsearch='+encodeURIComponent(query);
     var wiki=fetchJSON(wikiUrl,12000,signal).then(function(j){
       var pages=j&&j.query&&j.query.pages?Object.keys(j.query.pages).map(function(k){return j.query.pages[k];}):[];
       pages.sort(function(a,b){return (a.index||9)-(b.index||9);});
       return pages.filter(function(pg){return pg.extract;}).map(function(pg){
+        sources.push({title:'Wikipédia — '+pg.title,url:pg.fullurl,domain:'pt.wikipedia.org'});
         return 'FONTE Wikipédia — '+pg.title+' ('+pg.fullurl+'):\n'+String(pg.extract).slice(0,700);
       }).join('\n\n');
     }).catch(function(){return '';});
     var news=keywords?gdeltArticles(keywords,signal,4).then(function(arts){
       if(!arts.length)return '';
+      arts.forEach(function(a){sources.push({title:String(a.title||'Notícia').trim(),url:a.url,domain:a.domain});});
       return 'NOTÍCIAS RECENTES:\n'+arts.map(function(a){return '- '+String(a.title||'').trim()+' ('+a.domain+', '+a.url+')';}).join('\n');
     }).catch(function(){return '';}):Promise.resolve('');
     return Promise.all([wiki,news]).then(function(parts){
       var src=parts.filter(Boolean).join('\n\n');
-      if(!src)return '';
-      return 'DADOS BUSCADOS AGORA EM FONTES REAIS (use SOMENTE isto para fatos, números, nomes e datas da resposta; se a fonte não responder a pergunta, diga que não conseguiu confirmar em vez de chutar; cite a fonte com link no final):\n\n'+src.slice(0,4200);
+      if(!src)return null;
+      return {
+        text:'DADOS BUSCADOS AGORA EM FONTES REAIS (use SOMENTE isto para fatos, números, nomes e datas da resposta; se a fonte não responder a pergunta, diga que não conseguiu confirmar em vez de chutar; cite a fonte com link no final):\n\n'+src.slice(0,4200),
+        sources:sources
+      };
     });
   }
   function runLive(live,userText){
@@ -1853,7 +2474,12 @@
     var statusEl=who.querySelector('.who-status');
     var body=document.createElement('div');body.className='md';
     body.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
-    t.appendChild(who);t.appendChild(body);
+    t.appendChild(who);
+    var visionTurn=HISTORY.slice(-16).some(function(m){return m.parts&&m.parts.some(function(part){return part.type==='image'||part.type==='file';});});
+    var thinker=makeThinker(t,'Buscando dado real ao vivo…');
+    thinker.step('maestro','Maestro leu o pedido e viu que é informação atual — nada de responder de memória','done');
+    thinker.step('fonte','Consultando fonte gratuita em tempo real…','active');
+    t.appendChild(body);
     messagesEl.appendChild(t);scrollDown();
     currentAbort=('AbortController' in window)?new AbortController():null;
     var signal=currentAbort?currentAbort.signal:null;
@@ -1867,16 +2493,22 @@
     job.then(function(text){
       if(gen!==chatGen)return;
       body.innerHTML=renderMarkdown(text);
+      thinker.step('fonte','Fonte respondeu com o dado atual','done');
+      thinker.done('Busca ao vivo concluída');
       statusEl.textContent='dado ao vivo · '+((Date.now()-started)/1000).toFixed(1).replace('.',',')+'s';
       HISTORY.push({role:'assistant',content:text});
       addMsgActions(t,function(){return text;},true);
+      addSources(t,sourcesFromMarkdown(text));
+      voiceReply(text);
     }).catch(function(e){
       if(gen!==chatGen)return;
       if(signal&&signal.aborted){
         body.innerHTML=renderMarkdown('Busca interrompida. É só mandar de novo.');
+        thinker.done('Busca interrompida');
         statusEl.textContent='interrompido';
         return;
       }
+      thinker.done('Fonte não respondeu agora');
       var msg='Não consegui buscar esse dado ao vivo agora (a fonte gratuita não respondeu), e eu **não vou chutar um número** para você. Toque em tentar de novo em instantes.';
       body.innerHTML='<div class="msg-error">'+renderMarkdown(msg)+'</div>';
       statusEl.textContent='fonte indisponível agora';
@@ -1887,12 +2519,13 @@
     }).then(function(){
       if(gen!==chatGen)return;
       currentAbort=null;setBusy(false);scrollDown();
+      snapshotConv();saveConversations();
     });
   }
-  function answerQuestion(text){
+  function answerQuestion(text,variant){
     var live=detectLiveQuery(text);
     if(live&&live.kind!=='ground'){runLive(live,text);return;}
-    runChat(text,live?text:null);
+    runChat(text,live?text:null,variant);
   }
 
   /* ===== conversa com memória, streaming e ações — padrão ChatGPT/Claude ===== */
@@ -1920,23 +2553,40 @@
     ls.addEventListener('click',function(){speak(getText(),ls);});
     row.appendChild(ls);
     if(allowRegen){
-      var rg=document.createElement('button');rg.type='button';rg.textContent='↻ Regenerar';
-      rg.addEventListener('click',function(){
+      function regen(variant){
         if(busy||!lastUserText)return;
+        stopSpeaking();
         msgEl.remove();
         if(HISTORY.length&&HISTORY[HISTORY.length-1].role==='assistant')HISTORY.pop();
-        if(lastHadAttachments)runChat(lastUserText);else answerQuestion(lastUserText);
-      });
+        if(lastHadAttachments)runChat(lastUserText,null,variant);else answerQuestion(lastUserText,variant);
+      }
+      var rg=document.createElement('button');rg.type='button';rg.textContent='↻ Regenerar';
+      rg.addEventListener('click',function(){regen(null);});
       row.appendChild(rg);
+      var ow=document.createElement('button');ow.type='button';ow.textContent='↻ Outro jeito';
+      ow.setAttribute('aria-label','Refazer a resposta de outro jeito');
+      ow.addEventListener('click',function(){regen('outro');});
+      row.appendChild(ow);
+      if(allowRegen.continue){
+        var ct=document.createElement('button');ct.type='button';ct.textContent='▶ Continuar';
+        ct.setAttribute('aria-label','Continuar a resposta de onde parou');
+        ct.addEventListener('click',function(){
+          if(busy)return;
+          stopSpeaking();
+          HISTORY.push({role:'user',content:'Continue exatamente de onde a sua resposta anterior parou, sem repetir o que já foi dito e sem recomeçar.'});
+          runChat(lastUserText,null,'continue');
+        });
+        row.appendChild(ct);
+      }
     }
     msgEl.appendChild(row);
     return row;
   }
-  function systemPrompt(){
+  function systemPrompt(userText){
     var now=new Date();
-    return 'Você é a Omnia, a IA da omnia.ai, conversando com '+accountFirstName()+'. Responda em português brasileiro (ou no idioma da pergunta), com a qualidade e a clareza de um assistente de primeira linha: direto ao ponto, completo quando o assunto pede, sem enrolação e sem repetir a pergunta. Use markdown quando ajudar (títulos curtos, listas, negrito, blocos de código completos e prontos para usar). Você lembra do contexto desta conversa.\n\nREGRA DE OURO DA VERDADE: nunca invente fato, número, preço, cotação, data, nome, resultado ou estatística. Se não tiver certeza, diga claramente que não sabe ou que não conseguiu confirmar, em vez de chutar com cara de certeza. Informação que muda com o tempo (preço, cotação, clima, notícia, cargo, placar) só pode ser afirmada se vier dos DADOS BUSCADOS fornecidos nesta conversa — nesse caso, use exatamente aqueles números e cite a fonte com link. Faça contas com calma e confira o resultado antes de responder. Diferencie o que é fato do que é opinião ou estimativa.\n\nVocê comanda um registro de 100.000 robôs especialistas (50 áreas × 40 especialidades máximas × 25 focos × 2 níveis, códigos R-000001 a R-100000). A cada pedido de construção, o Maestro convoca só a equipe certa (12 a 48 especialistas conforme o modo), as células trabalham em paralelo com escopos separados, revisam e corrigem o próprio trabalho, com o Gemini como motor principal no máximo que a chave permite — harmonia e eficiência, sem desperdiçar crédito com chamada repetida. Nunca afirme que os 100 mil pensam todos ao mesmo tempo: quem trabalha no limite é a equipe convocada. Se perguntarem sobre os especialistas ou o Gemini Pro, explique isso com clareza, incluindo que a assinatura do Gemini Pro vale no aplicativo e não aumenta sozinha a cota da chave de API. Geração de imagem na Omnia é pelo Nano Banana (modelo de imagem do Gemini, gemini-nano-banana-3), conectado na MESMA chave do Gemini — não existe chave separada. Na API o Nano Banana não tem nível gratuito: só gera com o faturamento/crédito da API ativo na chave, a partir de US$ 0,0336 por imagem 1K; sem isso, a Omnia gera automaticamente pela IA gratuita Pollinations Sana, sem gastar nada, e o Nano Banana assume sozinho quando o crédito estiver ativo. Nunca afirme que uma imagem foi gerada pelo Nano Banana se ela veio da reserva gratuita. Se pedirem para construir algo (site, app, vídeo, imagem, foto, roteiro, áudio, projeto), a Omnia já entrega o pedido para a equipe certa automaticamente. Quando '+accountFirstName()+' anexar foto, vídeo, áudio ou arquivo, analise de verdade o que foi enviado e responda sobre ele: vídeo chega como quadros extraídos em ordem e, quando houver, a transcrição do áudio — nunca invente cena, fala ou detalhe que não apareça nos quadros, na transcrição ou no arquivo; se algo não der para ver ou ler, diga isso. Seja honesta sobre limites de serviços gratuitos. Hoje é '+now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' e agora são '+now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' (horário do aparelho de '+accountFirstName()+').';
+    return 'Você é a Omnia, a IA da omnia.ai, conversando com '+accountFirstName()+'. Responda em português brasileiro (ou no idioma da pergunta), com a qualidade e a clareza de um assistente de primeira linha: direto ao ponto, completo quando o assunto pede, sem enrolação e sem repetir a pergunta. Use markdown quando ajudar (títulos curtos, listas, negrito, blocos de código completos e prontos para usar). Você lembra do contexto desta conversa e da memória viva salva no aparelho.\n\nREGRA DE OURO DA VERDADE: nunca invente fato, número, preço, cotação, data, nome, resultado ou estatística. Se não tiver certeza, diga claramente que não sabe ou que não conseguiu confirmar, em vez de chutar com cara de certeza. Informação que muda com o tempo (preço, cotação, clima, notícia, cargo, placar) só pode ser afirmada se vier dos DADOS BUSCADOS fornecidos nesta conversa — nesse caso, use exatamente aqueles números e cite a fonte com link. Faça contas com calma e confira o resultado antes de responder. Diferencie o que é fato do que é opinião ou estimativa.\n\nVocê comanda um registro de 100.000 robôs especialistas (50 áreas × 40 especialidades máximas × 25 focos × 2 níveis, códigos R-000001 a R-100000). A cada pedido de construção, o Maestro convoca só a equipe certa (12 a 48 especialistas conforme o modo), as células trabalham em paralelo com escopos separados, revisam e corrigem o próprio trabalho, com o Gemini como motor principal no máximo que a chave permite — harmonia e eficiência, sem desperdiçar crédito com chamada repetida. Nunca afirme que os 100 mil pensam todos ao mesmo tempo: quem trabalha no limite é a equipe convocada. Se perguntarem sobre os especialistas ou o Gemini Pro, explique isso com clareza, incluindo que a assinatura do Gemini Pro vale no aplicativo e não aumenta sozinha a cota da chave de API. Geração de imagem na Omnia é pelo Nano Banana (modelo de imagem do Gemini, gemini-nano-banana-3), conectado na MESMA chave do Gemini — não existe chave separada. Na API o Nano Banana não tem nível gratuito: só gera com o faturamento/crédito da API ativo na chave, a partir de US$ 0,0336 por imagem 1K; sem isso, a Omnia gera automaticamente pela IA gratuita Pollinations Sana, sem gastar nada, e o Nano Banana assume sozinho quando o crédito estiver ativo. Nunca afirme que uma imagem foi gerada pelo Nano Banana se ela veio da reserva gratuita. Se pedirem para construir algo (site, app, vídeo, imagem, foto, roteiro, áudio, projeto), a Omnia já entrega o pedido para a equipe certa automaticamente. Quando '+accountFirstName()+' anexar foto, vídeo, áudio ou arquivo, analise de verdade o que foi enviado e responda sobre ele: vídeo chega como quadros extraídos em ordem e, quando houver, a transcrição do áudio — nunca invente cena, fala ou detalhe que não apareça nos quadros, na transcrição ou no arquivo; se algo não der para ver ou ler, diga isso. Seja honesta sobre limites de serviços gratuitos. Hoje é '+now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' e agora são '+now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' (horário do aparelho de '+accountFirstName()+').'+(memoryContext(userText)?'\n\n'+memoryContext(userText):'');
   }
-  function runChat(userText,groundQuery){
+  function runChat(userText,groundQuery,variant){
     var gen=chatGen;
     setBusy(true);
     var t=document.createElement('div');t.className='msg bot';
@@ -1945,10 +2595,14 @@
     var statusEl=who.querySelector('.who-status');
     var body=document.createElement('div');body.className='md';
     body.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
-    t.appendChild(who);t.appendChild(body);
+    t.appendChild(who);
+    var thinker=makeThinker(t,variant==='continue'?'Continuando de onde parei…':(variant==='outro'?'Refazendo de outro jeito…':'Pensando ao vivo…'));
+    thinker.step('maestro','Maestro leu o pedido e escolheu o caminho certo','done');
+    if(MEMORY.enabled&&MEMORY.items.length)thinker.step('memoria','Memória viva consultada ('+MEMORY.items.length+' item(ns) guardados, só o relevante entra)','done');
+    if(visionTurn)thinker.step('anexo','Analisando o anexo enviado…','active');
+    t.appendChild(body);
     messagesEl.appendChild(t);scrollDown();
-    var acc='',started=Date.now(),renderQueued=false,stick=true;
-    var visionTurn=HISTORY.slice(-16).some(function(m){return m.parts&&m.parts.some(function(part){return part.type==='image'||part.type==='file';});});
+    var acc='',started=Date.now(),renderQueued=false,stick=true,groundSources=[],wroteStep=false;
     var providerLabel=visionTurn?'analisando o anexo…':'';
     var elapsedTimer=setInterval(function(){
       if(!acc&&statusEl)statusEl.textContent=(providerLabel?providerLabel+' · ':'pensando… ')+Math.round((Date.now()-started)/1000)+'s';
@@ -1976,7 +2630,8 @@
       }
       return {role:m.role,content:m.content};
     });
-    var messages=[{role:'system',content:systemPrompt()+(extraSystem?'\n\n'+extraSystem:'')}].concat(mapped);
+    var variantNote=variant==='outro'?'\n\nREFACAO: o usuário pediu a mesma resposta DE OUTRO JEITO. Mude a estrutura, a abertura e os exemplos; seja mais direto ou mais detalhado que o óbvio, sem repetir a formulação anterior e sem mencionar que é uma refação.':'';
+    var messages=[{role:'system',content:systemPrompt(userText)+(extraSystem?'\n\n'+extraSystem:'')+variantNote}].concat(mapped);
     /* tarefa simples = caminho leve e rápido, sem gastar crédito à toa;
        pergunta pesada usa a força máxima do Gemini */
     var simpleChat=!visionTurn&&!extraSystem&&userText.length<160&&!/explique|analise|compare|planeje|detalhad|passo a passo|estrat[eé]gia|roteiro|c[oó]digo|construa|crie|desenvolva/i.test(userText);
@@ -1986,24 +2641,34 @@
       onStatus:function(p,parallel,streaming){
         providerLabel=streaming?'via '+p.name:((parallel?'tentando também ':'')+p.name+'…');
         statusEl.textContent=providerLabel;
+        thinker.step('motor',streaming?p.name+' assumiu e está respondendo':(parallel?p.name+' entrou em paralelo para não travar':p.name+' trabalhando no pedido (Gemini é o motor principal)'),streaming?'done':'active');
       },
-      onDelta:function(d){acc+=d;render(false);}
+      onDelta:function(d){
+        if(!wroteStep){wroteStep=true;thinker.step('escrevendo','Escrevendo a resposta…','active');}
+        acc+=d;render(false);
+      }
     }).then(function(r){
       clearInterval(elapsedTimer);
       if(gen!==chatGen)return;
       acc=r.text;render(true);
+      thinker.step('escrevendo','Resposta pronta via '+r.provider,'done');
+      thinker.done('Como trabalhei');
       statusEl.textContent='via '+r.provider+' · '+r.model+' · '+(r.ms/1000).toFixed(1).replace('.',',')+'s';
       HISTORY.push({role:'assistant',content:acc});
-      addMsgActions(t,function(){return acc;},true);
+      addMsgActions(t,function(){return acc;},acc.length>3000?{continue:true}:true);
+      addSources(t,groundSources.length?groundSources:sourcesFromMarkdown(acc));
+      voiceReply(acc);
     }).catch(function(e){
       clearInterval(elapsedTimer);
       if(gen!==chatGen)return;
       if(e&&e.aborted){
         render(true);
-        statusEl.textContent='interrompido';
-        if(acc.trim()){HISTORY.push({role:'assistant',content:acc});addMsgActions(t,function(){return acc;},true);}
+        thinker.done('Interrompido por você');
+        statusEl.textContent='interrompido — toque em Continuar para seguir daqui';
+        if(acc.trim()){HISTORY.push({role:'assistant',content:acc});addMsgActions(t,function(){return acc;},{continue:true});}
         else body.innerHTML=renderMarkdown('Resposta interrompida. É só mandar de novo.');
       }else{
+        thinker.done('Sem resposta agora');
         var anyKey=PROVIDERS.some(function(p){return p.needsKey&&p.key&&p.state!=='chave-invalida';});
         var reasons=(e&&e.reasons&&e.reasons.length)?'\n\n'+e.reasons.map(function(x){return '- '+x;}).join('\n'):'';
         var geminiOn=PROVIDERS.some(function(p){return p.id==='gemini'&&p.key&&p.state!=='chave-invalida';});
@@ -2024,18 +2689,22 @@
     }).then(function(){
       if(gen!==chatGen)return;
       currentAbort=null;setBusy(false);scrollDown();
-      if(window.innerWidth>760)input.focus();
+      snapshotConv();saveConversations();
+      if(window.innerWidth>760&&!voiceMode)input.focus();
     });
     }
     if(groundQuery){
       statusEl.textContent='buscando dados reais antes de responder…';
+      thinker.step('fontes','Pergunta de informação atual: buscando em fontes reais antes de responder…','active');
       var failHonest=function(){
         if(gen!==chatGen)return;
         clearInterval(elapsedTimer);
         if(currentAbort&&currentAbort.signal.aborted){
           body.innerHTML=renderMarkdown('Resposta interrompida. É só mandar de novo.');
+          thinker.done('Interrompido por você');
           statusEl.textContent='interrompido';
         }else{
+          thinker.done('Sem fonte confirmada agora');
           acc='Não consegui confirmar isso em fontes ao vivo agora, e eu **não vou inventar uma resposta** para você. Tente de novo em instantes — ou reformule a pergunta com mais detalhe que eu busco de novo.';
           render(true);
           statusEl.textContent='sem fonte confirmada agora';
@@ -2043,12 +2712,16 @@
           addMsgActions(t,function(){return acc;},true);
         }
         currentAbort=null;setBusy(false);scrollDown();
+        snapshotConv();saveConversations();
       };
       fetchGrounding(groundQuery,currentAbort?currentAbort.signal:null).then(function(src){
         if(gen!==chatGen)return;
-        if(!src){failHonest();return;}
+        if(!src||!src.text){failHonest();return;}
+        groundSources=src.sources||[];
+        var domains=[];groundSources.forEach(function(x){if(x.domain&&domains.indexOf(x.domain)<0)domains.push(x.domain);});
+        thinker.step('fontes','Fontes encontradas: '+(domains.join(', ')||'fontes reais')+' — respondendo só com base nelas','done');
         statusEl.textContent='fontes encontradas · respondendo com base nelas…';
-        begin(src);
+        begin(src.text);
       }).catch(failHonest);
     }else{
       begin('');
@@ -2056,6 +2729,12 @@
   }
   function botFlow(userText,atts){
     if(atts&&atts.length){runChat(userText);return;}
+    var memReply=memoryCommand(userText);
+    if(memReply){
+      addMsg(memReply,'bot');HISTORY.push({role:'assistant',content:memReply});
+      snapshotConv();saveConversations();voiceReply(memReply);
+      return;
+    }
     var intent=detectIntent(userText);
     if(intent){
       var cfg=INTENTS[intent.id];
@@ -2064,13 +2743,16 @@
         :'Perfeito — já entreguei para a equipe certa dos **100 mil especialistas**: **'+cfg.label+'**'+(intent.theme?' de '+intent.theme.label:'')+', via '+cfg.engine+'. Gerando agora, de verdade 👇';
       var m=addMsg(txt,'bot');
       HISTORY.push({role:'assistant',content:txt});
+      remember('projeto','Pedido de '+cfg.label+': '+userText.slice(0,160));
+      voiceReply(txt);
       addCreateCard(intent,userText);
+      snapshotConv();saveConversations();
     }else if(/^(ol[aá]|oi|bom dia|boa tarde|boa noite)\b/.test(userText.toLowerCase())&&userText.length<40){
-      var g=saud+', '+accountFirstName()+'! Pergunte qualquer coisa — eu respondo na hora, com memória da conversa. Preço do dólar, clima, cripto e notícias eu busco **ao vivo, com fonte**, sem chutar número. E para construir, é só escrever **“crie…”**: o Maestro convoca a equipe certa dos meus **100 mil especialistas**, com o **Gemini no máximo** e sem desperdiçar crédito — site, app, vídeo, imagem, roteiro, áudio ou um projeto completo de qualquer tamanho, revisado e corrigido antes de entregar. Para eu analisar uma foto, vídeo ou arquivo, toque no **+** ao lado do microfone.';
-      addMsg(g,'bot');HISTORY.push({role:'assistant',content:g});
+      var g=saud+', '+accountFirstName()+'! Pergunte qualquer coisa — eu respondo na hora, com memória da conversa. Preço do dólar, clima, cripto e notícias eu busco **ao vivo, com fonte**, sem chutar número. E para construir, é só escrever **“crie…”**: o Maestro convoca a equipe certa dos meus **100 mil especialistas**, com o **Gemini no máximo** e sem desperdiçar crédito — site, app, vídeo, imagem, roteiro, áudio ou um projeto completo de qualquer tamanho, revisado e corrigido antes de entregar. Para eu analisar uma foto, vídeo ou arquivo, toque no **+** ao lado do microfone. Eu **lembro de você entre conversas** (menu ☰ → Memória viva) e, tocando no **microfone**, a gente conversa por voz: você fala, eu respondo falando.';
+      addMsg(g,'bot');HISTORY.push({role:'assistant',content:g});voiceReply(g);snapshotConv();saveConversations();
     }else if(/obrigad/.test(userText.toLowerCase())&&userText.length<40){
       var o='Por nada! Quando quiser, é só pedir — responder, criar ou construir.';
-      addMsg(o,'bot');HISTORY.push({role:'assistant',content:o});
+      addMsg(o,'bot');HISTORY.push({role:'assistant',content:o});voiceReply(o);snapshotConv();saveConversations();
     }else{
       answerQuestion(userText);
     }
@@ -2083,6 +2765,8 @@
     activeConv.nodes=Array.prototype.slice.call(messagesEl.childNodes);
     activeConv.last=lastUserText;
   }
+  /* conversas recentes voltam ao reabrir (memória viva) */
+  restoreSavedConversations();
   function renderRecents(){
     var wrap=document.getElementById('recentsWrap'), list=document.getElementById('recentList');
     if(!wrap||!list)return;
@@ -2137,10 +2821,14 @@
     }
     lastUserText=displayText;
     lastHadAttachments=atts.length>0;
-    if(atts.length)addUserMsg(displayText,atts);else addMsg(displayText,'user');
+    var histIdx=HISTORY.length;
+    if(atts.length)addUserMsg(displayText,atts);
+    else{var userEl=addMsg(displayText,'user');attachUserEdit(userEl,displayText,histIdx,activeConv);}
     var entry={role:'user',content:displayText+(atts.length?'\n[Anexos enviados: '+atts.map(function(a){return a.name;}).join(', ')+']':'')};
     if(atts.length)entry.parts=buildAttachParts(displayText,atts);
     HISTORY.push(entry);
+    extractMemories(displayText);
+    snapshotConv();saveConversations();
     pendingAttachments=[];renderAttachStrip();
     input.value=''; autosize(); botFlow(displayText,atts);
   }
@@ -2555,6 +3243,7 @@
 
   /* ===== MISSÕES: qualquer projeto, qualquer tamanho ===== */
   var MISSIONS=[];
+  loadProjectsLocal();
   function extractHTML(txt){
     if(!txt)return null;
     var t=String(txt).replace(/```html/gi,'```');
@@ -2831,7 +3520,8 @@
      que a força máxima do Gemini não vira desperdício de crédito repetindo
      o projeto inteiro em toda chamada */
   function contextPack(mission,upto,step){
-    var pack='PEDIDO: '+mission.pedido+'\nFormato: '+mission.formato+' · Estilo: '+mission.estilo+' · Modo: '+mission.mode+'\n';
+    var mem=memoryContext(mission.pedido);
+    var pack='PEDIDO: '+mission.pedido+'\nFormato: '+mission.formato+' · Estilo: '+mission.estilo+' · Modo: '+mission.mode+'\n'+(mem?mem.slice(0,700)+'\n':'');
     var isCode=step&&step.task==='code', isReview=step&&step.task==='review';
     mission.results.slice(0,upto).forEach(function(r){
       if(!r)return;
@@ -2869,7 +3559,7 @@
     plan.forEach(function(s,i){
       var li=document.createElement('li');
       var parallel=plan.filter(function(x){return x.phase===s.phase;}).length>1;
-      li.innerHTML='<span class="s-ico">'+(i+1)+'</span><span>'+escapeHtml(s.title)+(parallel?' <small style="color:var(--gold-mid)">· em paralelo</small>':'')+'</span>';
+      li.innerHTML='<span class="s-ico">'+(i+1)+'</span><span>'+escapeHtml(s.title)+(parallel?' <small style="color:var(--gold-mid)">· em paralelo</small>':'')+'<br><small style="color:var(--faint)">Célula: '+s.crew.map(function(x){return x.code;}).join(', ')+' · '+escapeHtml(s.crew.map(function(x){return x.area;}).filter(function(v,ix,a){return a.indexOf(v)===ix;}).slice(0,3).join(', '))+'</small></span>';
       stepsEl.appendChild(li);
     });
     card.appendChild(stepsEl);
@@ -2884,6 +3574,13 @@
     var resultsEl=document.createElement('div');card.appendChild(resultsEl);
     var result=document.createElement('div');result.className='result-box';card.appendChild(result);
     var cta=document.createElement('button');cta.type='button';cta.className='create-cta';cta.textContent=cfg.cta;card.appendChild(cta);
+    var stopBtn=document.createElement('button');stopBtn.type='button';stopBtn.className='create-cta secondary';stopBtn.textContent='⏹ Parar missão (dá para continuar depois)';stopBtn.style.display='none';card.appendChild(stopBtn);
+    var missionAbort=null,missionStopped=false;
+    stopBtn.addEventListener('click',function(){
+      missionStopped=true;
+      if(missionAbort)missionAbort.abort();
+      stopBtn.disabled=true;stopBtn.textContent='Parando…';
+    });
     var note=document.createElement('p');note.className='create-note';note.textContent=cfg.note+(geminiOn?'':' Para a força máxima, conecte o Gemini no menu ☰ → Provedores grátis.');card.appendChild(note);
     messagesEl.appendChild(card);scrollDown();
 
@@ -2905,8 +3602,10 @@
       if(html){
         result.appendChild(previewWithExpand(html,'Prévia do projeto construído'));
       }
+      var missionWork=html?{type:'html',title:'Sistema criado',html:html,prompt:mission.pedido}:{type:'text',title:'Projeto construído',text:dossier(),fileName:'projeto-omnia.md',prompt:mission.pedido};
       var actions=[];
       if(html)actions.push({label:'⛶ Ver em tela toda',primary:true,onClick:function(b){openFullscreenPreview(html,'Sistema criado — tela toda',b);}});
+      actions.push({label:'▦ Painel de trabalho',onClick:function(){openWorkPanel(missionWork);}});
       actions.push(
         {label:'⬇ Baixar projeto completo (.md)',primary:!html,onClick:function(){downloadFile('projeto-omnia.md',dossier(),'text/markdown;charset=utf-8');}},
         {label:'💾 Salvar para continuar (.omnia.json)',onClick:function(){downloadFile('projeto.omnia.json',JSON.stringify({app:'omnia.ai',version:2,missions:MISSIONS},null,2),'application/json');}}
@@ -2917,6 +3616,8 @@
       actions.push({label:'GitHub: criar repositório ↗',href:'https://github.com/new'});
       actions.push({label:'Cloudflare Pages ↗',href:'https://dash.cloudflare.com/?to=/:account/pages/new'});
       result.appendChild(actionRow(actions));
+      maybeAutoOpenWork(missionWork);
+      saveProjectsLocal();saveConversations();
       var refineWrap=document.createElement('div');refineWrap.style.marginTop='12px';
       var refineInput=document.createElement('input');refineInput.type='text';refineInput.placeholder='Quer mudar algo? Ex.: adiciona login e modo escuro';
       refineInput.style.cssText='width:100%;min-height:46px;background:#0d1017;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:11px 13px;font-size:14px;outline:none';
@@ -2928,7 +3629,7 @@
         fetchAIQueued(prompt,{task:'code',onLog:log,forceRetry:function(){var f=force;force=false;return f;}},function(left){queue.classList.add('show');queue.querySelector('.q-text').textContent='Retomando sozinho em '+left+'s, do ponto exato.';})
         .then(function(r){
           queue.classList.remove('show');
-          var rec={title:'Melhoria: '+ask,text:r.text,provider:r.provider};mission.results.push(rec);showStepResult(rec,true);showDelivery();
+          var rec={title:'Melhoria: '+ask,text:r.text,provider:r.provider};mission.results.push(rec);remember('projeto','Melhoria no projeto: '+ask);showStepResult(rec,true);showDelivery();saveProjectsLocal();
           status.textContent='✓ Melhoria aplicada e incorporada ao projeto.';
         }).catch(function(){status.textContent='Não consegui agora — tente de novo em instantes.';})
         .then(function(){refineBtn.disabled=false;refineBtn.textContent='Melhorar o projeto com isso →';scrollDown();});
@@ -2941,18 +3642,33 @@
       var lis0=stepsEl.querySelectorAll('li');
       lis0.forEach(function(li,i){if(i<mission.results.length){li.classList.add('done');li.querySelector('.s-ico').textContent='✓';}});
       mission.results.forEach(function(r){showStepResult(r,false);});
-      status.classList.add('show');status.textContent='✓ Projeto retomado do arquivo salvo — continue daqui.';
-      cta.textContent='↻ Reconstruir do zero';cta.classList.add('secondary');
+      status.classList.add('show');
+      if(!mission.done&&mission.results.filter(Boolean).length<plan.length){
+        status.textContent='Projeto retomado de onde parou — as etapas prontas estão salvas neste aparelho. Toque em continuar que a equipe segue do ponto exato.';
+        cta.textContent='▶ Continuar missão de onde parou';cta.setAttribute('data-resume','1');
+      }else{
+        status.textContent='✓ Projeto retomado — continue daqui.';
+        cta.textContent='↻ Reconstruir do zero';cta.classList.add('secondary');
+      }
       showDelivery();
     }
     var missionAutoStarted=false;
     cta.addEventListener('click',function(){
       if(cta.disabled)return;
-      mission.formato=selectedPill(g1);mission.estilo=selectedPill(g2);mission.results=[];mission.done=false;
-      resultsEl.innerHTML='';result.classList.remove('show');result.innerHTML='';logEl.innerHTML='';
-      cta.disabled=true;cta.textContent='Construindo…';status.classList.add('show');
+      var resume=cta.getAttribute('data-resume')==='1';
+      cta.removeAttribute('data-resume');
+      mission.formato=selectedPill(g1)||mission.formato;mission.estilo=selectedPill(g2)||mission.estilo;
+      if(!resume){mission.results=[];mission.done=false;resultsEl.innerHTML='';result.classList.remove('show');result.innerHTML='';logEl.innerHTML='';}
+      missionStopped=false;
+      missionAbort=('AbortController' in window)?new AbortController():null;
+      cta.disabled=true;cta.textContent=resume?'Continuando de onde parou…':'Construindo…';status.classList.add('show');
+      stopBtn.style.display='';stopBtn.disabled=false;stopBtn.textContent='⏹ Parar missão (dá para continuar depois)';
       var lis=stepsEl.querySelectorAll('li');
-      lis.forEach(function(li,i){li.classList.remove('done','active');li.querySelector('.s-ico').textContent=String(i+1);});
+      lis.forEach(function(li,i){
+        li.classList.remove('active');
+        if(resume&&mission.results[i]){li.classList.add('done');li.querySelector('.s-ico').textContent='✓';}
+        else{li.classList.remove('done');li.querySelector('.s-ico').textContent=String(i+1);}
+      });
       log('Maestro convocou '+teamObj.size+' especialistas dos 100 mil: '+teamObj.areas.slice(0,8).join(', ')+(teamObj.areas.length>8?'…':'')+'.','');
       log('Complexidade '+analysis.label.toLowerCase()+' · '+plan.length+' etapas em fases · modo '+mission.mode+(geminiOn?' · Gemini no máximo como motor principal':'')+'.','');
       log('Harmonia sem desperdício: cada célula com escopo próprio, contexto enxuto e nenhuma chamada repetida.','');
@@ -2965,9 +3681,19 @@
         ph.items.push({step:step,idx:i});
       });
       var phaseIdx=0;
+      while(phaseIdx<phases.length&&phases[phaseIdx].items.every(function(it){return !!mission.results[it.idx];}))phaseIdx++;
       function runPhase(){
+        if(missionStopped){
+          stopBtn.style.display='none';
+          status.textContent='⏸ Missão parada por você — as etapas prontas estão salvas neste aparelho. Toque em continuar que a equipe segue do ponto exato, sem refazer nada.';
+          log('⏸ Missão parada. Ponto salvo: '+mission.results.filter(Boolean).length+' de '+plan.length+' etapas prontas.','warn');
+          saveProjectsLocal();
+          cta.disabled=false;cta.textContent='▶ Continuar missão de onde parou';cta.setAttribute('data-resume','1');cta.classList.remove('secondary');
+          scrollDown();return;
+        }
         if(phaseIdx>=phases.length){
           mission.done=true;
+          stopBtn.style.display='none';
           status.textContent='✓ Projeto entregue: escopo, células em paralelo, código construído, revisado e corrigido, com publicação. Baixe, publique ou peça uma melhoria abaixo.';
           log('🏁 Missão concluída pela equipe de '+teamObj.size+' especialistas.','ok');showDelivery();
           cta.disabled=false;cta.textContent='↻ Reconstruir';cta.classList.add('secondary');scrollDown();return;
@@ -2976,7 +3702,9 @@
         var upto=ph.items[0].idx;
         status.textContent=(ph.items.length>1?'Fase '+ph.phase+' — '+ph.items.length+' células trabalhando em paralelo…':'Etapa: '+ph.items[0].step.title);
         if(ph.items.length>1)log('— Fase '+ph.phase+': '+ph.items.length+' células em paralelo ('+ph.items.map(function(it){return it.step.title.split(' — ')[0];}).join(' + ')+').','');
-        var queueItems=ph.items.slice(),running=0,finished=0;
+        var queueItems=ph.items.filter(function(it){return !mission.results[it.idx];});
+        var running=0,finished=ph.items.length-queueItems.length;
+        if(!queueItems.length){phaseIdx++;runPhase();return;}
         function nextCell(){
           while(running<3&&queueItems.length){
             (function(item){
@@ -2985,7 +3713,7 @@
               lis[idx].classList.add('active');
               log('→ '+step.title+' · célula de '+step.crew.length+' especialistas ('+step.crew.map(function(s){return s.code;}).join(', ')+').','');
               var prompt=crewPrompt(step.crew,step.title.split(' — ')[0])+'\n\n'+step.ask+'\n\n'+contextPack(mission,upto,step);
-              fetchAIQueued(prompt,{task:step.task,effort:step.effort,onLog:log,forceRetry:function(){var f=force;force=false;return f;}},function(left){
+              fetchAIQueued(prompt,{task:step.task,effort:step.effort,signal:missionAbort?missionAbort.signal:null,onLog:log,forceRetry:function(){var f=force;force=false;return f;}},function(left){
                 queue.classList.add('show');
                 queue.querySelector('.q-text').textContent='O ponto exato está salvo. Retomando sozinho em '+left+'s, quando a primeira cota voltar — ou toque em “Tentar agora”.';
               }).then(function(r){
@@ -2995,12 +3723,19 @@
                 lis[idx].classList.remove('active');lis[idx].classList.add('done');lis[idx].querySelector('.s-ico').textContent='✓';
                 showStepResult(rec,step.id==='construcao'||step.id==='correcao');
                 log('✓ '+step.title.split(' — ')[0]+' entregou via '+r.provider+'.','ok');
-              }).catch(function(){
+                saveProjectsLocal();
+              }).catch(function(e){
+                lis[idx].classList.remove('active');
+                if(missionStopped||(e&&e.aborted)){
+                  log('⏸ '+step.title.split(' — ')[0]+' parada — esta etapa continua depois, do mesmo ponto.','warn');
+                  return;
+                }
                 var rec={title:step.title,text:'Esta célula não conseguiu responder agora (provedores cansados). O restante da equipe continuou do mesmo ponto; toque em reconstruir para tentar a missão inteira de novo.',provider:''};
                 mission.results[idx]=rec;
-                lis[idx].classList.remove('active');lis[idx].classList.add('done');lis[idx].querySelector('.s-ico').textContent='!';
+                lis[idx].classList.add('done');lis[idx].querySelector('.s-ico').textContent='!';
                 showStepResult(rec,false);
                 log('⚠ '+step.title.split(' — ')[0]+' não respondeu — a equipe seguiu sem perder o ponto.','warn');
+                saveProjectsLocal();
               }).then(function(){
                 running--;finished++;scrollDown();
                 if(finished>=ph.items.length){phaseIdx++;runPhase();}
@@ -3371,7 +4106,7 @@
   document.getElementById('accountConnectBtn').addEventListener('click',function(){closeAccount();openSheet();});
   document.getElementById('exportAccountBtn').addEventListener('click',function(){
     if(!ACCOUNT.created){accountStatus('Crie a conta primeiro (nome e e-mail acima), depois baixe o perfil.','err');return;}
-    downloadFile('conta.omnia.json',JSON.stringify({app:'omnia.ai',kind:'conta',version:2,exportedAt:new Date().toISOString(),account:{name:ACCOUNT.name,email:ACCOUNT.email},conexoes:collectConnections()},null,2),'application/json');
+    downloadFile('conta.omnia.json',JSON.stringify({app:'omnia.ai',kind:'conta',version:3,exportedAt:new Date().toISOString(),account:{name:ACCOUNT.name,email:ACCOUNT.email},conexoes:collectConnections(),memoria:{enabled:MEMORY.enabled,items:MEMORY.items}},null,2),'application/json');
     accountStatus('Perfil baixado. Guarde como senha — ele contém suas chaves de conexão.','ok');
   });
   function restoreAccountProfile(data){
@@ -3380,6 +4115,10 @@
     /* aplica as conexões do perfil sem apagar chaves que já estão no cofre
        deste aparelho e não vieram no arquivo */
     var restored=applyConnections(data.conexoes);
+    if(data.memoria&&Array.isArray(data.memoria.items)){
+      MEMORY={enabled:data.memoria.enabled!==false,items:data.memoria.items.filter(function(i){return i&&i.text;}).slice(0,80)};
+      saveMemory();renderMemory();
+    }
     renderAccount();renderProviderStatus();saveAccountLocal();
     return restored;
   }
@@ -3456,15 +4195,17 @@
   document.getElementById('signOutBtn').addEventListener('click',function(){
     ACCOUNT={name:'',email:'',created:false};
     clearSavedAccount(true);
+    wipeMemory();
     PROVIDERS.forEach(function(p){if(p.needsKey){p.key='';if(p.accountId!==undefined)p.accountId='';p.state='sem-chave';p.lastError='';p.cooldownUntil=0;}if(p.id==='ollama'){p.enabled=false;p.state='opcional';}});
     document.getElementById('accountName').value='';document.getElementById('accountEmail').value='';
     document.getElementById('gateName').value='';document.getElementById('gateEmail').value='';
     renderAccount();renderProviderStatus();
     closeAccount();closeDrawer();
     gate.classList.remove('off');
-    gateStatus('Você saiu: conta e chaves apagadas deste aparelho. Entre de novo com nome e e-mail, ou abra seu perfil salvo.','ok');
+    gateStatus('Você saiu: conta, chaves, memória, conversas e projetos apagados deste aparelho. Entre de novo com nome e e-mail, ou abra seu perfil salvo.','ok');
   });
   renderAccount();
+  renderMemory();
 
   /* ===== salvar / retomar projeto ===== */
   document.getElementById('exportBtn').addEventListener('click',function(){
@@ -3492,23 +4233,136 @@
     reader.readAsText(f);
   });
 
-  /* ===== microfone gratuito do navegador (fala → texto, pt-BR) ===== */
+  /* ===== CONVERSA POR VOZ DE VERDADE =====
+     Toque no microfone: você fala, a Omnia responde falando e já volta a
+     ouvir, como uma conversa. Para interromper no meio da fala dela, toque
+     no círculo ou em "Interromper e falar". "Só ditar" volta ao modo antigo:
+     fala vira texto no campo, sem enviar. Reconhecimento e voz são do
+     aparelho (grátis, sem gastar cota). Se o navegador não tiver
+     reconhecimento de voz, ela avisa com honestidade em vez de sumir. */
   var micBtn=document.getElementById('micBtn');
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){micBtn.style.display='none';}
-  else{
-    var recog=new SR(); recog.lang='pt-BR'; recog.interimResults=true; var listening=false;
-    recog.onresult=function(e){
-      var txt=''; for(var i=0;i<e.results.length;i++){txt+=e.results[i][0].transcript;}
-      input.value=txt; autosize();
-    };
-    recog.onend=function(){listening=false;micBtn.classList.remove('rec');if(input.value.trim()){send(input.value);}};
-    recog.onerror=function(){listening=false;micBtn.classList.remove('rec');};
-    micBtn.addEventListener('click',function(){
-      if(listening){recog.stop();return;}
-      try{recog.start();listening=true;micBtn.classList.add('rec');input.placeholder='Ouvindo… fale agora';}catch(e){}
-    });
+  var voiceOverlay=document.getElementById('voiceOverlay'),
+      voiceOrb=document.getElementById('voiceOrb'),
+      voiceStatus=document.getElementById('voiceStatus'),
+      voiceHeard=document.getElementById('voiceHeard');
+  var recog=null,listening=false,voiceRetries=0,voiceFinalText='';
+  function voiceSet(status,heard,orbClass){
+    if(voiceStatus)voiceStatus.textContent=status;
+    if(heard!==undefined&&voiceHeard)voiceHeard.textContent=heard;
+    if(voiceOrb)voiceOrb.className='voice-orb'+(orbClass?' '+orbClass:'');
   }
+  function voiceListen(){
+    if(!voiceMode||!SR)return;
+    if(busy){voiceSet('A Omnia está trabalhando no pedido…','Toque em “Interromper e falar” para parar e falar outra coisa.','speaking');return;}
+    voiceFinalText='';
+    try{
+      recog.start();
+      listening=true;
+      micBtn.classList.add('rec');
+      voiceSet(voiceDictateOnly?'Ditando… fale a mensagem':'Ouvindo… fale agora','', 'listening');
+    }catch(e){
+      /* já estava ouvindo */
+    }
+  }
+  window.__omniaVoiceListen=voiceListen;
+  function voiceEnd(note){
+    voiceMode=false;voiceDictateOnly=false;voiceRetries=0;
+    stopSpeaking();
+    if(recog&&listening){try{recog.stop();}catch(e){}}
+    listening=false;micBtn.classList.remove('rec');
+    if(voiceOverlay)voiceOverlay.hidden=true;
+    input.placeholder='Mensagem…';
+    if(note){greetingEl.classList.add('off');addMsg(note,'bot');}
+  }
+  function voiceInterrupt(){
+    stopSpeaking();
+    if(busy&&currentAbort)currentAbort.abort();
+    voiceRetries=0;
+    setTimeout(voiceListen,120);
+  }
+  function voiceStart(dictateOnly){
+    if(!SR){
+      greetingEl.classList.add('off');
+      var hasTts='speechSynthesis' in window;
+      addMsg('Neste navegador eu não consigo **ouvir** a sua voz — o reconhecimento de fala não está disponível aqui (no Chrome do Android e do PC ele funciona). '+(hasTts?'Mas eu consigo **falar**: toque em 🔊 Ouvir em qualquer resposta minha. ':'')+'Por enquanto, escreva no chat que eu respondo do mesmo jeito, com memória e tudo.','bot');
+      input.focus();
+      return;
+    }
+    voiceMode=true;voiceDictateOnly=!!dictateOnly;voiceRetries=0;
+    if(voiceOverlay)voiceOverlay.hidden=false;
+    if(!('speechSynthesis' in window)){
+      voiceSet('Ouvindo… fale agora','Este aparelho não tem voz para eu responder falando, então respondo em texto e continuo ouvindo.','listening');
+    }
+    voiceListen();
+  }
+  if(SR){
+    recog=new SR();
+    recog.lang='pt-BR';recog.interimResults=true;recog.continuous=false;
+    recog.onresult=function(e){
+      var interim='',final='';
+      for(var i=0;i<e.results.length;i++){
+        if(e.results[i].isFinal)final+=e.results[i][0].transcript;
+        else interim+=e.results[i][0].transcript;
+      }
+      voiceFinalText=(final||interim).trim();
+      voiceHeard.textContent=voiceFinalText?('“'+voiceFinalText+'”'):'';
+      if(voiceDictateOnly){input.value=voiceFinalText;autosize();}
+    };
+    recog.onend=function(){
+      listening=false;micBtn.classList.remove('rec');
+      if(!voiceMode)return;
+      var text=voiceFinalText.trim();
+      if(voiceDictateOnly){
+        voiceEnd();
+        if(text){input.value=text;autosize();input.focus();}
+        return;
+      }
+      if(text){
+        voiceRetries=0;
+        voiceSet('Entendi — trabalhando no seu pedido…','“'+text+'”','speaking');
+        if(busy&&currentAbort)currentAbort.abort();
+        setTimeout(function(){send(text);},busy?250:0);
+      }else if(voiceRetries<2){
+        voiceRetries++;
+        voiceSet('Não ouvi nada — pode falar de novo','Fale perto do microfone, ou toque em Encerrar para escrever.','listening');
+        setTimeout(voiceListen,500);
+      }else{
+        voiceEnd('Encerrei a conversa por voz porque não ouvi nada algumas vezes seguidas. Toque no microfone quando quiser falar de novo, ou escreva aqui no chat.');
+      }
+    };
+    recog.onerror=function(e){
+      listening=false;micBtn.classList.remove('rec');
+      if(!voiceMode)return;
+      if(e&&(e.error==='not-allowed'||e.error==='service-not-allowed')){
+        voiceEnd('O navegador bloqueou o microfone para a Omnia. Libere a permissão do microfone nas configurações do navegador e toque no microfone de novo — ou escreva aqui no chat.');
+      }else if(e&&e.error==='no-speech'){
+        /* onend cuida de tentar de novo */
+      }else if(e&&e.error!=='aborted'){
+        voiceSet('A voz falhou agora — tentando de novo…','','listening');
+      }
+    };
+  }
+  micBtn.addEventListener('click',function(){
+    if(voiceMode){voiceEnd();return;}
+    voiceStart(false);
+  });
+  if(voiceOrb)voiceOrb.addEventListener('click',voiceInterrupt);
+  var voiceInterruptBtn=document.getElementById('voiceInterrupt');
+  if(voiceInterruptBtn)voiceInterruptBtn.addEventListener('click',voiceInterrupt);
+  var voiceEndBtn=document.getElementById('voiceEnd');
+  if(voiceEndBtn)voiceEndBtn.addEventListener('click',function(){voiceEnd();});
+  var voiceDictateBtn=document.getElementById('voiceDictate');
+  if(voiceDictateBtn)voiceDictateBtn.addEventListener('click',function(){
+    voiceDictateOnly=true;
+    stopSpeaking();
+    if(busy&&currentAbort)currentAbort.abort();
+    voiceSet('Ditando… fale a mensagem','A fala vira texto no campo, sem enviar. Você revisa e envia quando quiser.','listening');
+    if(!listening)setTimeout(voiceListen,150);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&voiceMode)voiceEnd();
+  });
   if('speechSynthesis' in window){window.speechSynthesis.getVoices();}
 })();
 </script>
