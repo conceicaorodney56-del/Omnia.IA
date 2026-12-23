@@ -257,6 +257,26 @@
   .prov-saved.show{display:block}
   .squad{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
   .squad span{font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#dde1ea}
+  /* exército de 100 mil especialistas: equipe convocada por missão */
+  .team-panel{margin-top:13px;border:1px solid rgba(232,197,71,.32);background:rgba(232,197,71,.05);border-radius:14px;padding:12px 13px}
+  .team-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .team-head b{font-size:14px}
+  .team-head .team-count{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--gold-mid)}
+  .team-panel p{margin:5px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+  .team-panel details{margin-top:9px}
+  .team-panel summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--gold-light);list-style:none;min-height:32px;display:flex;align-items:center}
+  .team-panel summary::-webkit-details-marker{display:none}
+  .team-list{list-style:none;margin:4px 0 2px;padding:0;max-height:264px;overflow-y:auto}
+  .team-list li{display:flex;gap:9px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px;line-height:1.45;color:#d8dde8}
+  .team-list li:last-child{border-bottom:none}
+  .team-list .r-id{font-family:var(--mono);font-size:11px;color:var(--gold-mid);flex:0 0 auto}
+  .spec-search{width:100%;min-height:50px;background:#0d1017;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px 14px;font-family:inherit;font-size:16px;outline:none}
+  .spec-search:focus{border-color:rgba(232,197,71,.55)}
+  .spec-math{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
+  .spec-math div{border:1px solid var(--line-soft);background:rgba(255,255,255,.03);border-radius:12px;padding:11px 12px}
+  .spec-math b{display:block;font-size:19px;letter-spacing:-.01em}
+  .spec-math span{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+  .spec-count{font-family:var(--mono);font-size:12px;color:var(--gold-mid);margin:12px 0 4px}
   .complexity{margin-top:13px}
   .complexity .c-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
   .complexity .c-top b{color:var(--gold-mid);font-family:var(--mono);font-size:11px;letter-spacing:.08em}
@@ -332,7 +352,7 @@
       <button class="gate-import" id="gateImportBtn" type="button">Já tenho um perfil salvo — abrir</button>
       <input type="file" id="gateImportFile" accept=".json,application/json" hidden />
       <p class="gate-note">A conta fica salva neste aparelho e neste navegador, sem senha e sem confirmação por e-mail. Em outro aparelho, abra seu perfil salvo ou crie a conta de novo. Para apagar tudo daqui, use “Sair e apagar” em Minha conta.</p>
-      <div class="gate-version">OMNIA 3.0</div>
+      <div class="gate-version">OMNIA 4.0 · 100 MIL ESPECIALISTAS</div>
     </div>
   </section>
 
@@ -343,14 +363,14 @@
       </button>
       <div class="model-wrap">
         <button id="modelBtn" aria-haspopup="true" aria-expanded="false">
-          <span class="dot" id="modelDot" aria-hidden="true"></span><span id="modelName">Omnia 3.0</span>
+          <span class="dot" id="modelDot" aria-hidden="true"></span><span id="modelName">Omnia 4.0</span>
           <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div id="modelMenu" role="menu" hidden>
-          <button class="model-opt sel" data-model="Omnia 3.0" role="menuitem"><span><span class="nm">Omnia 3.0</span><span class="ds">APIs salvas neste aparelho · cola uma vez só, sem repetir</span></span><span class="ck">✓</span></button>
-          <button class="model-opt" data-model="Omnia Deep" role="menuitem"><span><span class="nm">Omnia Deep</span><span class="ds">Máxima profundidade · mais especialistas</span></span><span class="ck">✓</span></button>
-          <button class="model-opt" data-model="Omnia Code" role="menuitem"><span><span class="nm">Omnia Code</span><span class="ds">Foco em programação</span></span><span class="ck">✓</span></button>
-          <button class="model-opt" data-model="Omnia Flash" role="menuitem"><span><span class="nm">Omnia Flash</span><span class="ds">O mais rápido · respostas diretas</span></span><span class="ck">✓</span></button>
+          <button class="model-opt sel" data-model="Omnia 4.0" role="menuitem"><span><span class="nm">Omnia 4.0</span><span class="ds">100 mil especialistas · Gemini no máximo · equipe de 24 por missão</span></span><span class="ck">✓</span></button>
+          <button class="model-opt" data-model="Omnia Deep" role="menuitem"><span><span class="nm">Omnia Deep</span><span class="ds">Equipe de 48 · mais células em paralelo · revisão máxima</span></span><span class="ck">✓</span></button>
+          <button class="model-opt" data-model="Omnia Code" role="menuitem"><span><span class="nm">Omnia Code</span><span class="ds">32 especialistas de código · construir, revisar e corrigir</span></span><span class="ck">✓</span></button>
+          <button class="model-opt" data-model="Omnia Flash" role="menuitem"><span><span class="nm">Omnia Flash</span><span class="ds">Equipe enxuta de 12 · o mais rápido</span></span><span class="ck">✓</span></button>
         </div>
       </div>
       <button class="icon-btn" id="newChatBtn" aria-label="Nova conversa">
@@ -418,6 +438,7 @@
       <button class="nav-item" id="newChatDrawer"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Nova conversa</button>
       <button class="nav-item" data-nav="Projetos"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Projetos</button>
       <button class="nav-item" data-nav="Code"><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Code</button>
+      <button class="nav-item" id="navSpecialists"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.6.7 2.5 2.2 2.9 4.7"/></svg>100 mil especialistas</button>
       <button class="nav-item" id="navProviders"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L9.5 22 19 9.5h-6.5z"/></svg>Provedores grátis</button>
     </nav>
     <div id="recentsWrap" hidden>
@@ -445,7 +466,7 @@
         </button>
       </div>
       <h2>Provedores gratuitos</h2>
-      <p class="sheet-sub">Uma conta sua em cada provedor, e <strong>uma chave geral por provedor</strong> — não existe chave por modelo nem por projeto: a mesma chave serve para tudo, e a Omnia escolhe o modelo sozinha. Ela usa o provedor mais rápido para cada tarefa e, se um demorar ou a cota acabar, troca sozinha sem perder o ponto. Cada cartão tem o <strong>botão direto</strong> para criar a chave grátis: toque, crie, copie e cole de volta aqui — o teste roda sozinho ao colar. Colou uma vez, a chave fica <strong>salva automaticamente neste aparelho e neste navegador</strong> — mesmo antes de criar a conta — e volta sozinha ao reabrir, sem colar de novo. Ela só some se você tocar em “Apagar chaves salvas” ou “Sair e apagar”, ou limpar os dados do navegador. Em outro navegador ou aparelho o cofre é outro: abra o perfil baixado em Minha conta para levar tudo de uma vez. Nunca cole chave no chat.</p>
+      <p class="sheet-sub">Uma conta sua em cada provedor, e <strong>uma chave geral por provedor</strong> — não existe chave por modelo nem por projeto: a mesma chave serve para tudo, e a Omnia escolhe o modelo sozinha. O <strong>Gemini é o motor principal, no máximo que a sua chave permite</strong>: modelo mais forte liberado, pensamento no nível alto nas missões de construção e revisão, e contexto longo para os 100 mil especialistas trabalharem com o projeto inteiro na cabeça. Se o Gemini demorar ou a cota acabar, os outros provedores entram em paralelo e assumem sem perder o ponto. Cada cartão tem o <strong>botão direto</strong> para criar a chave grátis: toque, crie, copie e cole de volta aqui — o teste roda sozinho ao colar. Colou uma vez, a chave fica <strong>salva automaticamente neste aparelho e neste navegador</strong> — mesmo antes de criar a conta — e volta sozinha ao reabrir, sem colar de novo. Ela só some se você tocar em “Apagar chaves salvas” ou “Sair e apagar”, ou limpar os dados do navegador. Em outro navegador ou aparelho o cofre é outro: abra o perfil baixado em Minha conta para levar tudo de uma vez. Nunca cole chave no chat.</p>
       <p class="saved-banner none" id="savedKeysBanner" role="status"></p>
       <div id="providerCards"></div>
       <div class="prov-actions">
@@ -453,7 +474,30 @@
         <button class="small-btn" id="clearKeysBtn" type="button">Apagar chaves salvas</button>
         <button class="small-btn" id="providersAccountBtn" type="button">Minha conta e conexões →</button>
       </div>
-      <p class="create-note">Sem nenhuma chave, a Omnia roda só no Pollinations (grátis, sem cadastro), que é lento e limita o uso. Conecte a Groq ou o Gemini — uma chave geral de cada, colada uma vez — e ela passa a responder em segundos, com streaming. Com vários provedores conectados, ela quase nunca para: se um demora ou cansa, outro assume do mesmo ponto.</p>
+      <p class="create-note">Sem nenhuma chave, a Omnia roda só no Pollinations (grátis, sem cadastro), que é lento e limita o uso. Para a força máxima, conecte o <strong>Gemini</strong> primeiro — ele vira o motor principal dos 100 mil especialistas — e a Groq como reforço rápido. Com vários provedores conectados, ela quase nunca para: se um demora ou cansa, outro assume do mesmo ponto.</p>
+    </div>
+  </div>
+
+  <div class="sheet" id="specialistsSheet" aria-hidden="true" aria-label="100 mil especialistas">
+    <div class="sheet-panel">
+      <div class="drawer-head">
+        <span class="wordmark">100 MIL<em> ESPECIALISTAS</em></span>
+        <button class="icon-btn" id="closeSpecialists" aria-label="Fechar especialistas">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <h2>O exército da Omnia</h2>
+      <p class="sheet-sub">São <strong>100.000 robôs especialistas catalogados</strong>, cada um com área, especialidade máxima, foco e nível — nada aleatório. Quando você pede algo no chat, o <strong>Maestro</strong> lê o pedido, pontua as áreas que ele exige e convoca a equipe certa (12 a 48 especialistas, conforme o modo). Nas missões de construção, as células trabalham <strong>em paralelo</strong> — arquitetura, design, estratégia — depois constroem, revisam em paralelo (QA, segurança, performance) e <strong>corrigem o próprio trabalho</strong> antes de entregar, com o <strong>Gemini como motor principal no máximo</strong>. Os 100 mil não pensam todos ao mesmo tempo — isso travaria o aparelho e queimaria a cota em segundos; o que trabalha no limite é a equipe convocada, com os melhores de cada especialidade. <strong>Harmonia sem desperdício:</strong> tarefa simples usa o caminho leve e rápido; tarefa pesada usa a força máxima com divisão, revisão e correção; cada célula recebe só o contexto do seu escopo e nenhuma chamada é repetida — assim o crédito/cota do Gemini rende o máximo. E o detalhe do Gemini Pro: a assinatura vale no aplicativo do Gemini e não aumenta sozinha a cota da chave de API que a Omnia usa; aqui dentro ela já extrai o máximo que a sua chave permite, e se a cota apertar, outro provedor assume sem perder o ponto.</p>
+      <div class="spec-math">
+        <div><b>50</b><span>áreas de atuação</span></div>
+        <div><b>40</b><span>especialidades máximas</span></div>
+        <div><b>25</b><span>focos de trabalho</span></div>
+        <div><b>2</b><span>níveis: Principal e Arquiteto-chefe</span></div>
+      </div>
+      <p class="sheet-sub">50 × 40 × 25 × 2 = <strong>100.000 especialistas</strong>, cada um com seu código (R-000001 a R-100000). Busque no registro inteiro:</p>
+      <input class="spec-search" id="specSearch" type="search" placeholder="Ex.: pagamentos, segurança, vídeo, mobile…" aria-label="Buscar nos 100 mil especialistas" />
+      <p class="spec-count" id="specCount" role="status"></p>
+      <ul class="team-list" id="specList"></ul>
     </div>
   </div>
 
@@ -510,7 +554,7 @@
   document.getElementById('closeDrawer').addEventListener('click',closeDrawer);
   backdrop.addEventListener('click',closeDrawer);
 
-  var currentMode='Omnia 3.0';
+  var currentMode='Omnia 4.0';
   var modelBtn=document.getElementById('modelBtn'), modelMenu=document.getElementById('modelMenu'), modelName=document.getElementById('modelName');
   modelBtn.addEventListener('click',function(e){e.stopPropagation();var open=modelMenu.hidden;modelMenu.hidden=!open;modelBtn.setAttribute('aria-expanded',String(open));});
   document.addEventListener('click',function(e){if(!modelMenu.hidden&&!modelMenu.contains(e.target)){modelMenu.hidden=true;modelBtn.setAttribute('aria-expanded','false');}});
@@ -537,9 +581,9 @@
     roteiro:{engine:'IA de texto mais rápida conectada',icon:'✍️',label:'Criação de Roteiro',cta:'Gerar roteiro agora →',formats:['30 segundos','1 minuto','3–5 minutos','Série / episódios'],styles:['Emocionante','Engraçado','Informativo','Inspirador'],steps:['Estrutura em atos / blocos','Falas e narração escritas','Indicações de cena e câmera','Roteiro pronto para virar vídeo'],note:'Depois do roteiro, escreva “transforma em vídeo” que eu já levo direto para a Criação de Vídeo.'},
     audio:{engine:'IA de texto + voz do aparelho',icon:'🎙️',label:'Criação de Áudio',cta:'Gerar áudio agora →',formats:['Narração','Podcast','Trilha / fundo','Spot / anúncio'],styles:['Voz calma','Voz energética','Voz institucional','Voz jovem'],steps:['Texto preparado para voz','Tom e ritmo definidos','Narração gerada','Mixagem e finalização prontas'],note:'Cole o texto na próxima mensagem ou peça “cria o texto também” que eu escrevo e narro.'},
     edicao:{engine:'IA de texto (plano de edição)',icon:'✂️',label:'Edição de Vídeo',cta:'Começar edição →',formats:['Reels / TikTok','YouTube','Quadrado'],styles:['Rápido / dinâmico','Cinematográfico','Limpo / minimalista'],steps:['Material organizado','Corte no ritmo certo','Legendas e trilha aplicadas','Vídeo finalizado e exportado'],note:'Descreva o material que você tem e para onde o vídeo vai — eu monto o plano de edição aqui.'},
-    site:{engine:'IA de código (Gemini/Groq/Cohere/OpenRouter, a melhor conectada)',icon:'🌐',label:'Criação de Site Premium',cta:'Gerar site + preparar deploy →',formats:['Landing page','Site institucional','Portfólio','Loja / vitrine'],styles:['Premium escuro','Minimalista claro','Luxo dourado','Moderno vibrante'],steps:['Texto e layout gerados a partir da sua ideia','Código HTML/CSS premium criado de verdade','Prévia ao vivo + download do index.html','Botões diretos: GitHub e Cloudflare Pages'],note:'Fluxo real e grátis: gerar → baixar index.html → criar repositório no GitHub → conectar na Cloudflare Pages → site no ar. Os botões de cada passo aparecem no resultado.'},
-    codigo:{engine:'IA de código (Gemini/Groq/Cohere/OpenRouter, a melhor conectada)',icon:'💻',label:'Programação / Code',cta:'Gerar código agora →',formats:['Site / Web app','Automação','App / sistema','Correção de bug'],styles:['Limpo e comentado','Rápido / direto','Completo com explicação'],steps:['Requisito entendido','Estrutura do código definida','Código gerado','Pronto para testar e publicar'],note:'Cole um trecho ou descreva o que o programa precisa fazer na próxima mensagem.'},
-    projeto:{engine:'Maestro + especialistas, cada etapa na IA certa',icon:'🧠',label:'Projeto Completo',cta:'Construir projeto agora →',formats:['App / sistema web','Plataforma / SaaS','Loja / marketplace','Jogo','Automação / robô','IA / chatbot com API'],styles:['Premium','Minimalista','Vibrante','Institucional'],steps:['Maestro entende e divide o projeto','Especialistas constroem em sequência','Revisão de qualidade e segurança','Entrega com código e deploy'],note:'Não importa o tamanho: a Omnia quebra em partes, convoca os especialistas certos e entrega o projeto montado, com código para baixar e publicar.'}
+    site:{engine:'equipe de especialistas dos 100 mil, com o Gemini no máximo',icon:'🌐',label:'Criação de Site Premium',cta:'Gerar site + preparar deploy →',formats:['Landing page','Site institucional','Portfólio','Loja / vitrine'],styles:['Premium escuro','Minimalista claro','Luxo dourado','Moderno vibrante'],steps:['Maestro convoca a equipe certa dos 100 mil','Site completo construído pelo Gemini no máximo','QA revisa e corrige o próprio código','Prévia ao vivo + download + deploy GitHub/Cloudflare'],note:'Fluxo real e grátis: gerar → revisar e corrigir → baixar index.html → criar repositório no GitHub → conectar na Cloudflare Pages → site no ar. Os botões de cada passo aparecem no resultado.'},
+    codigo:{engine:'especialistas de código dos 100 mil, com o Gemini no máximo',icon:'💻',label:'Programação / Code',cta:'Gerar código agora →',formats:['Site / Web app','Automação','App / sistema','Correção de bug'],styles:['Limpo e comentado','Rápido / direto','Completo com explicação'],steps:['Maestro convoca os especialistas de código','Código construído completo','Revisão caça erros e corrige','Pronto para testar e publicar'],note:'Cole um trecho ou descreva o que o programa precisa fazer na próxima mensagem.'},
+    projeto:{engine:'Maestro + equipe dos 100 mil especialistas, células em paralelo, Gemini no máximo',icon:'🧠',label:'Projeto Completo',cta:'Construir projeto agora →',formats:['App / sistema web','Plataforma / SaaS','Loja / marketplace','Jogo','Automação / robô','IA / chatbot com API'],styles:['Premium','Minimalista','Vibrante','Institucional'],steps:['Maestro entende, divide e convoca a equipe dos 100 mil','Células em paralelo: arquitetura, design e estratégia','Construção completa com o Gemini no máximo','Revisão em paralelo: QA, segurança e performance','Correção aplicada e entrega com código e deploy'],note:'Não importa o tamanho: a Omnia quebra em partes, convoca os especialistas certos dos 100 mil, trabalha em células paralelas, revisa, corrige e entrega o projeto montado, com código para baixar e publicar.'}
   };
 
   function detectIntent(text){
@@ -679,7 +723,7 @@
   }
   /* ===== MOTOR MULTI-PROVEDOR: escolhe, troca quando cansa, nunca perde o ponto ===== */
   var PROVIDERS=[
-    {id:'gemini',name:'Gemini',desc:'Google AI Studio · contexto longo e é quem melhor analisa fotos, vídeos, PDF e áudio que você anexa no botão + ao lado do microfone. Atenção: chave antiga que começa com AIza foi aposentada pelo Google em setembro de 2026 e não conecta mais. Crie uma chave nova no Google AI Studio (as novas começam com AQ.), cole aqui e o teste roda sozinho.',model:'gemini-3.8-flash',fallbacks:['gemini-3.5-flash-lite'],visionModels:['gemini-3.8-flash','gemini-3.5-flash-lite'],helpUrl:'https://aistudio.google.com/apikey',helpLabel:'1 · Criar chave nova no AI Studio ↗',key:'',needsKey:true,state:'sem-chave',cooldownUntil:0,calls:0,ok:0},
+    {id:'gemini',name:'Gemini — motor principal',desc:'É o cérebro dos 100 mil especialistas: a Omnia usa o Gemini primeiro em tudo, no modelo mais forte que a sua chave libera, com pensamento no nível alto nas missões de construção e revisão e contexto longo para carregar o projeto inteiro. Também é quem melhor analisa fotos, vídeos, PDF e áudio anexados no botão +. Sobre o Gemini Pro que você pagou: a assinatura vale no aplicativo do Gemini e não aumenta sozinha a cota desta chave de API — assinatura e API são separadas no Google. A Omnia já extrai o máximo que a chave permite; se um dia quiser destravar os modelos pagos aqui dentro, é o faturamento/crédito da API no AI Studio que libera, não a assinatura. Atenção: chave antiga que começa com AIza foi aposentada pelo Google em setembro de 2026 e não conecta mais. Crie uma chave nova no Google AI Studio (as novas começam com AQ.), cole aqui e o teste roda sozinho.',model:'gemini-3.8-flash',fallbacks:['gemini-3.5-flash-lite'],visionModels:['gemini-3.8-flash','gemini-3.5-flash-lite'],helpUrl:'https://aistudio.google.com/apikey',helpLabel:'1 · Criar chave nova no AI Studio ↗',key:'',needsKey:true,state:'sem-chave',cooldownUntil:0,calls:0,ok:0},
     {id:'groq',name:'Groq',desc:'O mais rápido de todos — é ele que faz a Omnia responder na hora, analisar foto anexada e transcrever o áudio de vídeos e arquivos de voz. A chave da Groq é geral: uma só (começa com gsk_) serve para todos os modelos, não existe chave específica. Toque no botão abaixo, entre ou crie a conta grátis, toque em “Create API Key”, dê qualquer nome (ex.: omnia), copie a chave gsk_ e cole aqui — o teste roda sozinho.',model:'openai/gpt-oss-120b',fallbacks:['openai/gpt-oss-20b','qwen/qwen3.8-27b'],visionModels:['meta-llama/llama-4-scout-17b-16e-instruct'],helpUrl:'https://console.groq.com/keys',helpLabel:'1 · Criar chave grátis na Groq ↗',key:'',needsKey:true,state:'sem-chave',cooldownUntil:0,calls:0,ok:0},
     {id:'openrouter',name:'OpenRouter',desc:'Uma chave geral, vários modelos gratuitos — a Omnia escolhe um disponível sozinha. Toque no botão abaixo, entre ou crie a conta grátis, toque em “Create” / “New Key”, copie a chave (começa com sk-or-) e cole aqui — o teste roda sozinho.',model:'openrouter/free',fallbacks:['google/gemma-4-31b-it:free'],visionModels:['openrouter/free','google/gemma-4-31b-it:free'],helpUrl:'https://openrouter.ai/settings/keys',helpLabel:'1 · Criar chave grátis no OpenRouter ↗',key:'',needsKey:true,state:'sem-chave',cooldownUntil:0,calls:0,ok:0},
     {id:'cloudflare',name:'Cloudflare Workers AI',desc:'10.000 Neurons grátis por dia na sua conta Cloudflare. Toque no botão abaixo, entre na sua conta, toque em “Use REST API” → “Create a Workers AI API Token”, copie o token e, na mesma tela, o Account ID. Cole os dois aqui — o teste roda sozinho.',model:'@cf/meta/llama-3.3-70b-instruct-fp8-fast',fallbacks:['@cf/openai/gpt-oss-120b','@cf/openai/gpt-oss-20b'],visionModels:['@cf/meta/llama-3.2-11b-vision-instruct'],helpUrl:'https://dash.cloudflare.com/?to=/:account/ai/workers-ai',helpLabel:'1 · Criar token na Cloudflare ↗',key:'',accountId:'',needsKey:true,state:'sem-chave',cooldownUntil:0,calls:0,ok:0},
@@ -696,24 +740,33 @@
     return Date.now()>=p.cooldownUntil;
   }
   function routeOrder(task){
-    /* cada tarefa vai para a IA certa: código/site e plano pedem o modelo mais
-       forte conectado; conversa pede o mais rápido; Cohere (1.000/mês) é
-       guardada para o trabalho pesado; Pollinations é a última reserva */
+    /* Gemini no máximo: ele é o motor principal em TODAS as tarefas — conversa,
+       código, plano, revisão e visão. Os outros são reforço: se o Gemini
+       demorar alguns segundos, o próximo entra em paralelo e quem responder
+       primeiro assume; se a cota dele acabar, o resto continua do mesmo ponto.
+       Sem chave do Gemini, a fila começa naturalmente pelo próximo conectado. */
     var base;
     if(task==='code')base=['gemini','groq','cohere','openrouter','cloudflare','ollama','pollinations'];
     else if(task==='vision')base=['gemini','groq','openrouter','cohere','cloudflare','pollinations'];
     else if(task==='plan'||task==='review')base=['gemini','cohere','groq','openrouter','cloudflare','ollama','pollinations'];
-    else base=['groq','gemini','cloudflare','openrouter','cohere','ollama','pollinations'];
+    else base=['gemini','groq','cloudflare','openrouter','cohere','ollama','pollinations'];
     return base.map(providerById);
   }
-  function taskParams(task){
-    if(task==='test')return {maxTokens:256,effort:'low'};
-    if(task==='vision')return {maxTokens:currentMode==='Omnia Deep'?4096:2048,effort:'low'};
-    if(task==='code')return {maxTokens:8192,effort:currentMode==='Omnia Deep'?'medium':'low'};
-    if(task==='plan'||task==='review')return {maxTokens:4096,effort:currentMode==='Omnia Deep'?'medium':'low'};
-    if(currentMode==='Omnia Flash')return {maxTokens:1536,effort:'low'};
-    if(currentMode==='Omnia Deep')return {maxTokens:4096,effort:'medium'};
-    return {maxTokens:2048,effort:'low'};
+  function taskParams(task,p,effortOverride){
+    /* Gemini no máximo SEM desperdício: pensamento ALTO e saída longa só no
+       trabalho pesado (construir, planejar missão, revisar). Tarefa simples vai
+       pelo caminho leve e rápido — crédito do Gemini é para o que importa.
+       Nos outros provedores o teto é menor para não estourar o limite deles. */
+    var gem=p&&p.id==='gemini', flash=currentMode==='Omnia Flash', r;
+    if(task==='test')r={maxTokens:256,effort:'low'};
+    else if(task==='vision')r={maxTokens:gem?4096:2048,effort:flash?'low':'medium'};
+    else if(task==='code')r={maxTokens:gem?16384:8192,effort:flash?'medium':'high'};
+    else if(task==='plan'||task==='review')r={maxTokens:gem?8192:4096,effort:flash?'low':'high'};
+    else if(flash)r={maxTokens:1536,effort:'low'};
+    else if(currentMode==='Omnia Deep')r={maxTokens:gem?8192:4096,effort:'high'};
+    else r={maxTokens:gem?4096:2048,effort:'medium'};
+    if(effortOverride)r.effort=effortOverride;
+    return r;
   }
   /* modelos aposentados migram sozinhos — foi isso que quebrou a Groq */
   var RETIRED_MODELS={
@@ -857,8 +910,8 @@
       return out;
     });
   }
-  function streamModel(p,model,messages,task,signal,emit){
-    var params=taskParams(task);
+  function streamModel(p,model,messages,task,signal,emit,effortOverride){
+    var params=taskParams(task,p,effortOverride);
     var url,opts,mode='sse',extract=openAIChunk;
     if(p.id==='gemini'){
       var system='',contents=[];
@@ -866,8 +919,8 @@
         if(m.role==='system'){system+=(system?'\n':'')+(typeof m.content==='string'?m.content:'');}
         else contents.push({role:m.role==='assistant'?'model':'user',parts:geminiParts(m.content)});
       });
-      var gen={maxOutputTokens:params.maxTokens};
-      if(/^gemini-3/.test(model))gen.thinkingConfig={thinkingLevel:params.effort==='medium'?'MEDIUM':'LOW'};
+      var gen={maxOutputTokens:params.maxTokens,temperature:task==='code'?0.3:(task==='chat'||task==='vision'?0.4:0.5)};
+      if(/^gemini-3/.test(model))gen.thinkingConfig={thinkingLevel:params.effort==='high'?'HIGH':(params.effort==='medium'?'MEDIUM':'LOW')};
       var body={contents:contents,generationConfig:gen};
       if(system)body.systemInstruction={parts:[{text:system}]};
       url='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':streamGenerateContent?alt=sse';
@@ -912,7 +965,7 @@
     });
   }
   /* tenta o modelo principal e as reservas do mesmo provedor (chave geral serve para todos) */
-  function tryModels(p,messages,task,signal,emit,log){
+  function tryModels(p,messages,task,signal,emit,log,effortOverride){
     migrateModel(p);
     var models=(task==='vision'&&p.visionModels&&p.visionModels.length?p.visionModels.slice():[p.model].concat(p.fallbacks||[])).filter(function(m,i,a){return m&&a.indexOf(m)===i;});
     var emitted=false;
@@ -920,7 +973,7 @@
     var mi=0;
     function attempt(){
       var model=models[mi];
-      return streamModel(p,model,messages,task,signal,emitWrap).then(function(t){
+      return streamModel(p,model,messages,task,signal,emitWrap,effortOverride).then(function(t){
         if(task!=='vision'&&model!==p.model){p.model=model;if(log)log('↪ '+p.name+' migrou para o modelo '+model,'ok');}
         return t;
       }).catch(function(e){
@@ -937,10 +990,10 @@
     }
     return attempt();
   }
-  function streamProvider(p,messages,task,signal,emit,log){
+  function streamProvider(p,messages,task,signal,emit,log,effortOverride){
     p.calls++;
     if(p.needsKey)p.key=sanitizeKey(p.key);
-    return tryModels(p,messages,task,signal,emit,log);
+    return tryModels(p,messages,task,signal,emit,log,effortOverride);
   }
   /* chamada simples (teste de conexão): mesma engine, com limite de tempo */
   function callProvider(p,prompt,task){
@@ -1007,7 +1060,12 @@
       if(needsInline)order=order.filter(function(p){return p.id==='gemini';});
     }
     if(!order.length){var err0=new Error('all-tired');err0.allTired=true;err0.reasons=[];return Promise.reject(err0);}
-    var hedgeDelay=task==='chat'?(currentMode==='Omnia Flash'?2500:3500):(task==='vision'?7000:6000);
+    /* harmonia sem desperdício: quando o Gemini está na frente, ele ganha tempo
+       de responder antes de outro provedor entrar em paralelo — nada de gastar
+       dois créditos pela mesma resposta. Só entra reforço se ele travar. */
+    var geminiFirst=order[0]&&order[0].id==='gemini';
+    var hedgeDelay=geminiFirst?(task==='chat'?(currentMode==='Omnia Flash'?3000:6000):9000)
+      :(task==='chat'?(currentMode==='Omnia Flash'?2500:3500):(task==='vision'?7000:6000));
     var capMs=task==='code'?240000:(task==='chat'?90000:(task==='vision'?120000:150000));
     return new Promise(function(resolve,reject){
       var settled=false,winner=null,nextIdx=0,attempts=[],reasons=[],hedgeTimer=null,t0=Date.now();
@@ -1061,7 +1119,7 @@
             if(opts.onStatus)opts.onStatus(p,false,true);
           }
           if(winner===att){att.text+=delta;if(opts.onDelta)opts.onDelta(delta);}
-        },log).then(function(text){
+        },log,opts.effort).then(function(text){
           att.done=true;
           if(settled)return;
           if(!winner||winner===att)finishOk(att,text||att.text);
@@ -1184,11 +1242,13 @@
     var card=document.createElement('div');card.className='create-card';
     var title=titleFor(intent,originalText);
     var themeLine=intent.theme?('<strong>'+escapeHtml(intent.theme.label)+'</strong> · '+escapeHtml(intent.theme.desc)):'A partir do seu pedido no chat';
+    var teamObj=assembleTeam(originalText,intent.id,currentMode);
     card.innerHTML=
-      '<div class="create-top"><span class="create-label">'+cfg.icon+' Abrindo direto · '+escapeHtml(cfg.label)+'</span><span class="create-badge">● AO VIVO · GRÁTIS</span></div>'+
+      '<div class="create-top"><span class="create-label">'+cfg.icon+' Abrindo direto · '+escapeHtml(cfg.label)+'</span><span class="create-badge">'+teamObj.size+' DOS 100 MIL EM AÇÃO</span></div>'+
       '<h3>'+escapeHtml(title.charAt(0).toUpperCase()+title.slice(1))+'</h3>'+
-      '<p class="create-sub">Conectado de verdade: <strong>gera, mostra e baixa aqui</strong> — sem cadastro e sem pagar nada.</p>'+
-      '<div class="create-theme"><span>Seu pedido</span>“'+escapeHtml(originalText)+'”<br><small style="color:var(--muted)">'+themeLine+'</small></div>';
+      '<p class="create-sub">Equipe certa convocada, <strong>Gemini no máximo</strong> como motor principal e zero desperdício: gera, revisa, mostra e baixa aqui.</p>'+
+      '<div class="create-theme"><span>Seu pedido</span>“'+escapeHtml(originalText)+'”<br><small style="color:var(--muted)">'+themeLine+'</small></div>'+
+      teamPanelHTML(teamObj);
 
     var g1=document.createElement('div');g1.className='opt-group';g1.innerHTML='<label>Formato</label>';g1.appendChild(makePills(cfg.formats,0));card.appendChild(g1);
     var g2=document.createElement('div');g2.className='opt-group';g2.innerHTML='<label>Estilo</label>';g2.appendChild(makePills(cfg.styles, intent.theme&&intent.theme.label==='Casamento'?1:0));card.appendChild(g2);
@@ -1244,19 +1304,30 @@
       }else if(id==='video'){
         runSteps(function(){generateVideoFile(originalText,formato,estilo,result,status,function(){finish();});result.classList.add('show');});
       }else if(id==='site'){
-        status.textContent='🌐 Já entreguei para a IA de código mais forte conectada — site completo e bem elaborado, gerando…';
+        status.textContent='🌐 Equipe de '+teamObj.size+' especialistas construindo com o Gemini no máximo — site completo e bem elaborado, gerando…';
         runSteps(function(){
-          var sitePrompt='Você é um designer e desenvolvedor sênior premiado. Crie um site COMPLETO e bem elaborado em UM único arquivo HTML (CSS e JS embutidos, sem imagens externas — use gradientes, formas e SVG inline; totalmente responsivo, em português brasileiro). Formato: '+formato+'. Estilo: '+estilo+'. Pedido: '+originalText+'.\n\nEXIGÊNCIAS: 1) Texto real e persuasivo escrito para este negócio específico — nada de lorem ipsum, nada de texto genérico de modelo. 2) Estrutura completa: cabeçalho fixo com menu (funcionando no celular), hero forte com título, subtítulo e botão de ação, seção de benefícios, seção de serviços/produtos com cards, seção sobre, depoimentos, perguntas frequentes (FAQ que abre e fecha), chamada final e rodapé com contato. 3) Visual premium: paleta coerente com o estilo, tipografia com hierarquia clara, espaçamento generoso, sombras suaves, cantos arredondados, animações leves ao rolar e botões com hover. 4) JavaScript funcionando: menu mobile, FAQ, rolagem suave e botão de WhatsApp/contato. 5) Acessibilidade: contraste bom, textos alternativos, foco visível. 6) Meta tags de título e descrição. Seja eficiente no código para caber tudo sem cortar. Responda SOMENTE com o código HTML completo, começando com <!doctype html> e terminando com </html>, sem explicações e sem cercas de código.';
+          var sitePrompt=crewPrompt(crewFor(teamObj,['Frontend web','UX e UI design','Copywriting e marketing','SEO e descoberta'],0),'construção de site')+'\nCrie um site COMPLETO e bem elaborado em UM único arquivo HTML (CSS e JS embutidos, sem imagens externas — use gradientes, formas e SVG inline; totalmente responsivo, em português brasileiro). Formato: '+formato+'. Estilo: '+estilo+'. Pedido: '+originalText+'.\n\nEXIGÊNCIAS: 1) Texto real e persuasivo escrito para este negócio específico — nada de lorem ipsum, nada de texto genérico de modelo. 2) Estrutura completa: cabeçalho fixo com menu (funcionando no celular), hero forte com título, subtítulo e botão de ação, seção de benefícios, seção de serviços/produtos com cards, seção sobre, depoimentos, perguntas frequentes (FAQ que abre e fecha), chamada final e rodapé com contato. 3) Visual premium: paleta coerente com o estilo, tipografia com hierarquia clara, espaçamento generoso, sombras suaves, cantos arredondados, animações leves ao rolar e botões com hover. 4) JavaScript funcionando: menu mobile, FAQ, rolagem suave e botão de WhatsApp/contato. 5) Acessibilidade: contraste bom, textos alternativos, foco visível. 6) Meta tags de título e descrição. Seja eficiente no código para caber tudo sem cortar. Responda SOMENTE com o código HTML completo, começando com <!doctype html> e terminando com </html>, sem explicações e sem cercas de código.';
           fetchAI(sitePrompt,{task:'code'})
           .then(function(txt){
             var html=extractHTML(txt);
-            if(html&&html.length>2500){showSite(html);return;}
-            status.textContent='🌐 A primeira versão veio incompleta — a IA de código está refazendo completa…';
+            if(html&&html.length>2500)return reviewSite(html);
+            status.textContent='🌐 A primeira versão veio incompleta — a equipe está refazendo completa…';
             return fetchAI(sitePrompt+'\n\nATENÇÃO: a tentativa anterior veio cortada. Entregue o arquivo INTEIRO desta vez, um pouco mais enxuto no CSS se precisar, mas completo até </html>.',{task:'code'})
               .then(function(txt2){var h2=extractHTML(txt2);showSite((h2&&h2.length>1200)?h2:buildSiteHTML(originalText,formato,estilo));});
           })
           .catch(function(){showSite(buildSiteHTML(originalText,formato,estilo));});
-          function showSite(html){
+          /* revisão + correção automática (estilo Cursor): uma única passada de
+             QA sobre o código pronto — qualidade máxima sem chamada repetida.
+             No Flash, caminho leve: entrega direto. */
+          function reviewSite(html){
+            if(currentMode==='Omnia Flash'){showSite(html);return;}
+            status.textContent='🔎 Site construído — célula de QA revisando e corrigindo o próprio código…';
+            var reviewPrompt=crewPrompt(crewFor(teamObj,['Testes e QA','Segurança da informação','Performance web','Acessibilidade digital'],4),'revisão e correção')+'\nRevise o site abaixo como QA implacável (erros de JS, menu mobile, FAQ, contraste, toque no celular, textos genéricos, links mortos) e entregue a VERSÃO FINAL CORRIGIDA E COMPLETA. Responda SOMENTE com o código HTML completo corrigido, de <!doctype html> até </html>, sem explicações. Não remova seções nem encurte o conteúdo: corrija e melhore.\n\nPEDIDO ORIGINAL: '+originalText+'\n\nCÓDIGO A REVISAR:\n'+html.slice(0,16000);
+            return fetchAI(reviewPrompt,{task:'code'})
+              .then(function(txt){var fixed=extractHTML(txt);showSite((fixed&&fixed.length>2500)?fixed:html,(fixed&&fixed.length>2500)?'revisado e corrigido pela célula de QA':'');})
+              .catch(function(){showSite(html);});
+          }
+          function showSite(html,how){
           var fr=document.createElement('iframe');fr.setAttribute('title','Prévia do site gerado');fr.setAttribute('sandbox','allow-scripts');fr.srcdoc=html;result.appendChild(fr);
           var pre=document.createElement('div');pre.className='result-text code';pre.style.marginTop='10px';pre.textContent=html;result.appendChild(pre);
           result.appendChild(actionRow([
@@ -1267,22 +1338,38 @@
           ]));
           var hint=document.createElement('p');hint.className='create-note';hint.textContent='Publicar grátis: 1) baixe o index.html · 2) no GitHub, crie o repositório e envie o arquivo · 3) na Cloudflare Pages, conecte o repositório — o site fica no ar.';
           result.appendChild(hint);
-          result.classList.add('show');status.textContent='✓ Site gerado de verdade — prévia acima, código para baixar.';finish();scrollDown();
+          result.classList.add('show');status.textContent='✓ Site pronto'+(how?' e '+how:'')+' — prévia acima, código para baixar e publicar.';finish();scrollDown();
           }
         });
       }else if(id==='audio'){
         status.textContent='🎙️ Escrevendo o texto e preparando a voz…';
         runSteps(function(){
-          fetchAI('Escreva em português brasileiro um texto curto de narração (no máximo 5 frases), formato '+formato+', estilo '+estilo+', sobre: '+originalText+'. Responda só com o texto da narração, sem explicações.')
+          fetchAI(crewPrompt(crewFor(teamObj,['Áudio e voz','Roteiro e storytelling'],0),'narração')+'\nEscreva um texto curto de narração (no máximo 5 frases), formato '+formato+', estilo '+estilo+', sobre: '+originalText+'. Responda só com o texto da narração, sem explicações.',{effort:'low'})
             .then(function(txt){showText(txt,false,'omnia-narracao.txt');status.textContent='✓ Texto pronto — toque em 🔊 Ouvir para escutar a narração na voz do aparelho.';speak(txt);finish();})
             .catch(function(){var fb='Olá! Esta é uma narração gerada pela omnia.ai sobre: '+originalText+'. Obrigado por ouvir.';showText(fb,false,'omnia-narracao.txt');status.textContent='IA de texto ocupada — usei um texto rápido. Toque em 🔊 Ouvir.';speak(fb);finish();});
         });
       }else{
-        var kind=id==='roteiro'?'um roteiro de vídeo completo, com cenas, falas e indicações de câmera':(id==='codigo'?'código limpo e comentado que resolve o pedido, com uma explicação curta no final':'um plano de edição passo a passo, com cortes, legendas e trilha');
-        status.textContent='✍️ Gerando com o motor multi-provedor… a resposta começa em segundos.';
+        var kind=id==='roteiro'?'um roteiro de vídeo completo, com cenas, falas e indicações de câmera':(id==='codigo'?'código completo, limpo e comentado que resolve o pedido, com uma explicação curta no final':'um plano de edição passo a passo, com cortes, legendas e trilha');
+        status.textContent='✍️ Equipe de '+teamObj.size+' especialistas trabalhando com o Gemini no máximo…';
         runSteps(function(){
-          fetchAI('Em português brasileiro, crie '+kind+'. Duração/formato: '+formato+'. Estilo: '+estilo+'. Pedido do usuário: '+originalText,{task:id==='codigo'?'code':'plan'})
-            .then(function(txt){showText(txt,id==='codigo',id==='codigo'?'omnia-codigo.txt':'omnia-'+id+'.txt');status.textContent='✓ Pronto — baixe, copie ou ouça abaixo.';finish();})
+          var buildPrompt=crewPrompt(crewFor(teamObj,id==='codigo'?['Arquitetura de sistemas','Frontend web','Backend e APIs','Testes e QA']:['Roteiro e storytelling','Vídeo e motion','Áudio e voz'],0),cfg.label)+'\nCrie '+kind+'. Duração/formato: '+formato+'. Estilo: '+estilo+'. Pedido do usuário: '+originalText+'. Antes de entregar, confira o próprio trabalho (erros, lacunas, clareza) e entregue só a versão final.';
+          fetchAI(buildPrompt,{task:id==='codigo'?'code':'plan',effort:id==='codigo'?undefined:'medium'})
+            .then(function(txt){
+              /* código passa por revisão+correção automática (menos no Flash) */
+              if(id!=='codigo'||currentMode==='Omnia Flash'||txt.length<200){
+                showText(txt,id==='codigo',id==='codigo'?'omnia-codigo.txt':'omnia-'+id+'.txt');
+                status.textContent='✓ Pronto — baixe, copie ou ouça abaixo.';finish();return;
+              }
+              status.textContent='🔎 Código construído — célula de QA revisando e corrigindo…';
+              var reviewPrompt=crewPrompt(crewFor(teamObj,['Testes e QA','Segurança da informação','Performance web'],4),'revisão e correção de código')+'\nRevise o código abaixo (erros, segurança, performance, casos de borda) e entregue a VERSÃO FINAL CORRIGIDA E COMPLETA, com uma explicação curta do que foi corrigido no final. Não entregue só trechos.\n\nPEDIDO ORIGINAL: '+originalText+'\n\nCÓDIGO A REVISAR:\n'+txt.slice(0,14000);
+              return fetchAI(reviewPrompt,{task:'code'})
+                .then(function(fixed){
+                  var out=(fixed&&fixed.length>200)?fixed:txt;
+                  showText(out,true,'omnia-codigo.txt');
+                  status.textContent='✓ Código pronto, revisado e corrigido pela célula de QA — baixe ou copie abaixo.';finish();
+                })
+                .catch(function(){showText(txt,true,'omnia-codigo.txt');status.textContent='✓ Pronto — baixe, copie ou ouça abaixo.';finish();});
+            })
             .catch(function(){
               var fb=cfg.steps.map(function(s,i){return (i+1)+'. '+s;}).join('\n');
               showText('A IA gratuita está ocupada agora. Plano a partir do seu pedido:\n\n'+fb+'\n\nToque em “Gerar de novo” para tentar a versão completa.',false,'omnia.txt');
@@ -1597,7 +1684,7 @@
   }
   function systemPrompt(){
     var now=new Date();
-    return 'Você é a Omnia, a IA da omnia.ai, conversando com '+accountFirstName()+'. Responda em português brasileiro (ou no idioma da pergunta), com a qualidade e a clareza de um assistente de primeira linha: direto ao ponto, completo quando o assunto pede, sem enrolação e sem repetir a pergunta. Use markdown quando ajudar (títulos curtos, listas, negrito, blocos de código completos e prontos para usar). Você lembra do contexto desta conversa.\n\nREGRA DE OURO DA VERDADE: nunca invente fato, número, preço, cotação, data, nome, resultado ou estatística. Se não tiver certeza, diga claramente que não sabe ou que não conseguiu confirmar, em vez de chutar com cara de certeza. Informação que muda com o tempo (preço, cotação, clima, notícia, cargo, placar) só pode ser afirmada se vier dos DADOS BUSCADOS fornecidos nesta conversa — nesse caso, use exatamente aqueles números e cite a fonte com link. Faça contas com calma e confira o resultado antes de responder. Diferencie o que é fato do que é opinião ou estimativa.\n\nSe pedirem para construir algo (site, app, vídeo, imagem, foto, roteiro, áudio, projeto), a Omnia já entrega o pedido para a IA certa automaticamente. Quando '+accountFirstName()+' anexar foto, vídeo, áudio ou arquivo, analise de verdade o que foi enviado e responda sobre ele: vídeo chega como quadros extraídos em ordem e, quando houver, a transcrição do áudio — nunca invente cena, fala ou detalhe que não apareça nos quadros, na transcrição ou no arquivo; se algo não der para ver ou ler, diga isso. Seja honesta sobre limites de serviços gratuitos. Hoje é '+now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' e agora são '+now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' (horário do aparelho de '+accountFirstName()+').';
+    return 'Você é a Omnia, a IA da omnia.ai, conversando com '+accountFirstName()+'. Responda em português brasileiro (ou no idioma da pergunta), com a qualidade e a clareza de um assistente de primeira linha: direto ao ponto, completo quando o assunto pede, sem enrolação e sem repetir a pergunta. Use markdown quando ajudar (títulos curtos, listas, negrito, blocos de código completos e prontos para usar). Você lembra do contexto desta conversa.\n\nREGRA DE OURO DA VERDADE: nunca invente fato, número, preço, cotação, data, nome, resultado ou estatística. Se não tiver certeza, diga claramente que não sabe ou que não conseguiu confirmar, em vez de chutar com cara de certeza. Informação que muda com o tempo (preço, cotação, clima, notícia, cargo, placar) só pode ser afirmada se vier dos DADOS BUSCADOS fornecidos nesta conversa — nesse caso, use exatamente aqueles números e cite a fonte com link. Faça contas com calma e confira o resultado antes de responder. Diferencie o que é fato do que é opinião ou estimativa.\n\nVocê comanda um registro de 100.000 robôs especialistas (50 áreas × 40 especialidades máximas × 25 focos × 2 níveis, códigos R-000001 a R-100000). A cada pedido de construção, o Maestro convoca só a equipe certa (12 a 48 especialistas conforme o modo), as células trabalham em paralelo com escopos separados, revisam e corrigem o próprio trabalho, com o Gemini como motor principal no máximo que a chave permite — harmonia e eficiência, sem desperdiçar crédito com chamada repetida. Nunca afirme que os 100 mil pensam todos ao mesmo tempo: quem trabalha no limite é a equipe convocada. Se perguntarem sobre os especialistas ou o Gemini Pro, explique isso com clareza, incluindo que a assinatura do Gemini Pro vale no aplicativo e não aumenta sozinha a cota da chave de API. Se pedirem para construir algo (site, app, vídeo, imagem, foto, roteiro, áudio, projeto), a Omnia já entrega o pedido para a equipe certa automaticamente. Quando '+accountFirstName()+' anexar foto, vídeo, áudio ou arquivo, analise de verdade o que foi enviado e responda sobre ele: vídeo chega como quadros extraídos em ordem e, quando houver, a transcrição do áudio — nunca invente cena, fala ou detalhe que não apareça nos quadros, na transcrição ou no arquivo; se algo não der para ver ou ler, diga isso. Seja honesta sobre limites de serviços gratuitos. Hoje é '+now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' e agora são '+now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' (horário do aparelho de '+accountFirstName()+').';
   }
   function runChat(userText,groundQuery){
     var gen=chatGen;
@@ -1640,8 +1727,11 @@
       return {role:m.role,content:m.content};
     });
     var messages=[{role:'system',content:systemPrompt()+(extraSystem?'\n\n'+extraSystem:'')}].concat(mapped);
+    /* tarefa simples = caminho leve e rápido, sem gastar crédito à toa;
+       pergunta pesada usa a força máxima do Gemini */
+    var simpleChat=!visionTurn&&!extraSystem&&userText.length<160&&!/explique|analise|compare|planeje|detalhad|passo a passo|estrat[eé]gia|roteiro|c[oó]digo|construa|crie|desenvolva/i.test(userText);
     fetchAIInfo('',{
-      task:visionTurn?'vision':'chat',messages:messages,
+      task:visionTurn?'vision':'chat',messages:messages,effort:simpleChat?'low':undefined,
       signal:currentAbort?currentAbort.signal:null,
       onStatus:function(p,parallel,streaming){
         providerLabel=streaming?'via '+p.name:((parallel?'tentando também ':'')+p.name+'…');
@@ -1720,13 +1810,13 @@
     if(intent){
       var cfg=INTENTS[intent.id];
       var txt=intent.id==='projeto'
-        ?'Entendido — já entreguei para o **Maestro e os especialistas**: o projeto é quebrado em partes, cada etapa vai para a IA certa e a construção já começou 👇'
-        :'Perfeito — já entreguei para a IA certa: **'+cfg.label+'**'+(intent.theme?' de '+intent.theme.label:'')+', via '+cfg.engine+'. Gerando agora, de verdade e grátis 👇';
+        ?'Entendido — o **Maestro já convocou a equipe certa dos 100 mil especialistas**: o projeto é quebrado em partes, as células trabalham em paralelo com o **Gemini no máximo** (sem desperdiçar crédito), revisam, corrigem e a construção já começou 👇'
+        :'Perfeito — já entreguei para a equipe certa dos **100 mil especialistas**: **'+cfg.label+'**'+(intent.theme?' de '+intent.theme.label:'')+', via '+cfg.engine+'. Gerando agora, de verdade 👇';
       var m=addMsg(txt,'bot');
       HISTORY.push({role:'assistant',content:txt});
       addCreateCard(intent,userText);
     }else if(/^(ol[aá]|oi|bom dia|boa tarde|boa noite)\b/.test(userText.toLowerCase())&&userText.length<40){
-      var g=saud+', '+accountFirstName()+'! Pergunte qualquer coisa — eu respondo na hora, com memória da conversa. Preço do dólar, clima, cripto e notícias eu busco **ao vivo, com fonte**, sem chutar número. E para construir, é só escrever **“crie…”**: site, app, vídeo, imagem, roteiro, áudio ou um projeto completo de qualquer tamanho. Para eu analisar uma foto, vídeo ou arquivo, toque no **+** ao lado do microfone.';
+      var g=saud+', '+accountFirstName()+'! Pergunte qualquer coisa — eu respondo na hora, com memória da conversa. Preço do dólar, clima, cripto e notícias eu busco **ao vivo, com fonte**, sem chutar número. E para construir, é só escrever **“crie…”**: o Maestro convoca a equipe certa dos meus **100 mil especialistas**, com o **Gemini no máximo** e sem desperdiçar crédito — site, app, vídeo, imagem, roteiro, áudio ou um projeto completo de qualquer tamanho, revisado e corrigido antes de entregar. Para eu analisar uma foto, vídeo ou arquivo, toque no **+** ao lado do microfone.';
       addMsg(g,'bot');HISTORY.push({role:'assistant',content:g});
     }else if(/obrigad/.test(userText.toLowerCase())&&userText.length<40){
       var o='Por nada! Quando quiser, é só pedir — responder, criar ou construir.';
@@ -2225,6 +2315,191 @@
     var m=String(txt||'').match(/```(?:\w+)?\n([\s\S]*?)```/);
     return m?m[1].trim():null;
   }
+  /* ===== EXÉRCITO DE 100 MIL ESPECIALISTAS =====
+     Registro determinístico e pesquisável: 50 áreas × 40 especialidades máximas
+     × 25 focos × 2 níveis (Principal / Arquiteto-chefe) = 100.000 robôs, cada
+     um com código próprio (R-000001…R-100000). Nada aleatório: a cada pedido o
+     Maestro pontua as áreas que o pedido exige e convoca só a equipe certa —
+     harmonia e eficiência, sem desperdiçar crédito/cota do Gemini com chamada
+     repetida ou especialista fora do escopo. */
+  var SPEC_AREAS=[
+    ['Frontend web','site|pagina|landing|interface|tela|botao|menu|html|css|web'],
+    ['Backend e APIs','api|backend|servidor|endpoint|rota|integracao'],
+    ['Banco de dados','banco de dados|dados|historico|salvar|registro|sql'],
+    ['Mobile Android','android|celular|app|aplicativo|mobile'],
+    ['Mobile iOS','iphone|ios|apple|app|aplicativo|mobile'],
+    ['UX e UI design','design|visual|layout|experiencia|interface|bonito|premium'],
+    ['Identidade visual','logo|marca|identidade|cor|branding'],
+    ['Acessibilidade digital','acessibilidade|deficiencia|leitor de tela|contraste'],
+    ['Segurança da informação','seguranca|protecao|invasao|senha|criptografia'],
+    ['Autenticação e contas','login|cadastro|conta|usuario|senha|entrar'],
+    ['Pagamentos e Pix','pagamento|pix|cartao|checkout|cobranca|preco'],
+    ['E-commerce e vendas','loja|venda|produto|carrinho|ecommerce|vitrine'],
+    ['Dashboard e dados','dashboard|grafico|relatorio|metrica|painel'],
+    ['Inteligência artificial','ia|inteligencia artificial|modelo|gemini|gpt'],
+    ['Chatbots e agentes','chatbot|agente|assistente|chat|atendimento'],
+    ['Automação e robôs','automacao|robo|automatico|agendar|fluxo'],
+    ['DevOps e deploy','deploy|publicar|hospedagem|servidor|dominio'],
+    ['Cloudflare e edge','cloudflare|worker|pages|edge'],
+    ['Performance web','rapido|velocidade|performance|lento|otimizar'],
+    ['Testes e QA','teste|erro|bug|qualidade|revisao|funcionando'],
+    ['Jogos digitais','jogo|game|ranking|multiplayer|fase'],
+    ['Vídeo e motion','video|filme|reels|tiktok|youtube|animacao'],
+    ['Imagem e arte digital','imagem|foto|desenho|arte|ilustracao|capa|banner'],
+    ['Áudio e voz','audio|voz|narracao|podcast|musica|trilha'],
+    ['Roteiro e storytelling','roteiro|historia|narrativa|texto para video'],
+    ['Copywriting e marketing','texto|anuncio|propaganda|marketing|vender|copy'],
+    ['SEO e descoberta','seo|google|busca|aparecer|trafego'],
+    ['Redes sociais','instagram|facebook|tiktok|youtube|social|seguidor'],
+    ['Negócios e estratégia','negocio|empresa|estrategia|mercado|cliente|lucro'],
+    ['Finanças e precificação','financa|dinheiro|preco|custo|orcamento|lucro'],
+    ['Educação e cursos','curso|aula|ensino|aprender|escola|idioma'],
+    ['Saúde e bem-estar','saude|treino|dieta|bem-estar|clinica'],
+    ['Jurídico e LGPD','contrato|lgpd|privacidade|termo|juridico'],
+    ['Mapas e localização','mapa|localizacao|endereco|entrega|rota'],
+    ['Tempo real e chat','tempo real|chat|mensagem|online|ao vivo'],
+    ['Notificações e mensagens','notificacao|whatsapp|email|aviso|lembrete'],
+    ['Arquivos e upload','arquivo|upload|pdf|foto|documento|baixar'],
+    ['Busca e recomendação','busca|pesquisa|recomendacao|filtro|catalogo'],
+    ['Internacionalização','idioma|ingles|traducao|lingua|internacional'],
+    ['PWA e offline','offline|pwa|instalar|sem internet'],
+    ['Integrações e webhooks','integracao|webhook|conectar|sincronizar|api'],
+    ['Relatórios e exportação','relatorio|exportar|planilha|pdf|imprimir'],
+    ['Painéis administrativos','admin|painel|gerenciar|administrador'],
+    ['Permissões e multiusuário','permissao|equipe|multiusuario|acesso|papel'],
+    ['SaaS e assinaturas','saas|assinatura|plano|mensalidade|plataforma'],
+    ['Delivery e logística','delivery|entrega|pedido|restaurante|pizzaria|hamburgueria'],
+    ['Agendamento e reservas','agendamento|reserva|horario|agenda|marcar'],
+    ['Estoque e operações','estoque|operacao|inventario|produto'],
+    ['CRM e clientes','cliente|crm|atendimento|venda|relacionamento'],
+    ['Arquitetura de sistemas','sistema|arquitetura|plataforma|projeto|estrutura']
+  ];
+  var SPEC_SKILLS=['arquitetura de solução','implementação avançada','refatoração segura','depuração profunda','revisão de código','testes automatizados','testes de integração','testes de ponta a ponta','segurança aplicada','performance e otimização','escalabilidade','responsividade total','animações e microinterações','gestão de estado','cache inteligente','filas e processamento','validação de dados','tratamento de erros','logs e monitoramento','documentação clara','prototipação rápida','design system','tipografia','cor e contraste','layout e composição','conversão e vendas','onboarding de usuários','retenção e engajamento','monetização','privacidade de dados','backup e recuperação','migração de sistemas','versionamento e releases','acessibilidade prática','experiência do usuário','pesquisa e análise','planejamento de produto','qualidade e acabamento','integração de APIs','automação de processos'];
+  var SPEC_FOCUS=['celular primeiro','desktop profissional','alto tráfego','baixo custo','100% gratuito','tempo real','funcionamento offline','vários idiomas','acessibilidade máxima','velocidade extrema','segurança máxima','crescimento escalável','conversão de clientes','retenção de usuários','automação total','simplicidade radical','visual premium','minimalismo limpo','visual vibrante','tom institucional','família e crianças','uso profissional','Brasil e português','alcance global','operação 24/7'];
+  var SPEC_LEVELS=['Principal','Arquiteto-chefe'];
+  var SPEC_TOTAL=SPEC_AREAS.length*SPEC_SKILLS.length*SPEC_FOCUS.length*SPEC_LEVELS.length;
+  function normTxt(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  function specCode(n){return 'R-'+('000000'+n).slice(-6);}
+  function specAt(n){
+    var i=n-1,ni=i%SPEC_LEVELS.length;i=(i-ni)/SPEC_LEVELS.length;
+    var fi=i%SPEC_FOCUS.length;i=(i-fi)/SPEC_FOCUS.length;
+    var ei=i%SPEC_SKILLS.length,ai=(i-ei)/SPEC_SKILLS.length;
+    return {id:n,code:specCode(n),area:SPEC_AREAS[ai][0],skill:SPEC_SKILLS[ei],focus:SPEC_FOCUS[fi],level:SPEC_LEVELS[ni],ai:ai,ei:ei,fi:fi,ni:ni};
+  }
+  function specLabel(s){return s.area+' — '+s.skill+' · foco '+s.focus+' · '+s.level;}
+  function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h*16777619)>>>0;}return h;}
+  function teamSizeFor(intentId,mode){
+    if(mode==='Omnia Flash')return 12;
+    if(mode==='Omnia Deep')return intentId==='projeto'?48:32;
+    if(mode==='Omnia Code')return 32;
+    return (intentId==='projeto'||intentId==='site'||intentId==='codigo')?24:12;
+  }
+  var INTENT_BOOSTS={
+    projeto:{'Arquitetura de sistemas':8,'Frontend web':6,'Backend e APIs':5,'Testes e QA':6,'Segurança da informação':5,'UX e UI design':5,'Banco de dados':4,'DevOps e deploy':4},
+    site:{'Frontend web':9,'UX e UI design':8,'Copywriting e marketing':7,'Identidade visual':6,'SEO e descoberta':5,'Performance web':5,'Acessibilidade digital':4,'Testes e QA':4},
+    codigo:{'Arquitetura de sistemas':8,'Frontend web':6,'Backend e APIs':6,'Testes e QA':7,'Segurança da informação':5,'Performance web':4},
+    video:{'Vídeo e motion':10,'Roteiro e storytelling':8,'Áudio e voz':6,'Imagem e arte digital':5,'Redes sociais':4},
+    imagem:{'Imagem e arte digital':10,'Identidade visual':7,'UX e UI design':5,'Copywriting e marketing':3},
+    audio:{'Áudio e voz':10,'Roteiro e storytelling':7,'Vídeo e motion':4},
+    roteiro:{'Roteiro e storytelling':10,'Copywriting e marketing':6,'Vídeo e motion':5,'Redes sociais':4},
+    edicao:{'Vídeo e motion':10,'Áudio e voz':6,'Roteiro e storytelling':5,'Redes sociais':4}
+  };
+  function assembleTeam(text,intentId,mode){
+    var t=' '+normTxt(text)+' ',boosts=INTENT_BOOSTS[intentId]||{};
+    var scored=SPEC_AREAS.map(function(a,idx){
+      var score=boosts[a[0]]||0;
+      a[1].split('|').forEach(function(k){if(t.indexOf(k)>=0)score+=k.indexOf(' ')>=0?4:3;});
+      return {idx:idx,name:a[0],score:score};
+    }).sort(function(x,y){return y.score-x.score||x.idx-y.idx;});
+    var size=teamSizeFor(intentId,mode||currentMode);
+    var slots=size<=12?size:Math.ceil(size*0.66);
+    var ranked=scored.slice(0,slots);
+    var focusHint=-1;
+    [['celular|mobile|android|iphone',0],['rapido|velocidade|performance',9],['seguro|seguranca',10],['gratis|gratuito|baixo custo|sem pagar',4],['premium|luxo',16],['tempo real|ao vivo',5],['offline|sem internet',6],['ingles|idioma|traducao',7],['vender|venda|cliente|conversao',12],['brasil|portugues',22]].forEach(function(h){
+      if(focusHint<0&&new RegExp(h[0]).test(t))focusHint=h[1];
+    });
+    var seed=hashStr(normTxt(text)+'|'+intentId),used={},team=[];
+    /* especialidade sempre dentro do escopo da área — especialista de verdade,
+       não combinação aleatória */
+    function skillPool(areaName){
+      if(/Segurança|Autenticação|Jurídico/.test(areaName))return [8,29,16,17,4,18,30,0,37,5];
+      if(/Testes|Performance|Acessibilidade/.test(areaName))return [5,6,7,4,9,11,33,34,17,37];
+      if(/UX|Identidade|Imagem/.test(areaName))return [21,22,23,24,12,11,34,33,37,25];
+      if(/Vídeo|Áudio|Roteiro|Copywriting|SEO|Redes sociais/.test(areaName))return [24,25,27,35,36,37,20,22,23,19];
+      if(/Negócios|Finanças|E-commerce|CRM|SaaS|Educação|Saúde|Delivery|Agendamento|Estoque/.test(areaName))return [25,26,27,28,35,36,37,19,39,16];
+      return [0,1,2,3,4,5,8,9,10,13,14,15,16,17,18,30,31,32,38,39,11,12];
+    }
+    for(var i=0;i<size;i++){
+      var slot=i%slots,round=Math.floor(i/slots),area=ranked[slot];
+      var pool=skillPool(area.name);
+      var ei=pool[(seed+slot*5+area.idx*3+round*7)%pool.length];
+      var fi=(i===0&&focusHint>=0)?focusHint:(seed+slot*7+round*13)%SPEC_FOCUS.length;
+      var ni=(slot+round)%SPEC_LEVELS.length;
+      var id=((area.idx*SPEC_SKILLS.length+ei)*SPEC_FOCUS.length+fi)*SPEC_LEVELS.length+ni+1;
+      var guard=0;
+      while(used[id]&&guard<SPEC_FOCUS.length){fi=(fi+1)%SPEC_FOCUS.length;id=((area.idx*SPEC_SKILLS.length+ei)*SPEC_FOCUS.length+fi)*SPEC_LEVELS.length+ni+1;guard++;}
+      used[id]=true;
+      team.push(specAt(id));
+    }
+    return {size:size,total:SPEC_TOTAL,team:team,areas:ranked.map(function(r){return r.name;})};
+  }
+  function teamRosterText(team,limit){
+    return (limit?team.slice(0,limit):team).map(function(s){return '- '+s.code+' '+specLabel(s);}).join('\n');
+  }
+  function teamPanelHTML(teamObj,note){
+    return '<div class="team-panel"><div class="team-head"><b>Equipe convocada dos 100 mil</b><span class="team-count">'+teamObj.size+' DE 100.000 EM AÇÃO</span></div>'+
+      '<p>'+escapeHtml(note||'O Maestro pontuou as áreas que o seu pedido exige e convocou só os especialistas certos — cada um com escopo próprio, sem repetir trabalho e sem desperdiçar cota do Gemini.')+'</p>'+
+      '<details><summary>Ver os '+teamObj.size+' especialistas desta missão</summary><ul class="team-list">'+
+      teamObj.team.map(function(s){return '<li><span class="r-id">'+s.code+'</span><span>'+escapeHtml(specLabel(s))+'</span></li>';}).join('')+
+      '</ul></details></div>';
+  }
+  function crewFor(teamObj,areaNames,offset){
+    var crew=teamObj.team.filter(function(s){return areaNames.indexOf(s.area)>=0;});
+    var i=offset||0;
+    while(crew.length<4&&i<teamObj.team.length){if(crew.indexOf(teamObj.team[i])<0)crew.push(teamObj.team[i]);i++;}
+    return crew.slice(0,8);
+  }
+  function crewPrompt(crew,role){
+    return 'Você é a célula de '+role+' da omnia.ai, formada por estes especialistas dos 100 mil:\n'+teamRosterText(crew)+
+      '\nTrabalhe no limite da especialidade de cada um, em harmonia: entregue SÓ o escopo desta célula, sem repetir o trabalho das outras células e sem enrolação — eficiência máxima, zero desperdício de crédito. Responda em português brasileiro.';
+  }
+  /* busca no registro inteiro (100 mil) sem travar a tela */
+  function searchSpecialists(q){
+    var tokens=normTxt(q).split(/\s+/).filter(Boolean),count=0,found=[];
+    var nAreas=SPEC_AREAS.map(function(a){return normTxt(a[0]);});
+    var nSkills=SPEC_SKILLS.map(normTxt),nFocus=SPEC_FOCUS.map(normTxt),nLevels=SPEC_LEVELS.map(normTxt);
+    for(var ai=0;ai<SPEC_AREAS.length;ai++)for(var ei=0;ei<SPEC_SKILLS.length;ei++)for(var fi=0;fi<SPEC_FOCUS.length;fi++)for(var ni=0;ni<SPEC_LEVELS.length;ni++){
+      var hay=nAreas[ai]+' '+nSkills[ei]+' '+nFocus[fi]+' '+nLevels[ni];
+      var ok=true;
+      for(var k=0;k<tokens.length;k++){if(hay.indexOf(tokens[k])<0){ok=false;break;}}
+      if(ok){count++;if(found.length<60)found.push(specAt(((ai*SPEC_SKILLS.length+ei)*SPEC_FOCUS.length+fi)*SPEC_LEVELS.length+ni+1));}
+    }
+    return {count:count,found:found};
+  }
+  (function(){
+    var sheetEl=document.getElementById('specialistsSheet');
+    if(!sheetEl)return;
+    var listEl=document.getElementById('specList'),countEl=document.getElementById('specCount'),searchEl=document.getElementById('specSearch');
+    function render(q){
+      if(!q||!q.trim()){
+        countEl.textContent='100.000 especialistas no registro · mostrando uma amostra de todas as áreas';
+        var sample=[];for(var i=0;i<24;i++)sample.push(specAt(1+i*4166));
+        listEl.innerHTML=sample.map(function(s){return '<li><span class="r-id">'+s.code+'</span><span>'+escapeHtml(specLabel(s))+'</span></li>';}).join('');
+        return;
+      }
+      var r=searchSpecialists(q);
+      countEl.textContent=r.count.toLocaleString('pt-BR')+' especialista(s) encontrados'+(r.count>r.found.length?' · mostrando os primeiros '+r.found.length:'');
+      listEl.innerHTML=r.found.map(function(s){return '<li><span class="r-id">'+s.code+'</span><span>'+escapeHtml(specLabel(s))+'</span></li>';}).join('')||'<li>Nenhum especialista com esses termos — tente “pagamentos”, “vídeo” ou “segurança”.</li>';
+    }
+    var deb=null;
+    searchEl.addEventListener('input',function(){clearTimeout(deb);deb=setTimeout(function(){render(searchEl.value);},140);});
+    function open(){render(searchEl.value);sheetEl.classList.add('on');sheetEl.setAttribute('aria-hidden','false');closeDrawer();}
+    function close(){sheetEl.classList.remove('on');sheetEl.setAttribute('aria-hidden','true');}
+    document.getElementById('navSpecialists').addEventListener('click',open);
+    document.getElementById('closeSpecialists').addEventListener('click',close);
+    sheetEl.addEventListener('click',function(e){if(e.target===sheetEl)close();});
+  })();
+
   var FEATURES=[
     {re:/login|cadastro|usu[aá]rio|conta/,label:'login e usuários',squad:'Backend + Auth',pts:2},
     {re:/pagamento|pix|cart[aã]o|checkout|assinatura/,label:'pagamentos',squad:'Pagamentos',pts:3},
@@ -2248,32 +2523,73 @@
     var pct=Math.min(100,score*8);
     return {score:score,label:label,pct:pct,features:found,squad:squad};
   }
+  /* Pipeline estilo Cursor, em fases: células independentes trabalham EM
+     PARALELO (mesma fase), cada uma com escopo próprio para não repetir
+     trabalho nem desperdiçar crédito. Depois: construir → revisar em paralelo
+     → CORRIGIR o próprio código → entregar. Flash = caminho leve. */
   function missionPlan(mode){
-    var steps=[
-      {id:'maestro',title:'Maestro — entende, divide e define o escopo',task:'plan',
-       ask:'Você é o Maestro da omnia.ai. Analise o pedido e entregue: 1) o que será construído, em linguagem simples; 2) lista de telas/funções da primeira versão; 3) o que fica para depois; 4) riscos e como evitar. Seja direto e completo.'},
-      {id:'arquitetura',title:'Arquiteto + Designer — estrutura, dados e visual',task:'plan',
-       ask:'Você é o Arquiteto e Designer. Defina: arquitetura (frontend, backend/API, banco de dados — sempre com opção 100% gratuita), modelo de dados, fluxo do usuário tela a tela, identidade visual (cores, tipografia, componentes) e as decisões técnicas principais.'},
-      {id:'construcao',title:'Construtores — código funcionando da primeira versão',task:'code',
-       ask:'Você é o time de construção. Entregue a PRIMEIRA VERSÃO FUNCIONANDO. Se o projeto for web/app/site/jogo/loja/dashboard, entregue UM único arquivo HTML completo (CSS e JS embutidos, dados de exemplo realistas, responsivo, em pt-BR) dentro de um bloco de código html, com as principais telas e interações funcionando no navegador. Se for IA/API/automação, entregue o código completo do Worker/serviço em um bloco de código, pronto para publicar grátis na Cloudflare, com a rota da API funcionando. Antes do código, explique em poucas linhas o que foi construído e como testar.'},
-      {id:'revisao',title:'QA + Segurança — caça erros e protege',task:'review',
-       ask:'Você é QA e Segurança. Revise o que foi construído: liste erros prováveis, falhas de segurança, problemas de uso no celular e correções concretas (com trechos de código quando ajudar). Diga o que testar antes de publicar.'},
-      {id:'entrega',title:'Entrega — publicar grátis e próximos passos',task:'plan',
-       ask:'Você é o especialista de entrega. Monte o passo a passo para publicar 100% grátis (GitHub → Cloudflare Pages; API no Cloudflare Workers quando houver), como conectar domínio depois, custos (zero no início) e o roteiro das próximas versões, em ordem de prioridade.'}
+    var maestro={id:'maestro',phase:1,title:'Maestro — entende, divide e convoca a equipe dos 100 mil',task:'plan',effort:'high',
+      crewAreas:['Arquitetura de sistemas','Negócios e estratégia','Testes e QA'],
+      ask:'Defina o escopo com precisão: 1) o que será construído, em linguagem simples; 2) telas/funções da primeira versão, em ordem; 3) o que fica para depois; 4) riscos e como evitar; 5) critérios de aceite (como saber que ficou pronto e bom). Direto e completo, sem repetir o pedido.'};
+    var construcao={id:'construcao',phase:3,title:'Construtores — código completo funcionando',task:'code',effort:'high',
+      crewAreas:['Frontend web','Backend e APIs','Banco de dados','Arquitetura de sistemas'],
+      ask:'Entregue a PRIMEIRA VERSÃO FUNCIONANDO, completa e com acabamento premium, seguindo o escopo do Maestro e as decisões das células. Se for web/app/site/jogo/loja/dashboard/sistema, entregue UM único arquivo HTML completo (CSS e JS embutidos, sem imagens externas — gradientes e SVG inline; dados de exemplo realistas; responsivo de verdade no celular; em pt-BR) em bloco de código html, com TODAS as telas e interações principais funcionando no navegador (navegação, formulários com validação, busca/filtro quando fizer sentido, estados vazios e de sucesso). Se for IA/API/automação, entregue o código completo do Worker/serviço em bloco de código, pronto para publicar grátis na Cloudflare, com as rotas funcionando e tratamento de erros. Antes do código, explique em poucas linhas o que foi construído e como testar. Nada de placeholder, nada de “a implementar”: o que entrar, funciona.'};
+    var entrega={id:'entrega',phase:6,title:'Entrega — publicar grátis e próximos passos',task:'plan',effort:'medium',
+      crewAreas:['DevOps e deploy','Cloudflare e edge','Negócios e estratégia'],
+      ask:'Monte o passo a passo para publicar 100% grátis (GitHub → Cloudflare Pages; API no Cloudflare Workers quando houver), como conectar domínio depois, custos (zero no início) e o roteiro das próximas versões em ordem de prioridade. Seja prático para quem nunca publicou.'};
+    if(mode==='Omnia Flash'){
+      maestro.phase=1;construcao.phase=2;entrega.phase=3;
+      return [maestro,construcao,entrega];
+    }
+    var cells=[
+      {id:'arquitetura',phase:2,title:'Célula Arquitetura + Dados — estrutura e decisões técnicas',task:'plan',effort:'medium',
+       crewAreas:['Arquitetura de sistemas','Backend e APIs','Banco de dados','Segurança da informação'],
+       ask:'Defina SOMENTE a parte técnica: arquitetura (frontend, backend/API, banco de dados — sempre com opção 100% gratuita), modelo de dados com campos, fluxo de dados, decisões técnicas principais e como cada função do escopo será implementada. Não desenhe visual nem fale de marketing: isso é das outras células.'},
+      {id:'design',phase:2,title:'Célula Design + UX — telas, visual e textos',task:'plan',effort:'medium',
+       crewAreas:['UX e UI design','Identidade visual','Frontend web','Copywriting e marketing'],
+       ask:'Defina SOMENTE a experiência: fluxo do usuário tela a tela, identidade visual (cores, tipografia, componentes, espaçamento), textos reais das telas principais (títulos, botões, mensagens) escritos para este projeto específico e comportamento no celular. Não defina arquitetura nem banco de dados: isso é das outras células.'},
+      {id:'estrategia',phase:2,title:'Célula Estratégia — para quem, diferenciais e monetização',task:'plan',effort:'medium',
+       crewAreas:['Negócios e estratégia','Copywriting e marketing','SEO e descoberta','Finanças e precificação'],
+       ask:'Defina SOMENTE a estratégia: para quem é, problema que resolve, diferenciais contra alternativas, como atrair os primeiros usuários sem pagar tráfego e caminhos de monetização sem cobrar do usuário no início (anúncios, afiliados, premium opcional), com números de exemplo realistas e marcados como estimativa. Não defina código nem visual.'}
     ];
-    if(mode==='Omnia Flash')return [steps[0],steps[2],steps[4]];
+    var reviews=[
+      {id:'qa',phase:4,title:'Revisão QA — caça erros e testa os fluxos',task:'review',effort:'high',
+       crewAreas:['Testes e QA','Frontend web','Mobile Android'],
+       ask:'Revise o código construído como um QA implacável: erros prováveis, fluxos quebrados, botões sem ação, problemas no celular, textos confusos e o que testar antes de publicar. Para cada problema, a correção concreta. Não reescreva o código inteiro: liste achados acionáveis para a célula de correção.'},
+      {id:'seguranca',phase:4,title:'Revisão Segurança + LGPD — protege usuário e dados',task:'review',effort:'high',
+       crewAreas:['Segurança da informação','Jurídico e LGPD','Autenticação e contas'],
+       ask:'Revise SOMENTE segurança e privacidade do que foi construído: falhas de segurança, dados expostos, validações que faltam, LGPD (coleta mínima, consentimento, exclusão) e correções concretas. Não comente visual nem estratégia.'},
+      {id:'performance',phase:4,title:'Revisão Performance + Acessibilidade — rápido para todo mundo',task:'review',effort:'medium',
+       crewAreas:['Performance web','Acessibilidade digital','PWA e offline'],
+       ask:'Revise SOMENTE performance e acessibilidade: peso, lentidão, animações pesadas, contraste, tamanho de toque, leitor de tela, foco visível e funcionamento em celular fraco. Correções concretas e baratas primeiro. Não comente outras áreas.'}
+    ];
+    var correcao={id:'correcao',phase:5,title:'Correção final — aplica as revisões e entrega o código pronto',task:'code',effort:'high',
+      crewAreas:['Frontend web','Testes e QA','Segurança da informação','Performance web'],
+      ask:'Você é a célula de correção. Aplique TODAS as correções das três revisões (QA, segurança, performance) sobre o código construído e entregue a VERSÃO FINAL COMPLETA E CORRIGIDA: se for web, o arquivo HTML inteiro atualizado em bloco de código html, funcionando de ponta a ponta; se for API/automação, o código inteiro atualizado. Não entregue só trechos nem só a lista do que mudou: antes do código, resuma em poucas linhas as correções aplicadas; depois, o código completo até o fim, sem cortar.'};
+    var steps=[maestro].concat(cells,[construcao]).concat(reviews,[correcao,entrega]);
     if(mode==='Omnia Deep'){
-      steps.splice(1,0,{id:'estrategia',title:'Estrategista — mercado, diferenciais e monetização',task:'plan',
-        ask:'Você é o Estrategista. Analise: para quem é, problema que resolve, diferenciais, como atrair os primeiros usuários sem pagar tráfego e caminhos de monetização sem cobrar do usuário no início (anúncios, afiliados, premium opcional).'});
-      steps.push({id:'evolucao',title:'Evolução — testes, métricas e versão 2',task:'review',
-        ask:'Você é o especialista de evolução. Defina: testes essenciais, métricas para acompanhar, o que medir na primeira semana e o plano detalhado da versão 2.'});
+      steps.splice(4,0,{id:'dados',phase:2,title:'Célula Dados + Automação — métricas, robôs e integrações',task:'plan',effort:'medium',
+        crewAreas:['Dashboard e dados','Automação e robôs','Integrações e webhooks','Inteligência artificial'],
+        ask:'Defina SOMENTE dados e automação: o que medir desde o dia 1, relatórios úteis, automações que economizam trabalho manual, integrações gratuitas que valem a pena e onde IA ajuda de verdade neste projeto. Não repita arquitetura, visual ou estratégia.'});
+      steps.push({id:'evolucao',phase:7,title:'Evolução — métricas da primeira semana e versão 2',task:'review',effort:'medium',
+        crewAreas:['Negócios e estratégia','Dashboard e dados','Testes e QA'],
+        ask:'Defina: testes essenciais, métricas para acompanhar na primeira semana, sinais de que está funcionando e o plano detalhado da versão 2 em ordem de impacto.'});
     }
     return steps;
   }
-  function contextPack(mission,upto){
-    var pack='PEDIDO DO RODNEY: '+mission.pedido+'\nFormato: '+mission.formato+' · Estilo: '+mission.estilo+' · Modo: '+mission.mode+'\n';
-    mission.results.slice(0,upto).forEach(function(r){pack+='\n--- '+r.title+' ---\n'+String(r.text).slice(0,2400)+'\n';});
-    return pack.slice(0,9000);
+  /* contexto enxuto por etapa: cada célula recebe só o que precisa — é assim
+     que a força máxima do Gemini não vira desperdício de crédito repetindo
+     o projeto inteiro em toda chamada */
+  function contextPack(mission,upto,step){
+    var pack='PEDIDO: '+mission.pedido+'\nFormato: '+mission.formato+' · Estilo: '+mission.estilo+' · Modo: '+mission.mode+'\n';
+    var isCode=step&&step.task==='code', isReview=step&&step.task==='review';
+    mission.results.slice(0,upto).forEach(function(r){
+      if(!r)return;
+      var isBuild=/Construtores|Correção final|Melhoria/.test(r.title);
+      var budget=isBuild?(isCode?14000:(isReview?9000:1500)):(isCode?2600:2000);
+      pack+='\n--- '+r.title+' ---\n'+String(r.text).slice(0,budget)+'\n';
+    });
+    return pack.slice(0,isCode?30000:16000);
   }
   function addMissionCard(originalText,restored){
     var cfg=INTENTS.projeto;
@@ -2281,19 +2597,31 @@
     var mission=restored||{id:'m'+Date.now(),pedido:originalText,formato:'',estilo:'',mode:currentMode,created:new Date().toISOString(),results:[],done:false};
     if(!restored)MISSIONS.push(mission);
     var card=document.createElement('div');card.className='create-card';
+    var teamObj=assembleTeam(originalText,'projeto',mission.mode);
+    mission.team=teamObj.team.map(function(s){return s.code+' '+specLabel(s);});
+    var gem=providerById('gemini');
+    var geminiOn=gem&&gem.key&&gem.state!=='chave-invalida';
     var connected=PROVIDERS.filter(function(p){return providerReady(p);}).map(function(p){return p.name;}).join(' + ');
     card.innerHTML=
-      '<div class="create-top"><span class="create-label">🧠 Missão · Projeto completo</span><span class="create-badge">'+escapeHtml(mission.mode)+'</span></div>'+
+      '<div class="create-top"><span class="create-label">🧠 Missão · 100 mil especialistas</span><span class="create-badge">'+escapeHtml(mission.mode)+'</span></div>'+
       '<h3>'+escapeHtml(originalText.length>64?originalText.slice(0,64)+'…':originalText)+'</h3>'+
-      '<p class="create-sub">Motor ativo: <strong>'+escapeHtml(connected||'Pollinations')+'</strong>. Se um provedor cansar no meio, outro continua do mesmo ponto — o projeto não para.</p>'+
+      '<p class="create-sub">'+(geminiOn
+        ?'Motor principal: <strong>Gemini no máximo</strong> ('+escapeHtml(gem.model)+', pensamento alto na construção e na revisão). Reforço conectado: '+escapeHtml(connected)+'. Se a cota apertar, outro provedor continua do mesmo ponto — sem perder nada e sem desperdiçar crédito.'
+        :'Motor ativo: <strong>'+escapeHtml(connected||'Pollinations')+'</strong>. Para a força máxima dos 100 mil, conecte o <strong>Gemini</strong> no menu ☰ → Provedores grátis: ele vira o motor principal. Se um provedor cansar no meio, outro continua do mesmo ponto.')+'</p>'+
       '<div class="create-theme"><span>Seu pedido</span>“'+escapeHtml(originalText)+'”</div>'+
       '<div class="complexity"><div class="c-top"><span>Complexidade estimada'+(analysis.features.length?' · '+escapeHtml(analysis.features.join(', ')):'')+'</span><b>'+analysis.label.toUpperCase()+'</b></div><div class="c-bar"><div class="c-fill" style="width:'+analysis.pct+'%"></div></div></div>'+
-      '<div class="squad">'+analysis.squad.map(function(s){return '<span>'+escapeHtml(s)+'</span>';}).join('')+'</div>';
+      teamPanelHTML(teamObj);
     var g1=document.createElement('div');g1.className='opt-group';g1.innerHTML='<label>Tipo de projeto</label>';g1.appendChild(makePills(cfg.formats,0));card.appendChild(g1);
     var g2=document.createElement('div');g2.className='opt-group';g2.innerHTML='<label>Estilo</label>';g2.appendChild(makePills(cfg.styles,0));card.appendChild(g2);
     var plan=missionPlan(mission.mode);
+    plan.forEach(function(s,i){s.crew=crewFor(teamObj,s.crewAreas||[],i*3);});
     var stepsEl=document.createElement('ol');stepsEl.className='create-steps show';
-    plan.forEach(function(s,i){var li=document.createElement('li');li.innerHTML='<span class="s-ico">'+(i+1)+'</span><span>'+escapeHtml(s.title)+'</span>';stepsEl.appendChild(li);});
+    plan.forEach(function(s,i){
+      var li=document.createElement('li');
+      var parallel=plan.filter(function(x){return x.phase===s.phase;}).length>1;
+      li.innerHTML='<span class="s-ico">'+(i+1)+'</span><span>'+escapeHtml(s.title)+(parallel?' <small style="color:var(--gold-mid)">· em paralelo</small>':'')+'</span>';
+      stepsEl.appendChild(li);
+    });
     card.appendChild(stepsEl);
     var logEl=document.createElement('div');logEl.className='mission-log';card.appendChild(logEl);
     function log(msg,kind){logEl.classList.add('show');var d=document.createElement('div');if(kind)d.className='lg-'+kind;d.textContent=msg;logEl.appendChild(d);logEl.scrollTop=logEl.scrollHeight;}
@@ -2306,7 +2634,7 @@
     var resultsEl=document.createElement('div');card.appendChild(resultsEl);
     var result=document.createElement('div');result.className='result-box';card.appendChild(result);
     var cta=document.createElement('button');cta.type='button';cta.className='create-cta';cta.textContent=cfg.cta;card.appendChild(cta);
-    var note=document.createElement('p');note.className='create-note';note.textContent=cfg.note+' Para ficar ainda mais forte, conecte suas chaves grátis no menu ☰ → Provedores grátis.';card.appendChild(note);
+    var note=document.createElement('p');note.className='create-note';note.textContent=cfg.note+(geminiOn?'':' Para a força máxima, conecte o Gemini no menu ☰ → Provedores grátis.');card.appendChild(note);
     messagesEl.appendChild(card);scrollDown();
 
     function showStepResult(r,open){
@@ -2316,14 +2644,14 @@
       resultsEl.appendChild(d);
     }
     function dossier(){
-      var md='# Projeto Omnia\n\n**Pedido:** '+mission.pedido+'\n\n**Modo:** '+mission.mode+' · **Formato:** '+mission.formato+' · **Estilo:** '+mission.estilo+'\n\n';
-      mission.results.forEach(function(r){md+='\n## '+r.title+'\n\n'+r.text+'\n';});
+      var md='# Projeto Omnia\n\n**Pedido:** '+mission.pedido+'\n\n**Modo:** '+mission.mode+' · **Formato:** '+mission.formato+' · **Estilo:** '+mission.estilo+'\n\n**Equipe convocada dos 100 mil especialistas ('+teamObj.size+' em ação):**\n'+teamObj.team.map(function(s){return '- '+s.code+' '+specLabel(s);}).join('\n')+'\n';
+      mission.results.forEach(function(r){if(r)md+='\n## '+r.title+'\n\n'+r.text+'\n';});
       return md;
     }
     function showDelivery(){
       result.innerHTML='';
       var html=null,code=null;
-      mission.results.forEach(function(r){var h=extractHTML(r.text);if(h)html=h;var c=extractCode(r.text);if(c&&!html)code=c;});
+      mission.results.forEach(function(r){if(!r)return;var h=extractHTML(r.text);if(h)html=h;var c=extractCode(r.text);if(c&&!html)code=c;});
       if(html){
         var fr=document.createElement('iframe');fr.setAttribute('title','Prévia do projeto construído');fr.setAttribute('sandbox','allow-scripts');fr.srcdoc=html;result.appendChild(fr);
       }
@@ -2344,7 +2672,7 @@
       refineBtn.addEventListener('click',function(){
         var ask=refineInput.value.trim();if(!ask||refineBtn.disabled)return;
         refineBtn.disabled=true;refineBtn.textContent='Especialistas melhorando…';status.classList.add('show');status.textContent='Aplicando sua melhoria sem perder o que já foi construído…';
-        var prompt='Você é o time de especialistas da omnia.ai melhorando um projeto existente. Responda em português brasileiro. Entregue a melhoria aplicada: se envolver código web, entregue o arquivo HTML completo atualizado em bloco de código html; senão, o código/texto completo atualizado. Explique antes, em poucas linhas, o que mudou.\n\n'+contextPack(mission,mission.results.length)+'\nMELHORIA PEDIDA: '+ask;
+        var prompt=crewPrompt(crewFor(teamObj,['Frontend web','Testes e QA','Arquitetura de sistemas'],0),'melhoria')+'\nMelhore o projeto existente aplicando SOMENTE a melhoria pedida, sem refazer o que já funciona e sem desperdiçar crédito. Entregue a melhoria aplicada: se envolver código web, o arquivo HTML completo atualizado em bloco de código html; senão, o código/texto completo atualizado. Explique antes, em poucas linhas, o que mudou.\n\n'+contextPack(mission,mission.results.length,{task:'code'})+'\nMELHORIA PEDIDA: '+ask;
         fetchAIQueued(prompt,{task:'code',onLog:log,forceRetry:function(){var f=force;force=false;return f;}},function(left){queue.classList.add('show');queue.querySelector('.q-text').textContent='Retomando sozinho em '+left+'s, do ponto exato.';})
         .then(function(r){
           queue.classList.remove('show');
@@ -2373,35 +2701,65 @@
       cta.disabled=true;cta.textContent='Construindo…';status.classList.add('show');
       var lis=stepsEl.querySelectorAll('li');
       lis.forEach(function(li,i){li.classList.remove('done','active');li.querySelector('.s-ico').textContent=String(i+1);});
-      log('Maestro convocou: '+analysis.squad.join(', ')+'.','');
-      log('Complexidade '+analysis.label.toLowerCase()+' · '+plan.length+' etapas · modo '+mission.mode+'.','');
-      var idx=0;
-      function runStep(){
-        if(idx>=plan.length){
-          mission.done=true;status.textContent='✓ Projeto entregue: plano, código, revisão e publicação. Baixe, publique ou peça uma melhoria abaixo.';
-          log('🏁 Missão concluída.','ok');showDelivery();
+      log('Maestro convocou '+teamObj.size+' especialistas dos 100 mil: '+teamObj.areas.slice(0,8).join(', ')+(teamObj.areas.length>8?'…':'')+'.','');
+      log('Complexidade '+analysis.label.toLowerCase()+' · '+plan.length+' etapas em fases · modo '+mission.mode+(geminiOn?' · Gemini no máximo como motor principal':'')+'.','');
+      log('Harmonia sem desperdício: cada célula com escopo próprio, contexto enxuto e nenhuma chamada repetida.','');
+      /* fases: células da mesma fase rodam EM PARALELO (máx. 3 ao mesmo tempo
+         para não estourar cota); uma célula que falhar não derruba a missão */
+      var phases=[];
+      plan.forEach(function(step,i){
+        var ph=phases.filter(function(x){return x.phase===step.phase;})[0];
+        if(!ph){ph={phase:step.phase,items:[]};phases.push(ph);}
+        ph.items.push({step:step,idx:i});
+      });
+      var phaseIdx=0;
+      function runPhase(){
+        if(phaseIdx>=phases.length){
+          mission.done=true;
+          status.textContent='✓ Projeto entregue: escopo, células em paralelo, código construído, revisado e corrigido, com publicação. Baixe, publique ou peça uma melhoria abaixo.';
+          log('🏁 Missão concluída pela equipe de '+teamObj.size+' especialistas.','ok');showDelivery();
           cta.disabled=false;cta.textContent='↻ Reconstruir';cta.classList.add('secondary');scrollDown();return;
         }
-        var step=plan[idx];
-        lis[idx].classList.add('active');
-        status.textContent='Etapa '+(idx+1)+' de '+plan.length+': '+step.title;
-        log('— Etapa '+(idx+1)+': '+step.title,'');
-        var prompt=step.ask+'\nResponda em português brasileiro, com qualidade máxima, sem enrolação.\n\n'+contextPack(mission,idx);
-        fetchAIQueued(prompt,{task:step.task,onLog:log,forceRetry:function(){var f=force;force=false;return f;}},function(left){
-          queue.classList.add('show');
-          queue.querySelector('.q-text').textContent='O ponto exato está salvo. Retomando sozinho em '+left+'s, quando a primeira cota voltar — ou toque em “Tentar agora”.';
-        }).then(function(r){
-          queue.classList.remove('show');
-          var rec={title:step.title,text:r.text,provider:r.provider};mission.results.push(rec);
-          lis[idx].classList.remove('active');lis[idx].classList.add('done');lis[idx].querySelector('.s-ico').textContent='✓';
-          showStepResult(rec,step.id==='construcao');
-          idx++;scrollDown();runStep();
-        }).catch(function(){
-          status.textContent='A fila não conseguiu retomar agora. O que já foi feito está salvo no card — toque em construir para tentar de novo.';
-          cta.disabled=false;cta.textContent='Tentar de novo →';scrollDown();
-        });
+        var ph=phases[phaseIdx];
+        var upto=ph.items[0].idx;
+        status.textContent=(ph.items.length>1?'Fase '+ph.phase+' — '+ph.items.length+' células trabalhando em paralelo…':'Etapa: '+ph.items[0].step.title);
+        if(ph.items.length>1)log('— Fase '+ph.phase+': '+ph.items.length+' células em paralelo ('+ph.items.map(function(it){return it.step.title.split(' — ')[0];}).join(' + ')+').','');
+        var queueItems=ph.items.slice(),running=0,finished=0;
+        function nextCell(){
+          while(running<3&&queueItems.length){
+            (function(item){
+              running++;
+              var step=item.step,idx=item.idx;
+              lis[idx].classList.add('active');
+              log('→ '+step.title+' · célula de '+step.crew.length+' especialistas ('+step.crew.map(function(s){return s.code;}).join(', ')+').','');
+              var prompt=crewPrompt(step.crew,step.title.split(' — ')[0])+'\n\n'+step.ask+'\n\n'+contextPack(mission,upto,step);
+              fetchAIQueued(prompt,{task:step.task,effort:step.effort,onLog:log,forceRetry:function(){var f=force;force=false;return f;}},function(left){
+                queue.classList.add('show');
+                queue.querySelector('.q-text').textContent='O ponto exato está salvo. Retomando sozinho em '+left+'s, quando a primeira cota voltar — ou toque em “Tentar agora”.';
+              }).then(function(r){
+                queue.classList.remove('show');
+                var rec={title:step.title,text:r.text,provider:r.provider};
+                mission.results[idx]=rec;
+                lis[idx].classList.remove('active');lis[idx].classList.add('done');lis[idx].querySelector('.s-ico').textContent='✓';
+                showStepResult(rec,step.id==='construcao'||step.id==='correcao');
+                log('✓ '+step.title.split(' — ')[0]+' entregou via '+r.provider+'.','ok');
+              }).catch(function(){
+                var rec={title:step.title,text:'Esta célula não conseguiu responder agora (provedores cansados). O restante da equipe continuou do mesmo ponto; toque em reconstruir para tentar a missão inteira de novo.',provider:''};
+                mission.results[idx]=rec;
+                lis[idx].classList.remove('active');lis[idx].classList.add('done');lis[idx].querySelector('.s-ico').textContent='!';
+                showStepResult(rec,false);
+                log('⚠ '+step.title.split(' — ')[0]+' não respondeu — a equipe seguiu sem perder o ponto.','warn');
+              }).then(function(){
+                running--;finished++;scrollDown();
+                if(finished>=ph.items.length){phaseIdx++;runPhase();}
+                else nextCell();
+              });
+            })(queueItems.shift());
+          }
+        }
+        nextCell();
       }
-      runStep();
+      runPhase();
     });
     if(!restored&&!missionAutoStarted){missionAutoStarted=true;setTimeout(function(){if(!cta.disabled)cta.click();},350);}
   }
@@ -2450,7 +2808,7 @@
     if(dot){
       var fast=PROVIDERS.some(function(p){return p.needsKey&&p.key&&providerReady(p);});
       dot.style.background=fast?'var(--stamp)':'var(--gold-mid)';
-      dot.title=fast?'Provedor rápido conectado':'Só o Pollinations gratuito — conecte Groq ou Gemini para responder na hora';
+      dot.title=fast?'Motor conectado — Gemini no máximo quando a chave dele está salva':'Só o Pollinations gratuito — conecte o Gemini para a força máxima dos 100 mil';
     }
   }
   function buildProviderCards(){
