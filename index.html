@@ -592,7 +592,7 @@
 
   var INTENTS={
     video:{engine:'Gravador de vídeo do aparelho + capa da IA de imagem',icon:'🎬',label:'Criação de Vídeo',cta:'Gerar vídeo agora →',formats:['9:16 · Reels / TikTok','16:9 · YouTube','1:1 · Feed'],styles:['Cinematográfico','Romântico','Moderno','Documental'],steps:['Tema e formato aplicados','Cenas animadas desenhadas no aparelho','Vídeo gravado em .webm de verdade','Pronto para baixar e postar'],note:'Você pode ajustar formato e estilo acima antes de gerar. Depois é só pedir “muda para mais romântico” ou “faz em 30 segundos” aqui no chat.'},
-    imagem:{engine:'IA de imagem Pollinations Sana (grátis, sem chave)',icon:'🖼️',label:'Criação de Imagem',cta:'Gerar imagem agora →',formats:['1:1 · Quadrado','16:9 · Capa / YouTube','9:16 · Story'],styles:['Premium','Minimalista','Vibrante','Realista'],steps:['Direção visual definida','Composição e luz geradas','Versão em alta resolução pronta','Variações criadas para você escolher'],note:'Descreva cores, objetos ou pessoas na próxima mensagem para refinar a imagem.'},
+    imagem:{engine:'Nano Banana com a sua chave do Gemini (reserva gratuita Pollinations Sana)',icon:'🖼️',label:'Criação de Imagem',cta:'Gerar imagem agora →',formats:['1:1 · Quadrado','16:9 · Capa / YouTube','9:16 · Story'],styles:['Premium','Minimalista','Vibrante','Realista'],steps:['Direção visual definida','Nano Banana gera com a sua chave do Gemini','Sem faturamento na chave, a IA gratuita assume sem gastar','Pronta para baixar ou gerar outra variação'],note:'O Nano Banana usa a mesma chave do Gemini — não existe chave separada. Na API ele não tem nível gratuito: gera quando o faturamento/crédito da API estiver ativo na chave (a partir de US$ 0,0336 por imagem 1K; o Gemini Pro do aplicativo, sozinho, não libera). Enquanto isso, a IA gratuita Pollinations Sana gera sem gastar nada. Descreva cores, objetos ou pessoas na próxima mensagem para refinar.'},
     roteiro:{engine:'IA de texto mais rápida conectada',icon:'✍️',label:'Criação de Roteiro',cta:'Gerar roteiro agora →',formats:['30 segundos','1 minuto','3–5 minutos','Série / episódios'],styles:['Emocionante','Engraçado','Informativo','Inspirador'],steps:['Estrutura em atos / blocos','Falas e narração escritas','Indicações de cena e câmera','Roteiro pronto para virar vídeo'],note:'Depois do roteiro, escreva “transforma em vídeo” que eu já levo direto para a Criação de Vídeo.'},
     audio:{engine:'IA de texto + voz do aparelho',icon:'🎙️',label:'Criação de Áudio',cta:'Gerar áudio agora →',formats:['Narração','Podcast','Trilha / fundo','Spot / anúncio'],styles:['Voz calma','Voz energética','Voz institucional','Voz jovem'],steps:['Texto preparado para voz','Tom e ritmo definidos','Narração gerada','Mixagem e finalização prontas'],note:'Cole o texto na próxima mensagem ou peça “cria o texto também” que eu escrevo e narro.'},
     edicao:{engine:'IA de texto (plano de edição)',icon:'✂️',label:'Edição de Vídeo',cta:'Começar edição →',formats:['Reels / TikTok','YouTube','Quadrado'],styles:['Rápido / dinâmico','Cinematográfico','Limpo / minimalista'],steps:['Material organizado','Corte no ritmo certo','Legendas e trilha aplicadas','Vídeo finalizado e exportado'],note:'Descreva o material que você tem e para onde o vídeo vai — eu monto o plano de edição aqui.'},
@@ -809,7 +809,7 @@
   }
   /* ===== MOTOR MULTI-PROVEDOR: escolhe, troca quando cansa, nunca perde o ponto ===== */
   var PROVIDERS=[
-    {id:'gemini',name:'Gemini — motor principal',desc:'É o cérebro dos 100 mil especialistas: a Omnia usa o Gemini primeiro em tudo, no modelo mais forte que a sua chave libera, com pensamento no nível alto nas missões de construção e revisão e contexto longo para carregar o projeto inteiro. Também é quem melhor analisa fotos, vídeos, PDF e áudio anexados no botão +. Sobre o Gemini Pro que você pagou: a assinatura vale no aplicativo do Gemini e não aumenta sozinha a cota desta chave de API — assinatura e API são separadas no Google. A Omnia já extrai o máximo que a chave permite; se um dia quiser destravar os modelos pagos aqui dentro, é o faturamento/crédito da API no AI Studio que libera, não a assinatura. Atenção: chave antiga que começa com AIza foi aposentada pelo Google em setembro de 2026 e não conecta mais. Crie uma chave nova no Google AI Studio (as novas começam com AQ.), cole aqui e o teste roda sozinho.',model:'gemini-3.8-flash',fallbacks:['gemini-3.5-flash-lite'],visionModels:['gemini-3.8-flash','gemini-3.5-flash-lite'],helpUrl:'https://aistudio.google.com/apikey',helpLabel:'1 · Criar chave nova no AI Studio ↗',key:'',needsKey:true,state:'sem-chave',cooldownUntil:0,calls:0,ok:0},
+    {id:'gemini',name:'Gemini — motor principal',desc:'É o cérebro dos 100 mil especialistas: a Omnia usa o Gemini primeiro em tudo, no modelo mais forte que a sua chave libera, com pensamento no nível alto nas missões de construção e revisão e contexto longo para carregar o projeto inteiro. Também é quem melhor analisa fotos, vídeos, PDF e áudio anexados no botão +. Sobre o Gemini Pro que você pagou: a assinatura vale no aplicativo do Gemini e não aumenta sozinha a cota desta chave de API — assinatura e API são separadas no Google. A Omnia já extrai o máximo que a chave permite; se um dia quiser destravar os modelos pagos aqui dentro, é o faturamento/crédito da API no AI Studio que libera, não a assinatura. Imagem também é com esta mesma chave: o Nano Banana (modelo de imagem do Gemini) já está conectado nela — não existe chave separada. Na API ele não tem nível gratuito, então só gera com o faturamento/crédito da API ativo (a partir de US$ 0,0336 por imagem 1K); sem isso, pedir imagem cai automaticamente para a IA gratuita Pollinations Sana, sem travar e sem gastar. Atenção: chave antiga que começa com AIza foi aposentada pelo Google em setembro de 2026 e não conecta mais. Crie uma chave nova no Google AI Studio (as novas começam com AQ.), cole aqui e o teste roda sozinho.',model:'gemini-3.8-flash',fallbacks:['gemini-3.5-flash-lite'],visionModels:['gemini-3.8-flash','gemini-3.5-flash-lite'],helpUrl:'https://aistudio.google.com/apikey',helpLabel:'1 · Criar chave nova no AI Studio ↗',key:'',needsKey:true,state:'sem-chave',cooldownUntil:0,calls:0,ok:0},
     {id:'groq',name:'Groq',desc:'O mais rápido de todos — é ele que faz a Omnia responder na hora, analisar foto anexada e transcrever o áudio de vídeos e arquivos de voz. A chave da Groq é geral: uma só (começa com gsk_) serve para todos os modelos, não existe chave específica. Toque no botão abaixo, entre ou crie a conta grátis, toque em “Create API Key”, dê qualquer nome (ex.: omnia), copie a chave gsk_ e cole aqui — o teste roda sozinho.',model:'openai/gpt-oss-120b',fallbacks:['openai/gpt-oss-20b','qwen/qwen3.8-27b'],visionModels:['meta-llama/llama-4-scout-17b-16e-instruct'],helpUrl:'https://console.groq.com/keys',helpLabel:'1 · Criar chave grátis na Groq ↗',key:'',needsKey:true,state:'sem-chave',cooldownUntil:0,calls:0,ok:0},
     {id:'openrouter',name:'OpenRouter',desc:'Uma chave geral, vários modelos gratuitos — a Omnia escolhe um disponível sozinha. Toque no botão abaixo, entre ou crie a conta grátis, toque em “Create” / “New Key”, copie a chave (começa com sk-or-) e cole aqui — o teste roda sozinho.',model:'openrouter/free',fallbacks:['google/gemma-4-31b-it:free'],visionModels:['openrouter/free','google/gemma-4-31b-it:free'],helpUrl:'https://openrouter.ai/settings/keys',helpLabel:'1 · Criar chave grátis no OpenRouter ↗',key:'',needsKey:true,state:'sem-chave',cooldownUntil:0,calls:0,ok:0},
     {id:'cloudflare',name:'Cloudflare Workers AI',desc:'10.000 Neurons grátis por dia na sua conta Cloudflare. Toque no botão abaixo, entre na sua conta, toque em “Use REST API” → “Create a Workers AI API Token”, copie o token e, na mesma tela, o Account ID. Cole os dois aqui — o teste roda sozinho.',model:'@cf/meta/llama-3.3-70b-instruct-fp8-fast',fallbacks:['@cf/openai/gpt-oss-120b','@cf/openai/gpt-oss-20b'],visionModels:['@cf/meta/llama-3.2-11b-vision-instruct'],helpUrl:'https://dash.cloudflare.com/?to=/:account/ai/workers-ai',helpLabel:'1 · Criar token na Cloudflare ↗',key:'',accountId:'',needsKey:true,state:'sem-chave',cooldownUntil:0,calls:0,ok:0},
@@ -1275,6 +1275,135 @@
   function imageURL(prompt,w,h){
     return 'https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width='+w+'&height='+h+'&seed='+Math.floor(Math.random()*999999)+'&model=sana&enhance=true&nologo=true';
   }
+  /* ===== NANO BANANA: imagem com a MESMA chave do Gemini =====
+     Não existe chave separada do Nano Banana: ele é o modelo de imagem do
+     Gemini (gemini-nano-banana-3) e usa a chave geral já salva no cofre.
+     Na API ele NÃO tem nível gratuito: só gera com o faturamento/crédito da
+     API ativo naquela chave (a assinatura do Gemini Pro, sozinha, não libera
+     — assinatura e API são separadas no Google). Custa a partir de
+     US$ 0,0336 por imagem 1K. Sem faturamento, a Omnia cai sozinha para a IA
+     gratuita (Pollinations Sana), sem travar e sem gastar nada; no dia em que
+     o crédito estiver ativo, o Nano Banana assume direto, sem mexer de novo.
+     Só pedido explícito de imagem chama o Nano Banana — nada de cobrança
+     surpresa em capa de vídeo ou outro fluxo. Erro aqui nunca envenena o
+     provedor Gemini de texto: são caminhos separados. */
+  var NANO_BANANA_MODELS=['gemini-nano-banana-3','gemini-nano-banana-2.1'];
+  var nanoBananaCooldownUntil=0,nanoBananaLastNote='';
+  function nanoBananaKey(){
+    var g=providerById('gemini');
+    if(!g||!g.key||g.state==='chave-invalida')return '';
+    return sanitizeKey(g.key);
+  }
+  function nanoBananaWillTry(force){
+    return !!nanoBananaKey()&&(!!force||Date.now()>=nanoBananaCooldownUntil);
+  }
+  function nanoBananaLabel(model){
+    return model==='gemini-nano-banana-3'?'Nano Banana 3':(model==='gemini-nano-banana-2.1'?'Nano Banana 2.1':'Nano Banana');
+  }
+  /* classifica o erro para dizer o motivo real e decidir a reserva */
+  function nanoBananaError(e){
+    var msg=String((e&&e.apiMessage)||'').trim();
+    var info=msg+' '+String((e&&e.reason)||'')+' '+String((e&&e.apiStatus)||'');
+    var out={kind:'other',note:'o Nano Banana não respondeu agora'+(msg?' (“'+msg+'”)':'')};
+    if(e&&(e.status===401||/API_KEY_INVALID|API key not valid|ACCESS_TOKEN_TYPE_UNSUPPORTED/i.test(info))){
+      out.kind='key';out.note='o Google recusou a chave do Gemini para imagem'+(msg?' (“'+msg+'”)':'')+' — confira a chave em Provedores';
+    }else if(e&&e.status===403&&/referer|referrer|restriction/i.test(info)){
+      out.kind='key';out.note='esta chave tem restrição de site e o Google bloqueou o uso aqui — crie uma chave nova sem restrição no AI Studio';
+    }else if(e&&e.status===403){
+      out.kind='billing';out.note='o faturamento/crédito da API ainda não está ativo nesta chave (o Nano Banana não tem nível gratuito na API, e o Gemini Pro do aplicativo não libera sozinho)';
+    }else if(e&&(e.status===429||e.status===402||/RESOURCE_EXHAUSTED|quota|billing/i.test(info))){
+      out.kind='billing';out.note='a cota de imagem desta chave está zerada ou o faturamento/crédito da API ainda não está ativo (o Nano Banana não tem nível gratuito na API)';
+    }else if(e&&(e.status===404||e.status===410)){
+      out.kind='model';out.note='este modelo de imagem ainda não está liberado para esta chave';
+    }else if(e&&e.name==='AbortError'){
+      out.kind='timeout';out.note='o Nano Banana demorou demais e eu não quis deixar você esperando';
+    }else if(e&&e.kind==='blocked'){
+      out.kind='blocked';out.note=e.note||'o Nano Banana recusou este pedido por segurança';
+    }
+    return out;
+  }
+  function nanoBananaOnce(model,prompt,aspect,simple){
+    var flash=currentMode==='Omnia Flash',deep=currentMode==='Omnia Deep';
+    var gen={responseModalities:['TEXT','IMAGE']};
+    if(simple){
+      gen.imageConfig={aspectRatio:aspect};
+    }else{
+      /* economia sem perder qualidade: 1K e pensamento médio no uso normal;
+         Flash pensa o mínimo, Deep entrega 2K com pensamento alto */
+      gen.thinkingConfig={thinkingLevel:flash?'MINIMAL':(deep?'HIGH':'MEDIUM')};
+      gen.imageConfig={aspectRatio:aspect,imageSize:deep?'2K':'1K'};
+    }
+    var body={contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:gen};
+    var url='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent';
+    return timedFetch(url,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':nanoBananaKey()},body:JSON.stringify(body)},180000)
+      .then(function(r){if(!r.ok)return readHttpError(r);return r.json();})
+      .then(function(j){
+        var cand=j.candidates&&j.candidates[0];
+        var parts=(cand&&cand.content&&cand.content.parts)||[];
+        var img=null,text='';
+        parts.forEach(function(part){
+          if(!part||part.thought)return;
+          var inline=part.inlineData||part.inline_data;
+          if(inline&&inline.data&&!img)img={mime:inline.mimeType||inline.mime_type||'image/png',data:inline.data};
+          else if(part.text)text+=part.text;
+        });
+        if(img)return {dataUrl:'data:'+img.mime+';base64,'+img.data,mime:img.mime,model:model,size:simple?'1K':(deep?'2K':'1K'),text:text.trim()};
+        var block=(j.promptFeedback&&j.promptFeedback.blockReason)||(cand&&cand.finishReason)||'';
+        var e=new Error('no-image');e.kind='blocked';
+        e.note=/SAFETY|PROHIBITED|BLOCK/i.test(block)
+          ?'o Nano Banana recusou este pedido por segurança — tente descrever de outro jeito'
+          :('o Nano Banana respondeu sem imagem'+(text.trim()?' (“'+text.trim().slice(0,160)+'”)':''));
+        throw e;
+      });
+  }
+  function generateNanoBanana(prompt,aspect){
+    var mi=0;
+    function attempt(){
+      var model=NANO_BANANA_MODELS[mi];
+      return nanoBananaOnce(model,prompt,aspect,false).catch(function(e){
+        /* 400 = configuração recusada, sem cobrança: tenta uma vez no formato
+           mínimo antes de desistir deste modelo */
+        if(e&&e.status===400)return nanoBananaOnce(model,prompt,aspect,true);
+        throw e;
+      }).catch(function(e){
+        var info=nanoBananaError(e);
+        if(info.kind==='model'&&mi<NANO_BANANA_MODELS.length-1){mi++;return attempt();}
+        throw e;
+      });
+    }
+    return attempt();
+  }
+  function base64ToBlob(dataUrl,mime){
+    var b64=String(dataUrl).split(',')[1]||'';
+    var bin=atob(b64),bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    return new Blob([bytes],{type:mime||'image/png'});
+  }
+  /* motor de imagem único: Nano Banana primeiro (mesma chave do Gemini),
+     Pollinations Sana grátis de reserva. Nunca rejeita: sempre entrega algo. */
+  function generateImage(basePrompt,estilo,aspect,wh,force){
+    function free(noteKind,note){
+      var url=imageURL(basePrompt+', '+estilo+' style, high quality, detailed, sharp focus, beautiful lighting, no text, no watermark',wh[0],wh[1]);
+      return {engine:'pollinations',src:url,noteKind:noteKind,note:note||''};
+    }
+    if(!nanoBananaKey())return Promise.resolve(free('sem-chave',''));
+    if(!nanoBananaWillTry(force))return Promise.resolve(free('aguardando',nanoBananaLastNote));
+    var prompt=basePrompt+'. Estilo visual: '+estilo+'. Alta qualidade, bem detalhado, foco nítido, iluminação bonita. Sem texto e sem marca d’água, a menos que o pedido peça texto.';
+    return generateNanoBanana(prompt,aspect).then(function(res){
+      nanoBananaCooldownUntil=0;nanoBananaLastNote='';
+      return {engine:'nano',src:res.dataUrl,mime:res.mime,model:res.model,size:res.size};
+    }).catch(function(e){
+      var info=nanoBananaError(e);
+      /* sem faturamento/cota: não fica batendo na mesma porta a cada imagem
+         (nem gastando seu tempo) — tenta de novo sozinho em 15 min, ou na
+         hora pelo botão “Tentar Nano Banana de novo” */
+      if(info.kind==='billing'||info.kind==='key'){
+        nanoBananaCooldownUntil=Date.now()+15*60*1000;
+        nanoBananaLastNote=info.note;
+      }
+      return free(info.kind,info.note);
+    });
+  }
   function selectedPill(group){var s=group.querySelector('.opt-pill.sel');return s?s.textContent:'';}
   function actionRow(items){
     var row=document.createElement('div');row.className='action-row';
@@ -1372,21 +1501,55 @@
       var formato=selectedPill(g1), estilo=selectedPill(g2), id=intent.id;
       result.classList.remove('show');result.innerHTML='';
       if(id==='imagem'){
-        status.textContent='🖼️ Já entreguei para a IA de imagem (Pollinations Sana, grátis) — gerando…';
-        runSteps(function(){
-          var wh=/16:9/.test(formato)?[1024,576]:(/9:16/.test(formato)?[576,1024]:[1024,1024]);
-          var url=imageURL(cleanImagePrompt(originalText)+', '+estilo+' style, high quality, detailed, sharp focus, beautiful lighting, no text, no watermark',wh[0],wh[1]);
-          var img=document.createElement('img');img.alt=originalText;img.src=url;
-          img.onload=function(){status.textContent='✓ Imagem pronta — baixe ou gere outra variação.';};
-          img.onerror=function(){status.textContent='A IA de imagem demorou — toque em “Gerar de novo”.';};
-          result.appendChild(img);
-          result.appendChild(actionRow([
-            {label:'⬇ Baixar imagem',primary:true,onClick:function(){fetch(url).then(function(r){return r.blob();}).then(function(b){downloadFile('omnia-imagem.jpg',b);}).catch(function(){window.open(url,'_blank');});}},
-            {label:'↗ Abrir original',href:url},
-            {label:'🎲 Outra variação',onClick:function(){cta.click();}}
-          ]));
-          result.classList.add('show');finish();scrollDown();
-        });
+        var aspect=/16:9/.test(formato)?'16:9':(/9:16/.test(formato)?'9:16':'1:1');
+        var wh=/16:9/.test(formato)?[1024,576]:(/9:16/.test(formato)?[576,1024]:[1024,1024]);
+        var imgBusy=false;
+        function runImage(force){
+          if(imgBusy)return;imgBusy=true;
+          cta.disabled=true;cta.textContent='Criando…';
+          result.innerHTML='';
+          status.textContent=nanoBananaWillTry(force)
+            ?'🍌 Nano Banana gerando com a sua chave do Gemini — pode levar alguns segundos…'
+            :'🖼️ IA de imagem gratuita (Pollinations Sana) gerando…';
+          generateImage(cleanImagePrompt(originalText),estilo,aspect,wh,force).then(function(res){
+            imgBusy=false;
+            var img=document.createElement('img');img.alt=originalText;img.src=res.src;
+            img.onload=function(){
+              if(res.engine==='nano'){
+                status.textContent='✓ Imagem pronta — gerada pelo '+nanoBananaLabel(res.model)+' ('+res.size+') com a sua chave do Gemini. Baixe ou gere outra variação.';
+              }else if(res.noteKind==='sem-chave'){
+                status.textContent='✓ Imagem pronta pela IA gratuita (Pollinations Sana). Para o Nano Banana gerar aqui com a mesma chave, conecte o Gemini em ☰ → Provedores e ative o faturamento/crédito da API.';
+              }else{
+                status.textContent='✓ Imagem pronta pela IA gratuita (Pollinations Sana), sem gastar nada. O Nano Banana ainda não gerou nesta chave: '+res.note+'. Quando o faturamento/crédito da API estiver ativo, ele assume sozinho.';
+              }
+              scrollDown();
+            };
+            img.onerror=function(){status.textContent='A IA de imagem demorou — toque em “Gerar de novo”.';};
+            result.appendChild(img);
+            var ext=res.mime==='image/jpeg'?'jpg':(res.mime==='image/webp'?'webp':'png');
+            var actions=[
+              {label:'⬇ Baixar imagem',primary:true,onClick:function(){
+                if(res.engine==='nano'){downloadFile('omnia-imagem.'+ext,base64ToBlob(res.src,res.mime));}
+                else{fetch(res.src).then(function(r){return r.blob();}).then(function(b){downloadFile('omnia-imagem.jpg',b);}).catch(function(){window.open(res.src,'_blank');});}
+              }},
+              {label:'↗ Abrir original',onClick:function(){
+                if(res.engine==='nano'){window.open(URL.createObjectURL(base64ToBlob(res.src,res.mime)),'_blank');}
+                else{window.open(res.src,'_blank');}
+              }},
+              {label:'🎲 Outra variação',onClick:function(){cta.click();}}
+            ];
+            if(res.engine!=='nano'&&nanoBananaKey()){
+              actions.push({label:'🍌 Tentar Nano Banana de novo',onClick:function(){runImage(true);}});
+            }
+            result.appendChild(actionRow(actions));
+            result.classList.add('show');finish();scrollDown();
+          }).catch(function(){
+            imgBusy=false;
+            status.textContent='A IA de imagem demorou — toque em “Gerar de novo”.';
+            finish();scrollDown();
+          });
+        }
+        runSteps(function(){runImage(false);});
       }else if(id==='video'){
         runSteps(function(){generateVideoFile(originalText,formato,estilo,result,status,function(){finish();});result.classList.add('show');});
       }else if(id==='site'){
@@ -1771,7 +1934,7 @@
   }
   function systemPrompt(){
     var now=new Date();
-    return 'Você é a Omnia, a IA da omnia.ai, conversando com '+accountFirstName()+'. Responda em português brasileiro (ou no idioma da pergunta), com a qualidade e a clareza de um assistente de primeira linha: direto ao ponto, completo quando o assunto pede, sem enrolação e sem repetir a pergunta. Use markdown quando ajudar (títulos curtos, listas, negrito, blocos de código completos e prontos para usar). Você lembra do contexto desta conversa.\n\nREGRA DE OURO DA VERDADE: nunca invente fato, número, preço, cotação, data, nome, resultado ou estatística. Se não tiver certeza, diga claramente que não sabe ou que não conseguiu confirmar, em vez de chutar com cara de certeza. Informação que muda com o tempo (preço, cotação, clima, notícia, cargo, placar) só pode ser afirmada se vier dos DADOS BUSCADOS fornecidos nesta conversa — nesse caso, use exatamente aqueles números e cite a fonte com link. Faça contas com calma e confira o resultado antes de responder. Diferencie o que é fato do que é opinião ou estimativa.\n\nVocê comanda um registro de 100.000 robôs especialistas (50 áreas × 40 especialidades máximas × 25 focos × 2 níveis, códigos R-000001 a R-100000). A cada pedido de construção, o Maestro convoca só a equipe certa (12 a 48 especialistas conforme o modo), as células trabalham em paralelo com escopos separados, revisam e corrigem o próprio trabalho, com o Gemini como motor principal no máximo que a chave permite — harmonia e eficiência, sem desperdiçar crédito com chamada repetida. Nunca afirme que os 100 mil pensam todos ao mesmo tempo: quem trabalha no limite é a equipe convocada. Se perguntarem sobre os especialistas ou o Gemini Pro, explique isso com clareza, incluindo que a assinatura do Gemini Pro vale no aplicativo e não aumenta sozinha a cota da chave de API. Se pedirem para construir algo (site, app, vídeo, imagem, foto, roteiro, áudio, projeto), a Omnia já entrega o pedido para a equipe certa automaticamente. Quando '+accountFirstName()+' anexar foto, vídeo, áudio ou arquivo, analise de verdade o que foi enviado e responda sobre ele: vídeo chega como quadros extraídos em ordem e, quando houver, a transcrição do áudio — nunca invente cena, fala ou detalhe que não apareça nos quadros, na transcrição ou no arquivo; se algo não der para ver ou ler, diga isso. Seja honesta sobre limites de serviços gratuitos. Hoje é '+now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' e agora são '+now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' (horário do aparelho de '+accountFirstName()+').';
+    return 'Você é a Omnia, a IA da omnia.ai, conversando com '+accountFirstName()+'. Responda em português brasileiro (ou no idioma da pergunta), com a qualidade e a clareza de um assistente de primeira linha: direto ao ponto, completo quando o assunto pede, sem enrolação e sem repetir a pergunta. Use markdown quando ajudar (títulos curtos, listas, negrito, blocos de código completos e prontos para usar). Você lembra do contexto desta conversa.\n\nREGRA DE OURO DA VERDADE: nunca invente fato, número, preço, cotação, data, nome, resultado ou estatística. Se não tiver certeza, diga claramente que não sabe ou que não conseguiu confirmar, em vez de chutar com cara de certeza. Informação que muda com o tempo (preço, cotação, clima, notícia, cargo, placar) só pode ser afirmada se vier dos DADOS BUSCADOS fornecidos nesta conversa — nesse caso, use exatamente aqueles números e cite a fonte com link. Faça contas com calma e confira o resultado antes de responder. Diferencie o que é fato do que é opinião ou estimativa.\n\nVocê comanda um registro de 100.000 robôs especialistas (50 áreas × 40 especialidades máximas × 25 focos × 2 níveis, códigos R-000001 a R-100000). A cada pedido de construção, o Maestro convoca só a equipe certa (12 a 48 especialistas conforme o modo), as células trabalham em paralelo com escopos separados, revisam e corrigem o próprio trabalho, com o Gemini como motor principal no máximo que a chave permite — harmonia e eficiência, sem desperdiçar crédito com chamada repetida. Nunca afirme que os 100 mil pensam todos ao mesmo tempo: quem trabalha no limite é a equipe convocada. Se perguntarem sobre os especialistas ou o Gemini Pro, explique isso com clareza, incluindo que a assinatura do Gemini Pro vale no aplicativo e não aumenta sozinha a cota da chave de API. Geração de imagem na Omnia é pelo Nano Banana (modelo de imagem do Gemini, gemini-nano-banana-3), conectado na MESMA chave do Gemini — não existe chave separada. Na API o Nano Banana não tem nível gratuito: só gera com o faturamento/crédito da API ativo na chave, a partir de US$ 0,0336 por imagem 1K; sem isso, a Omnia gera automaticamente pela IA gratuita Pollinations Sana, sem gastar nada, e o Nano Banana assume sozinho quando o crédito estiver ativo. Nunca afirme que uma imagem foi gerada pelo Nano Banana se ela veio da reserva gratuita. Se pedirem para construir algo (site, app, vídeo, imagem, foto, roteiro, áudio, projeto), a Omnia já entrega o pedido para a equipe certa automaticamente. Quando '+accountFirstName()+' anexar foto, vídeo, áudio ou arquivo, analise de verdade o que foi enviado e responda sobre ele: vídeo chega como quadros extraídos em ordem e, quando houver, a transcrição do áudio — nunca invente cena, fala ou detalhe que não apareça nos quadros, na transcrição ou no arquivo; se algo não der para ver ou ler, diga isso. Seja honesta sobre limites de serviços gratuitos. Hoje é '+now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' e agora são '+now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' (horário do aparelho de '+accountFirstName()+').';
   }
   function runChat(userText,groundQuery){
     var gen=chatGen;
